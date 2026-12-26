@@ -1,0 +1,14 @@
+item,description,quantity,installed_g,basis,reference
+R&G 75080070-100-H,"8 x 8 mm carbon tube, 7 x 7 bore",2 x 1 m,27.9606,23 g/m listed. Four legs plus tail posts.,https://www.r-g.de/en/art/600053/
+Carbonetube 16PLC20010-1,20 x 1 mm flat carbon stick,1 x 1 m,19.902,31 g/m listed. No hole credit.,https://carbonetube.net/produit.php?cat=PLAC
+WHABEST 8/6,"Roll-wrapped round carbon, 8 OD 6 ID",1 x 500 mm,9.2891,264 mm at 1.60 g/cm3 assumed,https://carbonfibertubes.net/products/od-8mm-x-id-4mm-5mm-6mm-7mm-x-500mm-100-roll-wrapped-carbon-fiber-tube-3k-tubing-8-4-8-5-8-6-8-7
+Hobby Station 5.8/4.5,Round carbon 5.8 OD 4.5 ID,1 x 1 m,0.8077,48 mm at 1.60 g/cm3 assumed,https://hobbystation.co.nz/carbon-fiber-tube-5-8-x-4-5-x-1000/
+RCI00000062,"80 x 22 mm EVA main wheel, 4.3 bore",2 singles,34.0,Listed 17 g each. Confirm actual hub length and rolling load.,https://rc-innovations.es/en/shop/rci00000062-80mm-sponge-wheel-for-rc-plane-11466
+Unbrako 402132,4 x 50 mm hardened alloy dowel,2,9.914,"Estimate at 7.85 g/cm3, Ø4.01 modeled, use uncut.",https://unbrakousa.com/details/item?itemID=402132
+Secraft SE-TWA-9000,4.1 mm bore collars with two grub screws each,"1 pack of 4, fit 2",3.0,Allowance. Confirm width and screw projection.,https://www.gator-rc.com/products/secraft-silver-wheel-collars-4-pack
+ISO 7089 M4,4.3 x 9 x 0.8 mm steel flat washer,4,1.2333,Volume estimate. Adjust collar to measured hub stack.,
+DU-BRO 957,"60-120 semi-scale steerable tailwheel, kit springs and arm",1 complete kit,35.0,Listed kit weight. Wheel Ø41.275. Use kit unchanged.,https://www.dubro.com/products/semi-scale-tailwheel-system
+EMAX ES08MA II,Reuse former gear servo with lead and double horn,1,12.6,12 g catalog plus 0.6 g horn/screw allocation. Check servo load.,https://www.100y.com.tw/pdf_file/54-ES08MA.pdf
+Servo extension,"Factory 3-wire receiver extension, match connectors and measured route",1 standard length,6.0,Allowance. Select a standard length without splicing.,
+Kit attachment reserve,"Kit screws, blind nuts and thread locking compound",1 set,2.0,Extra margin if supplied fasteners are outside kit weight. Use 957 instructions.,https://d3if9wubzr0anm.cloudfront.net/manuals/DUB957-1.pdf
+3M DP490,"Evaluation adhesive, appropriate cartridge and mixing tools",1 x 50 mL,14.0,Retained mass allowance. Coupon-test shell and case compatibility.,https://multimedia.3m.com/mws/media/82790O/dp490-scotch-weld-tm-adhesive.pdf

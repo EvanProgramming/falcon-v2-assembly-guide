@@ -1,0 +1,11 @@
+part,qty,carbon_stock_mm,axis_length_mm_each,off_square_deg,min_blank_mm_each,rate_g_per_m,installed_g_before_holes,detail
+main front,2,8 square,251.624,-3.418,252.102,23.0,11.57471,"both ends parallel, lower end leans forward"
+main rear,2,8 square,284.216,-27.902,288.452,23.0,13.07393,"both ends parallel, lower end leans forward"
+tail posts,4,8 square,36,0,36,23.0,3.312,square ends
+main fuselage strips,4,20 x 1,36,0,36,31.0,4.464,square ends
+main axle webs,4,20 x 1,36,0,36,31.0,4.464,"grain down leg, hole axis along aircraft X through assembled carbon stack"
+axle crosspieces,4,20 x 1,24,0,24,31.0,2.976,"grain fore/aft, bore with web"
+tail seat upper,1,20 x 1,106,0,106,31.0,3.286,square ends
+tail seat lower,2,20 x 1,76,0,76,31.0,4.712,"laminate together, match holes to factory bracket"
+axle beam,1,8 x 6,264.0,0,264.0,35.1858,9.28906,square ends
+stub liners,2,5.8 x 4.5,24,0,24,16.8264,0.80767,square ends

@@ -1,0 +1,501 @@
+import { createViewer } from './viewer.js';
+import { PRINT_PARTS } from './data.js';
+
+/* ==========================================================================
+   Falcon V2 · Revision D Assembly Guide — page interactions
+   ========================================================================== */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[ch]));
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================================================
+   Build progress (31 steps, saved locally)
+   ========================================================================== */
+
+const STORAGE_KEY = 'falcon-v2-rev-d-progress-v1';
+const TOTAL_STEPS = 31;
+const CHAPTER_STEPS = {
+  prepare: ['p1', 'p2'],
+  airframe: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9'],
+  gimbal: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8'],
+  gear: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'],
+  finish: ['f1', 'f2', 'f3', 'f4', 'f5']
+};
+
+const stepInputs = $$('.step-input[data-step]');
+const stepById = new Map(stepInputs.map(input => [input.dataset.step, input]));
+
+function readSavedSteps() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(id => stepById.has(id));
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveProgress() {
+  const done = stepInputs.filter(input => input.checked).map(input => input.dataset.step);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
+  } catch (err) {
+    /* Private browsing or blocked storage: progress still works for this visit. */
+  }
+}
+
+function syncStepVisual(input) {
+  const pill = input.closest('.step-check');
+  if (pill) pill.classList.toggle('is-done', input.checked);
+  const container = input.closest('.step-card, .finish-step, .step-row');
+  if (container) container.classList.toggle('is-complete', input.checked);
+}
+
+function updateProgressUI() {
+  const done = stepInputs.filter(input => input.checked).length;
+  const pct = Math.round((done / TOTAL_STEPS) * 100);
+
+  const pctEl = $('#progress-pct');
+  const ringEl = $('#progress-ring');
+  const countEl = $('#progress-count');
+  const pill = $('#progress-pill');
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (ringEl) ringEl.style.setProperty('--p', String(pct));
+  if (countEl) countEl.textContent = `${done} / ${TOTAL_STEPS} steps`;
+  if (pill) pill.setAttribute('aria-label', `Build progress: ${done} of ${TOTAL_STEPS} steps complete`);
+
+  const footerProgress = $('#footer-progress');
+  if (footerProgress) {
+    footerProgress.textContent = done === TOTAL_STEPS
+      ? `All ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`
+      : `${done} of ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`;
+  }
+
+  // Chapter headers
+  for (const [chapter, ids] of Object.entries(CHAPTER_STEPS)) {
+    const doneHere = ids.filter(id => stepById.get(id)?.checked).length;
+    const share = Math.round((doneHere / ids.length) * 100);
+    const panel = document.querySelector(`[data-chapter-progress="${chapter}"]`);
+    if (panel) {
+      const fill = $('.map-bar i', panel);
+      const label = $('b', panel);
+      if (fill) fill.style.width = `${share}%`;
+      if (label) label.textContent = `${doneHere} / ${ids.length}`;
+    }
+  }
+
+  // System cards on the build map
+  for (const chapter of ['airframe', 'gimbal', 'gear']) {
+    const card = document.querySelector(`[data-map-chapter="${chapter}"]`);
+    if (!card) continue;
+    const ids = CHAPTER_STEPS[chapter];
+    const doneHere = ids.filter(id => stepById.get(id)?.checked).length;
+    const fill = $('.map-bar i', card);
+    const label = $('.map-progress-text', card);
+    if (fill) fill.style.width = `${Math.round((doneHere / ids.length) * 100)}%`;
+    if (label) label.textContent = `${doneHere} / ${ids.length}`;
+  }
+}
+
+function initProgress() {
+  const saved = new Set(readSavedSteps());
+  stepInputs.forEach(input => {
+    input.checked = saved.has(input.dataset.step);
+    syncStepVisual(input);
+    input.addEventListener('change', () => {
+      syncStepVisual(input);
+      saveProgress();
+      updateProgressUI();
+    });
+  });
+  updateProgressUI();
+
+  const resetBtn = $('#reset-progress');
+  if (resetBtn) {
+    let resetTimer = 0;
+    resetBtn.addEventListener('click', () => {
+      stepInputs.forEach(input => {
+        input.checked = false;
+        syncStepVisual(input);
+      });
+      saveProgress();
+      updateProgressUI();
+      resetBtn.textContent = 'Progress cleared';
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => { resetBtn.textContent = 'Reset progress'; }, 1800);
+    });
+  }
+}
+
+/* ==========================================================================
+   Print plan table
+   ========================================================================== */
+
+const CAT_LABEL = { airframe: 'Airframe', mounts: 'Mounts', gimbal: 'Gimbal' };
+const CAT_COLOR = { airframe: '#819caf', mounts: '#0c8b84', gimbal: '#f05a24' };
+const printState = { filter: 'all', query: '' };
+
+function printRow(part) {
+  const cat = CAT_LABEL[part.cat] || part.cat;
+  const matClass = part.material.startsWith('ABS') ? 'mat-abs' : 'mat-petg';
+  return `
+    <tr>
+      <td>${String(part.id).padStart(2, '0')}</td>
+      <td><span class="part-cat-dot" style="--cat:${CAT_COLOR[part.cat] || '#819caf'}"></span>${esc(part.part)}</td>
+      <td>${esc(cat)}</td>
+      <td><span class="mat-pill ${matClass}">${esc(part.material)}</span></td>
+      <td class="num">${part.mass.toFixed(1)}</td>
+      <td class="time-cell">${esc(part.time)}</td>
+      <td>${part.layer.toFixed(2)} mm</td>
+      <td>${part.walls}</td>
+      <td title="${esc(part.pattern)} Gyroid">${esc(part.infill)}</td>
+      <td title="Bed ${part.bed} °C">${esc(part.nozzle)}</td>
+    </tr>`;
+}
+
+function renderPrintTable() {
+  const body = $('#print-table-body');
+  const summary = $('#print-summary');
+  if (!body) return;
+
+  const q = printState.query.trim().toLowerCase();
+  const rows = PRINT_PARTS.filter(part => {
+    if (printState.filter !== 'all' && part.cat !== printState.filter) return false;
+    if (!q) return true;
+    const haystack = `${part.part} ${CAT_LABEL[part.cat] || ''} ${part.material}`.toLowerCase();
+    return haystack.includes(q);
+  });
+
+  body.innerHTML = rows.length
+    ? rows.map(printRow).join('')
+    : '<tr class="empty-row"><td colspan="10">No print jobs match that search. Try another part name or clear the filters.</td></tr>';
+
+  if (summary) summary.textContent = `Showing ${rows.length} of ${PRINT_PARTS.length}`;
+}
+
+function initPrintTable() {
+  const searchInput = $('#print-search');
+  $$('[data-print-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      printState.filter = btn.dataset.printFilter || 'all';
+      $$('[data-print-filter]').forEach(other => {
+        const on = other === btn;
+        other.classList.toggle('is-active', on);
+        other.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderPrintTable();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      printState.query = searchInput.value;
+      renderPrintTable();
+    });
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        printState.query = '';
+        renderPrintTable();
+      }
+    });
+  }
+  // Jump links from the PETG callout: apply a filter, then bring the print table into view.
+  $$('[data-print-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chip = document.querySelector(`[data-print-filter="${btn.dataset.printJump}"]`);
+      if (chip) chip.click();
+      const panel = $('.print-table-panel');
+      if (panel) panel.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  renderPrintTable();
+}
+
+/* ==========================================================================
+   Weigh-in calculator
+   ========================================================================== */
+
+const MASS_DEFAULTS = { airframe: 6250.19, gear: 175.71 };
+const MASS_CEILING = 6900; // grams, ready to fly
+const MASS_REFERENCE = MASS_DEFAULTS.airframe + MASS_DEFAULTS.gear;
+const massFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function parseMass(value) {
+  const raw = String(value ?? '').trim().replace(',', '.');
+  if (!raw) return NaN;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 ? n : NaN;
+}
+
+function updateMass() {
+  const airInput = $('#mass-airframe');
+  const gearInput = $('#mass-gear');
+  const result = $('#mass-result');
+  const totalEl = $('#mass-total');
+  const statusEl = $('#mass-status');
+  const marginEl = $('#mass-margin');
+  const meterFill = $('#mass-meter-fill');
+  const noteEl = $('#mass-note');
+  if (!airInput || !gearInput || !result || !totalEl) return;
+
+  const nonGear = parseMass(airInput.value);
+  const gear = parseMass(gearInput.value);
+  const valid = Number.isFinite(nonGear) && Number.isFinite(gear);
+
+  [airInput, gearInput].forEach(input => {
+    const ok = Number.isFinite(parseMass(input.value));
+    input.closest('label')?.classList.toggle('is-invalid', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  });
+
+  if (!valid) {
+    result.dataset.state = 'invalid';
+    totalEl.innerHTML = '—';
+    if (statusEl) statusEl.textContent = 'Check inputs';
+    if (marginEl) marginEl.textContent = 'Enter both masses in grams';
+    if (meterFill) meterFill.style.width = '0%';
+    if (noteEl) noteEl.textContent = 'Enter both masses as positive numbers in grams to see your total and margin against the 6,900 g ceiling.';
+    return;
+  }
+
+  const total = nonGear + gear;
+  const margin = MASS_CEILING - total;
+  const maxNonGear = Math.max(0, MASS_CEILING - gear);
+  const share = Math.max(0, Math.min(100, (total / MASS_CEILING) * 100));
+
+  totalEl.innerHTML = `${massFormat.format(total)}<small>g</small>`;
+  if (meterFill) meterFill.style.width = `${share.toFixed(2)}%`;
+
+  let state = 'ok';
+  if (margin < 0) state = 'over';
+  else if (margin < 100) state = 'warn';
+  result.dataset.state = state;
+
+  if (state === 'over') {
+    if (statusEl) statusEl.textContent = 'Over the ceiling';
+    if (marginEl) marginEl.textContent = `${massFormat.format(Math.abs(margin))} g above 6,900 g`;
+    if (noteEl) {
+      noteEl.innerHTML = `Over the ceiling by <b>${massFormat.format(Math.abs(margin))} g</b>. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Lighten the build before flight.`;
+    }
+  } else if (state === 'warn') {
+    if (statusEl) statusEl.textContent = 'Close to ceiling';
+    if (marginEl) marginEl.textContent = `${massFormat.format(margin)} g below the ceiling`;
+    if (noteEl) {
+      noteEl.innerHTML = `Only <b>${massFormat.format(margin)} g</b> of margin left. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Recheck the scale and keep the ready-to-fly total under 6,900 g.`;
+    }
+  } else {
+    if (statusEl) statusEl.textContent = 'Within budget';
+    if (marginEl) marginEl.textContent = `${massFormat.format(margin)} g below the ceiling`;
+    if (noteEl) {
+      noteEl.innerHTML = `At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Ready-to-fly weight must be under 6,900 g with allowance for scale uncertainty.`;
+    }
+  }
+}
+
+function initMassCalculator() {
+  const airInput = $('#mass-airframe');
+  const gearInput = $('#mass-gear');
+  if (!airInput || !gearInput) return;
+  [airInput, gearInput].forEach(input => {
+    input.addEventListener('input', updateMass);
+    input.addEventListener('change', updateMass);
+  });
+  const resetBtn = $('#mass-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      airInput.value = String(MASS_DEFAULTS.airframe);
+      gearInput.value = String(MASS_DEFAULTS.gear);
+      updateMass();
+    });
+  }
+  updateMass();
+}
+
+/* ==========================================================================
+   Figure lightbox
+   ========================================================================== */
+
+function initLightbox() {
+  const dialog = $('#lightbox');
+  const img = $('#lightbox-img');
+  const caption = $('#lightbox-caption');
+  const closeBtn = $('#lightbox-close');
+  if (!dialog || !img || !caption || typeof dialog.showModal !== 'function') return;
+
+  const close = () => {
+    if (dialog.open) dialog.close();
+  };
+
+  $$('[data-zoom]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const source = btn.dataset.zoom;
+      if (!source) return;
+      const thumb = $('img', btn);
+      img.src = source;
+      img.alt = thumb?.alt || btn.dataset.caption || 'Enlarged figure';
+      caption.textContent = btn.dataset.caption || '';
+      dialog.showModal();
+      document.body.classList.add('lightbox-open');
+    });
+  });
+
+  closeBtn?.addEventListener('click', close);
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('lightbox-open');
+    img.removeAttribute('src');
+    caption.textContent = '';
+  });
+}
+
+/* ==========================================================================
+   3D viewer boot + "Inspect in 3D" actions
+   ========================================================================== */
+
+let viewer = null;
+const viewerPromise = createViewer({
+  mount: $('#viewer'),
+  onStateChange: () => { /* Stage label, chips and part cards are handled inside viewer.js. */ }
+}).then(api => {
+  viewer = api;
+  window.falconViewer = api;
+  return api;
+}).catch(err => {
+  console.warn('3D viewer could not start:', err);
+  return null;
+});
+
+async function inspectInViewer(rawName, viewName) {
+  const viewerEl = $('#viewer');
+  const behaviour = prefersReducedMotion() ? 'auto' : 'smooth';
+  viewerEl?.scrollIntoView({ behavior: behaviour, block: 'center' });
+  const api = await viewerPromise;
+  if (!api) return;
+  if (viewName && api.views[viewName]) api.applyView(viewName);
+  if (rawName) {
+    const part = api.selectPartByRaw(rawName);
+    if (!part) console.warn(`No 3D part named "${rawName}"`);
+  }
+  if (viewerEl) viewerEl.focus({ preventScroll: true });
+}
+
+function initViewerActions() {
+  document.addEventListener('click', event => {
+    const inspectBtn = event.target.closest('[data-inspect-part]');
+    if (inspectBtn) {
+      event.preventDefault();
+      inspectInViewer(inspectBtn.dataset.inspectPart, inspectBtn.dataset.openView || null);
+      return;
+    }
+    const viewBtn = event.target.closest('[data-open-view]');
+    if (viewBtn) {
+      event.preventDefault();
+      inspectInViewer(viewBtn.dataset.inspectPart || null, viewBtn.dataset.openView);
+    }
+  });
+}
+
+/* ==========================================================================
+   Navigation: mobile menu, active link, scroll progress bar
+   ========================================================================== */
+
+function initNavigation() {
+  const menuToggle = $('#menu-toggle');
+  const siteNav = $('#site-nav');
+  const scrollBar = $('#scroll-bar');
+
+  const setMenu = open => {
+    if (!menuToggle || !siteNav) return;
+    siteNav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    setMenu(!siteNav.classList.contains('is-open'));
+  });
+  siteNav?.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', event => {
+    if (!siteNav?.classList.contains('is-open')) return;
+    if (!siteNav.contains(event.target) && !menuToggle?.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && siteNav?.classList.contains('is-open')) {
+      setMenu(false);
+      menuToggle?.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1080) setMenu(false);
+  });
+
+  const navIds = ['overview', 'model', 'prepare', 'airframe', 'gimbal', 'gear', 'finish', 'files'];
+  const navLinks = new Map($$('.nav-link').map(link => [link.getAttribute('href').slice(1), link]));
+  let ticking = false;
+
+  const updateOnScroll = () => {
+    const y = window.scrollY || window.pageYOffset || 0;
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (scrollBar) scrollBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100)).toFixed(2)}%`;
+
+    const topbarH = parseFloat(getComputedStyle(doc).getPropertyValue('--topbar-h')) || 74;
+    const marker = y + topbarH + 130;
+    let current = 'overview';
+    for (const id of navIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const top = el.getBoundingClientRect().top + y;
+      if (top <= marker) current = id;
+    }
+    if (y >= max - 2) current = 'files';
+
+    navLinks.forEach((link, id) => {
+      const on = id === current;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      updateOnScroll();
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updateOnScroll);
+  updateOnScroll();
+}
+
+/* ==========================================================================
+   Boot
+   ========================================================================== */
+
+initProgress();
+initPrintTable();
+initMassCalculator();
+initLightbox();
+initViewerActions();
+initNavigation();
+
+// Small public handle for debugging and automated checks.
+window.falconGuide = {
+  getViewer: () => viewer,
+  updateProgressUI,
+  renderPrintTable,
+  updateMass
+};

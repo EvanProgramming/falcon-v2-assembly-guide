@@ -1,0 +1,52 @@
+id,kit,part,printer,group,material,quantity,plate_g,model_g,seconds,layer_mm,walls,infill,pattern,brim_mm,supports,nozzle_first_C,nozzle_rest_C,bed_C
+1,01_Airframe_P1S,nose_blank,P1S,airframe,BING3D ABS/ASA,1,8.16,7.91523,1650,0.2,1,3%,gyroid,4,off,235,235,65
+2,01_Airframe_P1S,fuse1,P1S,airframe,BING3D ABS/ASA,1,54.81,54.36866,9123,0.2,1,3%,gyroid,4,off,235,235,65
+3,01_Airframe_P1S,fuse2,P1S,airframe,BING3D ABS/ASA,1,100.79,100.2596,16237,0.2,1,3%,gyroid,4,off,235,235,65
+4,01_Airframe_P1S,fuse3,P1S,airframe,BING3D ABS/ASA,1,106.53,93.76475,19136,0.2,1,3%,gyroid,4,tree(auto),235,235,65
+5,01_Airframe_P1S,payload_bay_blank,P1S,airframe,BING3D ABS/ASA,1,90.65,83.22736,16125,0.2,1,3%,gyroid,4,normal(auto),235,235,65
+6,01_Airframe_P1S,canopy1,P1S,airframe,BING3D ABS/ASA,1,26.18,25.82348,4424,0.2,1,3%,gyroid,4,off,235,235,65
+7,01_Airframe_P1S,canopy2,P1S,airframe,BING3D ABS/ASA,1,20.47,20.11195,3655,0.2,1,3%,gyroid,4,off,235,235,65
+8,01_Airframe_P1S,hatch1,P1S,airframe,BING3D ABS/ASA,1,16.95,16.69852,3307,0.2,1,3%,gyroid,4,off,235,235,65
+9,01_Airframe_P1S,hatch2,P1S,airframe,BING3D ABS/ASA,1,13.31,13.05001,2681,0.2,1,3%,gyroid,4,off,235,235,65
+10,01_Airframe_P1S,wing1_source,P1S,airframe,BING3D ABS/ASA,1,107.79,107.29673,18593,0.2,1,3%,adaptivecubic,4,off,235,235,65
+11,01_Airframe_P1S,wing1_mirror,P1S,airframe,BING3D ABS/ASA,1,107.45,106.95549,18351,0.2,1,3%,adaptivecubic,4,off,235,235,65
+12,01_Airframe_P1S,wing2_source,P1S,airframe,BING3D ABS/ASA,1,86.22,85.83538,14738,0.2,1,3%,adaptivecubic,4,off,235,235,65
+13,01_Airframe_P1S,wing2_mirror,P1S,airframe,BING3D ABS/ASA,1,86.21,85.82472,14884,0.2,1,3%,adaptivecubic,4,off,235,235,65
+14,01_Airframe_P1S,wing3_no_hole_source,P1S,airframe,BING3D ABS/ASA,1,65.56,65.21926,10989,0.2,1,3%,adaptivecubic,4,off,235,235,65
+15,01_Airframe_P1S,wing3_no_hole_mirror,P1S,airframe,BING3D ABS/ASA,1,65.59,65.24756,11085,0.2,1,3%,adaptivecubic,4,off,235,235,65
+16,01_Airframe_P1S,wing4_source,P1S,airframe,BING3D ABS/ASA,1,37.15,36.76353,6669,0.2,1,3%,adaptivecubic,4,off,235,235,65
+17,01_Airframe_P1S,wing4_mirror,P1S,airframe,BING3D ABS/ASA,1,37.06,36.67247,6671,0.2,1,3%,adaptivecubic,4,off,235,235,65
+18,01_Airframe_P1S,wing5_source,P1S,airframe,BING3D ABS/ASA,1,29.12,28.7322,5210,0.2,1,3%,adaptivecubic,4,off,235,235,65
+19,01_Airframe_P1S,wing5_mirror,P1S,airframe,BING3D ABS/ASA,1,29.12,28.7332,5229,0.2,1,3%,adaptivecubic,4,off,235,235,65
+20,01_Airframe_P1S,tail1,P1S,airframe,BING3D ABS/ASA,1,49.43,49.14499,7763,0.2,1,3%,gyroid,4,off,235,235,65
+21,01_Airframe_P1S,tail2,P1S,airframe,BING3D ABS/ASA,1,70.86,70.56991,12132,0.2,1,3%,gyroid,4,off,235,235,65
+22,01_Airframe_P1S,hstab1_source,P1S,airframe,BING3D ABS/ASA,1,27.74,26.70074,5440,0.2,1,3%,adaptivecubic,4,tree(auto),235,235,65
+23,01_Airframe_P1S,hstab1_mirror,P1S,airframe,BING3D ABS/ASA,1,27.74,26.70183,5438,0.2,1,3%,adaptivecubic,4,tree(auto),235,235,65
+24,01_Airframe_P1S,hstab2_source,P1S,airframe,BING3D ABS/ASA,1,4.5,4.2596,1311,0.2,1,3%,adaptivecubic,4,off,235,235,65
+25,01_Airframe_P1S,hstab2_mirror,P1S,airframe,BING3D ABS/ASA,1,4.51,4.26085,1317,0.2,1,3%,adaptivecubic,4,off,235,235,65
+26,01_Airframe_P1S,vstab1,P1S,airframe,BING3D ABS/ASA,1,22.1,21.05744,4735,0.2,1,3%,adaptivecubic,4,tree(auto),235,235,65
+27,01_Airframe_P1S,vstab2,P1S,airframe,BING3D ABS/ASA,1,2.88,2.65468,1042,0.2,1,3%,adaptivecubic,4,off,235,235,65
+28,01_Airframe_P1S,rudder,P1S,airframe,BING3D ABS/ASA,1,8.68,8.4719,3358,0.2,1,3%,adaptivecubic,6,off,235,235,65
+29,01_Airframe_P1S,aileron_source,P1S,airframe,BING3D ABS/ASA,1,16.41,16.1701,4729,0.2,1,3%,adaptivecubic,6,off,235,235,65
+30,01_Airframe_P1S,aileron_mirror,P1S,airframe,BING3D ABS/ASA,1,16.41,16.17133,4728,0.2,1,3%,adaptivecubic,6,off,235,235,65
+31,01_Airframe_P1S,flap_source,P1S,airframe,BING3D ABS/ASA,1,17.46,17.21143,4748,0.2,1,3%,adaptivecubic,6,off,235,235,65
+32,01_Airframe_P1S,flap_mirror,P1S,airframe,BING3D ABS/ASA,1,17.46,17.21155,4749,0.2,1,3%,adaptivecubic,6,off,235,235,65
+33,01_Airframe_P1S,elevator_source,P1S,airframe,BING3D ABS/ASA,1,9.58,9.37708,3704,0.2,1,3%,adaptivecubic,6,off,235,235,65
+34,01_Airframe_P1S,elevator_mirror,P1S,airframe,BING3D ABS/ASA,1,9.58,9.37545,3700,0.2,1,3%,adaptivecubic,6,off,235,235,65
+35,01_Airframe_P1S,motor_mount_source,P1S,airframe_mount,Bambu PETG HF,1,10.72,10.62286,2164,0.2,3,25%,gyroid,0,off,230,245,70
+36,01_Airframe_P1S,motor_mount_mirror,P1S,airframe_mount,Bambu PETG HF,1,10.73,10.63276,2171,0.2,3,25%,gyroid,0,off,230,245,70
+37,01_Airframe_P1S,wing_bay_source,P1S,airframe_mount,Bambu PETG HF,1,20.03,19.93595,2457,0.2,3,25%,gyroid,0,off,230,245,70
+38,01_Airframe_P1S,wing_bay_mirror,P1S,airframe_mount,Bambu PETG HF,1,20.03,19.93712,2454,0.2,3,25%,gyroid,0,off,230,245,70
+39,01_Airframe_P1S,flap_bay_source,P1S,airframe_mount,Bambu PETG HF,1,9.04,8.9433,1606,0.2,3,25%,gyroid,0,off,230,245,70
+40,01_Airframe_P1S,flap_bay_mirror,P1S,airframe_mount,Bambu PETG HF,1,9.04,8.94587,1605,0.2,3,25%,gyroid,0,off,230,245,70
+41,02_Gimbal_P2S,high_resolution_receiver,P2S,gimbal_receiver,Bambu PETG HF,1,159.39,148.92249,18113,0.2,2,4%,gyroid,8,tree(auto),230,245,70
+42,02_Gimbal_P2S,common_cartridge,P2S,gimbal_head,Bambu PETG HF,1,30.1,25.31241,8625,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+43,02_Gimbal_P2S,yaw_fork,P2S,gimbal_head,Bambu PETG HF,1,32.83,26.78151,5532,0.2,4,30%,gyroid,5,tree(auto),230,245,70
+44,02_Gimbal_P2S,rear_drum,P2S,gimbal_head,Bambu PETG HF,1,54.49,41.93925,10081,0.2,4,30%,gyroid,5,tree(auto),230,245,70
+45,02_Gimbal_P2S,front_cowl,P2S,gimbal_head,Bambu PETG HF,1,14.24,12.42571,3204,0.2,4,30%,gyroid,5,tree(auto),230,245,70
+46,02_Gimbal_P2S,bearing_retainer,P2S,gimbal_head,Bambu PETG HF,1,0.9,0.81446,658,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+47,02_Gimbal_P2S,IMX678_edge_frame,P2S,gimbal_head,Bambu PETG HF,1,11.18,9.79078,5320,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+48,02_Gimbal_P2S,IMX678_keeper_left,P2S,gimbal_head,Bambu PETG HF,1,1.18,1.02366,736,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+49,02_Gimbal_P2S,IMX678_keeper_right,P2S,gimbal_head,Bambu PETG HF,1,1.19,1.02727,742,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+50,02_Gimbal_P2S,Tiny1C_flange_adapter,P2S,gimbal_head,Bambu PETG HF,1,6.47,5.53576,3513,0.12,4,40%,gyroid,4,tree(auto),230,245,70
+51,02_Gimbal_P2S,Tiny1C_open_bezel,P2S,gimbal_head,Bambu PETG HF,1,0.81,0.67294,702,0.12,4,40%,gyroid,4,tree(auto),230,245,70
