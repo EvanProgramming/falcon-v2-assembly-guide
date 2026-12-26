@@ -1,8 +1,18 @@
 # Falcon V2 · Revision D — Interactive Assembly Guide
 
-Offline static website for building the modified Titan Dynamics Falcon V2 (Revision D): printed airframe, dockable light-frame dual-camera gimbal, fixed wheeled landing gear, electronics, and bench checks.
+**Live guide (share this link):** <https://evanprogramming.github.io/falcon-v2-assembly-guide/>
 
-## Run it
+Public static website for building the modified Titan Dynamics Falcon V2 (Revision D): printed airframe, dockable light-frame dual-camera gimbal, fixed wheeled landing gear, electronics, wiring and bench checks.
+
+## Share it
+
+- The guide is hosted free on **GitHub Pages** from the public repo [`EvanProgramming/falcon-v2-assembly-guide`](https://github.com/EvanProgramming/falcon-v2-assembly-guide). Anyone can open the link in a browser — phone, tablet or computer — with nothing to install.
+- Every push to `main` redeploys automatically through `.github/workflows/pages.yml` (no build step; the whole folder is uploaded as the site).
+- Link previews use the Open Graph / Twitter tags in `index.html` and the 1200 × 630 card `assets/img/og-card.png`.
+- The footer of the page links to the live URL, so a downloaded copy still points people online.
+- To update the site: edit the files, commit, and `git push` (or run **Actions → Deploy guide to GitHub Pages → Run workflow** in GitHub).
+
+## Run it locally
 
 The site uses ES modules and loads a local GLB file, so open it through a small local server rather than double-clicking `index.html`.
 
