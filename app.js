@@ -1,5 +1,5 @@
-import { createViewer } from './viewer.js';
-import { PRINT_PARTS } from './data.js';
+import { createViewer } from './viewer.js?rev=d13';
+import { PRINT_PARTS, PLATES } from './data.js?rev=d13';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions
@@ -116,6 +116,19 @@ function initProgress() {
   });
   updateProgressUI();
 
+  function restoreChecks() {
+    const saved = new Set(readSavedSteps());
+    stepInputs.forEach(input => {
+      input.checked = saved.has(input.dataset.step);
+      syncStepVisual(input);
+    });
+    updateProgressUI();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY) restoreChecks();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreChecks(); });
+
   const resetBtn = $('#reset-progress');
   if (resetBtn) {
     let resetTimer = 0;
@@ -137,92 +150,134 @@ function initProgress() {
    Print plan table
    ========================================================================== */
 
-const CAT_LABEL = { airframe: 'Airframe', mounts: 'Mounts', gimbal: 'Gimbal' };
-const CAT_COLOR = { airframe: '#819caf', mounts: '#0c8b84', gimbal: '#f05a24' };
+const CAT_LABEL = { airframe: 'Airframe', mounts: 'Mounts and covers', gimbal: 'Gimbal', gauge: 'Gauge' };
+const CAT_COLOR = { airframe: '#819caf', mounts: '#0c8b84', gimbal: '#f05a24', gauge: '#bc8214' };
+const INVENTORY_KEY = 'falcon-v2-d-13mm-parts-v1';
 const printState = { filter: 'all', query: '' };
+const partId = id => String(id).padStart(2, '0');
+const inventory = new Set();
+
+function inventoryWarning() {
+  $('#inventory-help').textContent = 'Browser storage unavailable. Your ticks will only last until you reload the page.';
+}
+
+function updateInventory() {
+  const installed = inventory.size - Number(inventory.has(0));
+  $('#inventory-status').textContent = installed + ' / 51 installed parts on hand · gauge ' + (inventory.has(0) ? 'ready' : 'unchecked');
+}
 
 function printRow(part) {
-  const cat = CAT_LABEL[part.cat] || part.cat;
   const matClass = part.material.startsWith('ABS') ? 'mat-abs' : 'mat-petg';
-  return `
-    <tr>
-      <td>${String(part.id).padStart(2, '0')}</td>
-      <td><span class="part-cat-dot" style="--cat:${CAT_COLOR[part.cat] || '#819caf'}"></span>${esc(part.part)}</td>
-      <td>${esc(cat)}</td>
-      <td><span class="mat-pill ${matClass}">${esc(part.material)}</span></td>
-      <td class="num">${part.mass.toFixed(1)}</td>
-      <td class="time-cell">${esc(part.time)}</td>
-      <td>${part.layer.toFixed(2)} mm</td>
-      <td>${part.walls}</td>
-      <td title="${esc(part.pattern)} Gyroid">${esc(part.infill)}</td>
-      <td title="Bed ${part.bed} °C">${esc(part.nozzle)}</td>
-    </tr>`;
+  const name = esc(part.part.replaceAll('_', ' '));
+  const id = partId(part.id);
+  return [
+    '<tr><td><input type="checkbox" data-have="' + id + '" aria-label="Have ' + id + ' ' + name + '"' + (inventory.has(part.id) ? ' checked' : '') + '></td>',
+    '<td>' + id + '</td><td>' + partId(part.plate) + '</td>',
+    '<td><span class="part-cat-dot" style="--cat:' + CAT_COLOR[part.cat] + '"></span>' + name + '</td>',
+    '<td><span class="mat-pill ' + matClass + '">' + esc(part.material) + '</span></td>',
+    '<td class="num">' + part.mass.toFixed(2) + '</td>',
+    '<td>' + part.layer.toFixed(2) + ' mm</td><td>' + part.walls + '</td>',
+    '<td>' + esc(part.infill) + ' ' + (part.pattern === 'gyroid' ? 'Gyroid' : 'Adaptive Cubic') + '</td>',
+    '<td title="Bed ' + part.bed + ' °C">' + esc(part.nozzle) + '</td></tr>'
+  ].join('');
 }
 
 function renderPrintTable() {
   const body = $('#print-table-body');
-  const summary = $('#print-summary');
-  if (!body) return;
-
-  const q = printState.query.trim().toLowerCase();
+  const q = printState.query.trim().toLowerCase().replaceAll('_', ' ');
+  const plate = q.match(/^plate\s*0*(\d+)$/);
+  const id = q.match(/^(?:id\s*|#)?(\d+)$/);
   const rows = PRINT_PARTS.filter(part => {
     if (printState.filter !== 'all' && part.cat !== printState.filter) return false;
-    if (!q) return true;
-    const haystack = `${part.part} ${CAT_LABEL[part.cat] || ''} ${part.material}`.toLowerCase();
-    return haystack.includes(q);
+    if ($('#unchecked-only').checked && inventory.has(part.id)) return false;
+    if (plate) return part.plate === Number(plate[1]);
+    if (id) return part.id === Number(id[1]);
+    const terms = [part.part, CAT_LABEL[part.cat], part.material].join(' ').toLowerCase().replaceAll('_', ' ');
+    return terms.includes(q);
   });
+  body.innerHTML = rows.length ? rows.map(printRow).join('')
+    : '<tr class="empty-row"><td colspan="10">No matching parts. Clear the search or change the filters.</td></tr>';
+  $('#print-summary').textContent = 'Showing ' + rows.length + ' of ' + PRINT_PARTS.length;
+  updateInventory();
+}
 
-  body.innerHTML = rows.length
-    ? rows.map(printRow).join('')
-    : '<tr class="empty-row"><td colspan="10">No print jobs match that search. Try another part name or clear the filters.</td></tr>';
-
-  if (summary) summary.textContent = `Showing ${rows.length} of ${PRINT_PARTS.length}`;
+function renderPlates() {
+  function estimate(item) {
+    const minutes = Math.round(item.seconds / 60);
+    return Math.floor(minutes / 60) + 'h ' + partId(minutes % 60) + 'm / ' + item.grams.toFixed(2) + ' g';
+  }
+  $('#plate-body').innerHTML = PLATES.P1S.map((p, i) => {
+    const values = [partId(p.plate), p.name, p.ids.map(partId).join(' · '), p.material, estimate(p), estimate(PLATES.P2S[i])];
+    return '<tr>' + values.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
+  }).join('');
 }
 
 function initPrintTable() {
-  const searchInput = $('#print-search');
+  const search = $('#print-search');
+  const unchecked = $('#unchecked-only');
+  const body = $('#print-table-body');
+  const scroller = body.closest('.table-scroll');
+  try {
+    const saved = JSON.parse(localStorage.getItem(INVENTORY_KEY) || '[]');
+    if (Array.isArray(saved)) PRINT_PARTS.forEach(p => { if (saved.includes(p.id)) inventory.add(p.id); });
+  } catch { inventoryWarning(); }
+
+  function refresh() {
+    printState.query = search.value;
+    renderPrintTable();
+    scroller.scrollTo(0, 0);
+  }
+  body.addEventListener('change', event => {
+    const box = event.target.closest('[data-have]');
+    if (!box) return;
+    const id = Number(box.dataset.have);
+    if (box.checked) inventory.add(id);
+    else inventory.delete(id);
+    try { localStorage.setItem(INVENTORY_KEY, JSON.stringify([...inventory])); }
+    catch { inventoryWarning(); }
+    if (unchecked.checked) {
+      const row = box.closest('tr');
+      const next = row.nextElementSibling || row.previousElementSibling;
+      const focus = next?.querySelector('input').dataset.have;
+      renderPrintTable();
+      (body.querySelector('[data-have="' + focus + '"]') || unchecked).focus({ preventScroll: true });
+    } else updateInventory();
+  });
+  unchecked.addEventListener('change', refresh);
   $$('[data-print-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
-      printState.filter = btn.dataset.printFilter || 'all';
+      printState.filter = btn.dataset.printFilter;
       $$('[data-print-filter]').forEach(other => {
-        const on = other === btn;
-        other.classList.toggle('is-active', on);
-        other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        other.classList.toggle('is-active', other === btn);
+        other.setAttribute('aria-pressed', String(other === btn));
       });
-      renderPrintTable();
+      refresh();
     });
   });
-
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      printState.query = searchInput.value;
-      renderPrintTable();
-    });
-    searchInput.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && searchInput.value) {
-        searchInput.value = '';
-        printState.query = '';
-        renderPrintTable();
-      }
-    });
-  }
-  // Jump links from the PETG callout: apply a filter, then bring the print table into view.
+  search.addEventListener('input', refresh);
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      search.value = '';
+      refresh();
+    }
+  });
   $$('[data-print-jump]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const chip = document.querySelector(`[data-print-filter="${btn.dataset.printJump}"]`);
-      if (chip) chip.click();
-      const panel = $('.print-table-panel');
-      if (panel) panel.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      search.value = '';
+      unchecked.checked = false;
+      $('[data-print-filter="' + btn.dataset.printJump + '"]').click();
+      $('.print-table-panel').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   });
-  renderPrintTable();
+  renderPlates();
+  refresh();
 }
 
 /* ==========================================================================
    Weigh-in calculator
    ========================================================================== */
 
-const MASS_DEFAULTS = { airframe: 6250.19, gear: 175.71 };
+const MASS_DEFAULTS = { airframe: 6218.11, gear: 175.71 };
 const MASS_CEILING = 6900; // grams, ready to fly
 const MASS_REFERENCE = MASS_DEFAULTS.airframe + MASS_DEFAULTS.gear;
 const massFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

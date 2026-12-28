@@ -5,7 +5,7 @@ const GROUP_LABELS = ['Airframe', 'Dual camera gimbal', 'Main gear', 'Tailwheel'
 const GROUP_SHORT = ['Airframe', 'Gimbal', 'Main gear', 'Tailwheel'];
 const GROUP_COLORS = ['#9fb3c1', '#f2642a', '#0b8a86', '#e7a43a'];
 const GROUP_COUNTS = [37, 111, 31, 21];
-const MODEL_URL = './assets/models/Falcon_V2_D.glb';
+const MODEL_URL = './assets/models/Falcon_V2_D.glb?rev=d13';
 
 const VIEWS = {
   all:        { label: 'Complete',  eye: [1.22, 0.55, 1.0],  target: [0, 0.20, 0.055],  w: 1.95, h: 1.04, groups: [1, 1, 1, 1] },
@@ -66,8 +66,8 @@ const PART_INFO = {
   elevator_mirror: ['Elevator, left', 'Left elevator half. Hinges on a 3 mm rod.'],
   tail1: ['Tail 1 — rear boom', 'Aft fuselage between the gimbal receiver and the tail cone.'],
   tail2: ['Tail 2 — tail cone', 'Final tail shell. The tailwheel upper strip mounts underneath it.'],
-  motor_mount_source: ['Motor mount, right', 'High-temp PETG motor mount. Fits the 19–25 mm motor pattern.'],
-  motor_mount_mirror: ['Motor mount, left', 'High-temp PETG motor mount. Fits the 19–25 mm motor pattern.'],
+  motor_mount_source: ['Motor mount 35, right', 'PETG HF · Ø13.8 mm through-bore. Four fixed M3 holes, 19 mm across both opposite pairs. Check gauge 00 and actual motor clearance before bonding.'],
+  motor_mount_mirror: ['Motor mount 36, left', 'PETG HF · Ø13.8 mm through-bore. Four fixed M3 holes, 19 mm across both opposite pairs. Check gauge 00 and actual motor clearance before bonding.'],
   high_resolution_receiver: ['Gimbal receiver — fuse4 station', 'Fixed PETG fuselage section that replaces fuse4. The gimbal head docks into it from below.'],
 
   // Gimbal
@@ -602,6 +602,7 @@ export async function createViewer({ mount, onStateChange }) {
   function exitIsolate({ restoreSelection = true } = {}) {
     if (!state.isolated) return;
     const ctx = isolateCtx;
+    if (ctx.color && state.selected) state.selected.mesh.material.color.copy(ctx.color);
     state.isolated = false;
     isolateCtx = null;
     state.viewName = ctx.viewName;
@@ -649,7 +650,21 @@ export async function createViewer({ mount, onStateChange }) {
     updateShadow();
     const box = new THREE.Box3().setFromObject(part.mesh);
     box.expandByScalar(0.008);
-    fitToBox(box, 1.6, null, false);
+    const face = part.raw.startsWith('motor_mount') ? new THREE.Vector3(0.38, 0.45, 1) : null;
+    if (face) {
+      // Lighten the dark mount while inspecting the four webs around its bore.
+      isolateCtx.color = part.mesh.material.color.clone();
+      part.mesh.material.color.setHex(0x84aebf);
+    }
+    fitToBox(box, 1.6, face, false);
+    if (face) {
+      // Keep the face clear of the part card on narrow screens.
+      const shift = new THREE.Vector3(canvasHost.clientWidth < 620 ? 0 : -0.012, -0.010, 0)
+        .applyQuaternion(camera.quaternion);
+      controls.target.add(shift);
+      camera.position.add(shift);
+      controls.update();
+    }
     state.selected = part;
     renderInfoCard();
     refreshLayerUi();
@@ -1163,7 +1178,10 @@ export async function createViewer({ mount, onStateChange }) {
     },
     selectPartByRaw(raw) {
       const part = parts.find(p => p.raw === raw);
-      if (part) selectPart(part, { zoom: true });
+      if (part && raw.startsWith('motor_mount')) {
+        applyView('airframe', { instant: true, autoRotate: false });
+        selectPart(part, { isolate: true });
+      } else if (part) selectPart(part, { zoom: true });
       return part;
     },
     clearSelection,

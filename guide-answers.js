@@ -1,0 +1,89 @@
+import { stages, tasks, readProgress } from './stages.js';
+
+// Only return answers written for this airframe. No prompts or API keys leave the browser.
+const task = id => tasks.find(t => t.id === id);
+const stop = new Set(('a an the how where do i does have has is it in and on can cannot could my one go there you your need of with which what whats should would will please about me tell help we to this that from any much many used use for at or if are here be make recommend its fit into put get size length long mm set mount assembly assemble attach install connect build want like show more them these').split(' '));
+const synonyms = {bolts:'screw',bolt:'screw',fastener:'screw',hardware:'screw',adhesive:'glue',stick:'glue',bond:'glue',bonding:'glue',
+ wires:'wire',wiring:'wire',lead:'wire',cable:'wire',electricity:'power',voltage:'power',volt:'power',lipo:'battery',prop:'propeller',servoes:'servo',
+ tyres:'wheel',tyre:'wheel',tire:'wheel',mounts:'mount',rudders:'rudder',bearing:'bearing',rollers:'wheel',underside:'below',
+ distances:'spacing',spaced:'spacing',spin:'rotation',turn:'rotation',motorised:'motor',spinning:'rotation',attaching:'attach',sticky:'glue',
+ 'dp-490':'dp490',loctite:'416',lenght:'length',caliper:'tool',filming:'camera',escs:'esc',regs:'regulator',gyro:'imu',sensor:'imu',pitching:'pitch',tower:'stator'};
+function normal(text) {
+  return text.toLowerCase().replace(/tiny\s*1[\s-]*c/g,'tiny1c').replace(/dp[\s-]*490/g,'dp490').replace(/du[\s-]*bro/g,'dubro')
+    .replace(/tail[\s-]*wheel/g,'tailwheel').replace(/(\d)\s+mm\b/g,'$1mm').replace(/[×]/g,'x').replace(/[^a-z0-9.]+/g,' ').trim();
+}
+function tokens(text) {
+  const words=normal(text).split(' ').map(w=>w.replace(/\.$/,'')).map(w=>synonyms[w] || (w.length>3?w.replace(/s$/,''):w)).map(w=>synonyms[w]||w);
+  return [...new Set(words.filter(w=>w && !stop.has(w)))];
+}
+const index = tasks.map(t=>({ t, keys:tokens(t.words+' '+t.title), all:tokens(t.action+' '+t.notes.join(' ')) }));
+const idsFor = stage => stage.tasks.map(t=>t.id);
+const groupFor = id => stages.find(s=>idsFor(s).includes(id));
+const one = (id, text) => ({id, text, links:[id]});
+const rules = [
+  [/\b(416|dp490|epoxy|ab glue|structural adhesive)\b/, 'd2', 'Use tested two-part structural epoxy for the load-bearing gear joints. Keep 416 off those joints. The main pad gaps exceed the 0.15 mm gap fill listed for LOCTITE 416. Test DP490 or an equivalent on the actual materials and gaps.'],
+  [/\b(torque settings?|nm|n m|tightening torque|how tight|torque values?)\b/,'a3','The guide has no approved screw torque values. Identify the exact motor and fastener and use the manufacturer’s limits. Stop if the permitted thread depth or torque is uncertain.'],
+  [/\b(t65535|ams|p2s warning)\b/,'p1','The P2S slicer flagged T65535 in the AMS unload sequence. Verify the official preset, firmware and end sequence. Resolve the warning before printing.'],
+  [/\b(gear|wheel|tailwheel)\b.*\b(print\w*|plastic|printed|stl)\b|\b(print\w*|stl)\b.*\b(gear|wheel|tailwheel)\b/,'d1','Revision D uses stock wheels, pins and collars with cut carbon. There are no 3D-printed gear parts. Print page 6 of the gear PDF on A4 at 100% and verify both scale marks.'],
+  [/\b(plate|part|id)\s*41\b|servo cradle/,'a6','Keep part 41, the fixed gimbal receiver on plate 17 of the full D project. Omit the old B servo cradle, which used B part ID 41 on plate 16.'],
+  [/\b(plate 1[56]|reprint|slicer|petg|print settings?|infill|wall loops?|mount kit|what do i (need to )?print)\b/,'p1','Use gauge 00 first. In the mount kit use plate 1 for the gauge and plate 2 for both mounts. In the full D project use plates 15 and 16. Print the gauge and mounts in dry PETG HF at 100%, 0.20 mm layers, 5 walls, 6 top and bottom layers and 50% Gyroid. Keep supports off.'],
+  [/\b(yaw|pitch)\b.*\b(stop|pin)\b|\bstop pin\b/,'g3','The yaw stop is a Ø3 × 6 mm pin in the cartridge, projecting 3.4 mm below its face. The pitch stop is Ø2 × 6 mm in the fork, projecting 2.7 mm inboard. Verify engagement and clearance by hand before power.'],
+  [/\b(12v|12 v|power|voltage|supply|usb)\b.*\b(gimbal|camera|basecam|controller|imu)\b|\b(gimbal|camera|basecam|imu)\b.*\b(12v|power|voltage|supply|usb)\b/,'f3',task('f3').notes[0]],
+  [/\b(pin|dowel)\w*\b.*\b(axle|steel|wheel|liner)\b|\b(axle|steel|wheel|liner)\b.*\b(pin|dowel)/,'d4',task('d4').notes[0]],
+  [/\b(pilot|left|right|mirror|source)\b.*\b(35|36|wing|mount|side|source|mirror)\b|\b(35|36|mirror|source)\b.*\b(left|right|side|mount)\b/,'a3','From the pilot’s seat, 35 is the right mount and 36 is the left. On the mount plate 35 sits on the left of the bed and 36 on the right. Label both as you lift them.'],
+  [/\b(fly|flight ready|safe to|takeoff|ready for flight)\b/,'f5','This prototype has no established flight clearance. The checklist cannot certify it. Validate the mounts under thrust, torque, heat and vibration, the gear under load, and actual balance and control function. Stop for any failed check.']
+];
+const routes = [
+  [/idler|shoulder screw|locknut|shim/,'g4'],[/pitch.*(screw|bolt|motor|bell|stator)|(?:screw|bolt|motor).*pitch|626zz|retainer/,'g3'],
+  [/yaw.*(screw|bolt|motor|bell|stator)|(?:screw|bolt|motor).*yaw/,'g2'],[/dock|cartridge.*dowel/,'g1'],
+  [/imu|service loop/,'g7'],[/tiny1c|thermal|bezel/,'g6'],[/imx678|rgb|visible camera/,'g5'],[/cowl|gimbal.*(rub|bind|clearance)/,'g8'],
+  [/tailwheel.*(spring|servo|steer)|dubro|steering|spring/,'d6'],[/tail (post|strip)|upper strip|lower strip/,'d5'],
+  [/axle|liner|collar|end float|washer.*wheel/,'d4'],[/main pad|gear pad|fuselage pad/,'d3'],
+  [/spar/,'a4'],[/gauge|bore|shaft|hole pattern|19mm|16mm|motor.*(fit|clearance)/,'p1'],
+  [/servo.*(wire|lead)|gps|harness|\besc\b/,'a9'],[/balanc|\bcg\b/,'f4'],[/motor.*(direction|turn|rotat)|clockwise/,'f1']
+];
+const overview = s => ({text:s.tasks.map(t=>t.title).join(' → ')+'. '+s.check, links:idsFor(s)});
+export function answer(question, stage, last=null) {
+  const q=normal(question);
+  const context=last ? groupFor(last) : stage;
+  const prior=last && task(last);
+  const exact=tasks.find(t=>q===normal(t.question) || q===t.id || q==='step '+t.id);
+  if(exact) return one(exact.id,exact.notes.join('\n\n'));
+  if(/^(hi|hello|hey|help|start|how do i start|where do i start|what do i do|what should i do here)$/.test(q)) return overview(stage);
+  if(/^(next|what next|what s next|what is next|what comes next|then what|what do i do next)$/.test(q)) {
+    const next=last ? tasks[tasks.indexOf(prior)+1] : stage.tasks.find(t=>!readProgress().has(t.id)) || stages[stages.indexOf(stage)+1]?.tasks[0];
+    return next ? one(next.id,next.title+'. '+next.action) : overview(stages.at(-1));
+  }
+  if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
+    return {text:context.kit,links:idsFor(context)};
+  for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
+  if(/mount (the )?gimbal|attach (the )?gimbal|gimbal (mount|dock|attach)|remove (the )?gimbal/.test(q)) return one('g1',task('g1').notes.join('\n\n'));
+  if(/\b(gimbal|gimble)\b/.test(q) && !/screw|bolt|glue|power|rub|bind|volt|camera|wire|cable|dock|motor|pin|stop|clearance|imu|idler|yaw|pitch|heat|vibrat|usb|current|receiver|mount/.test(q))
+    return {text:'Start with the receiver and cartridge, then install the yaw motor, pitch drum and idler. Fit the cameras and route the leads before closing the cowl. Check both axes unpowered before the bench test.',links:['g1','g2','g3','g4','g5','g6','g7','g8']};
+  if(/(adhesive|bond|glue)/.test(q) && !/dowel|gimbal|wing|hinge|shell|spar|nose|motor|receiver|canopy|tail post/.test(q))
+    return {text:'Use tested structural epoxy on gear pads, carbon joints, axle cheeks, liners, embedded pin ends and the tail support. Keep moving parts and exposed pins dry. Use tested medium CA only on close-fitting shell seams. Test PETG joints separately.',links:['d2','d3','d4','d5','d6']};
+  if(/gimbal (motor|screw|bolt)|gimbal.*fastener/.test(q) && !/pitch|yaw/.test(q)) return {text:'Each GB2208 stator uses four M3×10 screws and 5 mm sleeves. The yaw bell takes four M2×10 and the pitch bell four M2×4. Verify permitted motor thread insertion before tightening.',links:['g2','g3']};
+  if(/(how to|how do i|assemble|build|install|what is|^)( the)? landing gear|^gear$/.test(q) && !/print|screw|height|pad|attach|wheel|clearance/.test(q))
+    return {text:'Check the paper pattern, cut the carbon, build both V-frames and bond the four pads to the fixed fuselage. Fit the main axle and wheels, then the tail support and steering. Validate the bonds and load capacity before ground trials.',links:['d1','d2','d3','d4','d5','d6','d7']};
+  if(/^(gimbal|gimble) camera|^camera(s)?$|camera assembly|install (both |the )?cameras/.test(q)) return overview(stages[7]);
+  if(/^(gimbal )?(guide|parts|tools|materials|supplies|hardware)$/.test(q)) return {text:context.kit,links:idsFor(context)};
+  const key=tokens(q);
+  let pick=routes.find(([re])=>re.test(q))?.[1];
+  if(!pick && prior && /^(tell me more|more|why|how|which screws|what screws|which bolts|what size|how many|what about the screws|and the screws|how long|where does it go|what order)$/.test(q)) pick=last;
+  if(!pick) {
+    const ranked=index.map(({t,keys,all})=>{
+      const matched=key.filter(w=>keys.includes(w)||all.includes(w));
+      const points=matched.reduce((sum,w)=>sum+(keys.includes(w)?3:1),0);
+      const bias=last===t.id?1.7:context.tasks.includes(t)?1:0;
+      return {t,points,score:points+bias,matched};
+    }).sort((a,b)=>b.score-a.score);
+    const [first,second]=ranked;
+    if(first.points>=2 && first.matched.length>=Math.max(1,Math.ceil(key.length*.35))) {
+      if(first.score===second.score && key.length<3) return {text:'Which part are you working on? Open a step below or include the part name in your question.',links:ranked.filter(x=>x.score===first.score).slice(0,4).map(x=>x.t.id)};
+      pick=first.t.id;
+    }
+  }
+  if(!pick) return {text:'I couldn’t find a specific answer in the Falcon guide. Try a part name or a step ID, or choose one of these instructions. Check with the component maker for missing specifications.',links:idsFor(context)};
+  const t=task(pick);
+  return one(pick,t.notes.join('\n\n'));
+}

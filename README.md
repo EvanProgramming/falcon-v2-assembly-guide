@@ -1,15 +1,48 @@
 # Falcon V2 · Revision D — Interactive Assembly Guide
 
-**Live guide (share this link):** <https://evanprogramming.github.io/falcon-v2-assembly-guide/>
+**Published site** · <https://evanprogramming.github.io/falcon-v2-assembly-guide/>
 
-Public static website for building the modified Titan Dynamics Falcon V2 (Revision D): printed airframe, dockable light-frame dual-camera gimbal, fixed wheeled landing gear, electronics, wiring and bench checks.
+Start with the [ten-stage assembly guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/). Select a task to see its drawing and instructions. The checkbox records completion. Use **Copy link** to send a stage to a teammate. To link directly to the gimbal, use [stage 7](https://evanprogramming.github.io/falcon-v2-assembly-guide/#gimbal). [Stage 8](https://evanprogramming.github.io/falcon-v2-assembly-guide/#cameras) covers the cameras and sensor.
+
+**Ask the guide** searches the local assembly notes and links to relevant tasks. It supports typed questions, suggested questions and follow-ups such as “What comes next?” It uses preset answers and keyword matching. There is no server, shared chat room or external AI service. Questions are kept in page memory and cleared on reload.
+
+The [technical reference](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html) contains the interactive 3D model, drawings, downloads, individual print settings and part inventory. Both views save the same checks in the current browser. Each teammate has their own progress.
+
+For local use on macOS, open [start.command](start.command).
+
+## What to print
+
+For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. The wheeled gear uses carbon stock and standard hardware. Print [the paper pattern](assets/files/Falcon_D_wheels.pdf#page=6) at 100% on A4 and measure the scale marks.
+
+1. Open the mount kit for [P1S](assets/files/Falcon_mounts_P1S.3mf) or [P2S](assets/files/Falcon_mounts_P2S.3mf), or use the [STL bundle](assets/files/Falcon_V2_mounts_13mm.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
+2. Use plate 1 to print gauge 00 in PETG HF. Check both unpowered motors with props removed. Never put the screws through the thin gauge. Check four M3 holes spaced 19 mm across both opposite pairs, a rotating diameter up to 13 mm and maximum projection of 12.3 mm towards the wing.
+3. If both motors pass and the mounts are needed, use plate 2 for right 35 and left 36. Verify screw length, head clearance, load, heat and vibration on the actual assembly. The CAD contains the mounts but omits the motors. This is a prototype.
+
+**P2S** · The slicer flagged <code>T65535</code> during the stock AMS unload sequence. Check the official printer profile, firmware and end sequence. Resolve the warning and review a fresh slice before printing.
+
+Individual STL files in millimetres · [00 gauge](assets/files/00_motor_fit_gauge.stl) · [35 right](assets/files/35_right_source.stl) · [36 left](assets/files/36_left_mirror.stl)
+
+### Full projects
+
+Choose [P1S](assets/files/Falcon_V2_P1S_base.3mf) or [P2S](assets/files/Falcon_V2_P2S_base.3mf) for a new aircraft. Each project includes the same gauge and mounts as the standalone kit. The two routes overlap.
+
+| Full D plate | Part IDs | Contents |
+| --- | --- | --- |
+| 01–14 | 01–34 | ABS/ASA shells and control surfaces |
+| 15 | 00, 37–40 | Fit gauge and four PETG HF bay covers |
+| 16 | 35–36 | Revised PETG HF mounts |
+| 17 | 41 | Fixed gimbal receiver in place of fuse4 |
+| 18–20 | 42–51 | Ten gimbal head pieces |
+
+In older guided B projects, part 41 on plate 16 was the gear servo cradle. Omit that cradle. B parts 42–52 map to D parts 41–51. The [parts CSV](assets/files/Falcon_V2_D_print_list.csv) uses Revision D IDs. The [plate CSV](assets/files/Falcon_V2_D_plates.csv) contains full plate time and filament estimates for both printers.
+
 
 ## Share it
 
 - The guide is hosted free on **GitHub Pages** from the public repo [`EvanProgramming/falcon-v2-assembly-guide`](https://github.com/EvanProgramming/falcon-v2-assembly-guide). Anyone can open the link in a browser — phone, tablet or computer — with nothing to install.
 - Every push to `main` redeploys automatically through `.github/workflows/pages.yml` (no build step; the whole folder is uploaded as the site).
 - Link previews use the Open Graph / Twitter tags in `index.html` and the 1200 × 630 card `assets/img/og-card.png`.
-- The footer of the page links to the live URL, so a downloaded copy still points people online.
+- Use **Copy link** to copy the public URL of the selected stage. The link contains no personal progress or chat data.
 - To update the site: edit the files, commit, and `git push` (or run **Actions → Deploy guide to GitHub Pages → Run workflow** in GitHub).
 
 ## Run it locally
@@ -17,13 +50,13 @@ Public static website for building the modified Titan Dynamics Falcon V2 (Revisi
 The site uses ES modules and loads a local GLB file, so open it through a small local server rather than double-clicking `index.html`.
 
 ```bash
-cd "/Users/evangong/Documents/Conrad Challenge/falcon-v2-assembly-guide"
+cd falcon-v2-assembly-guide
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
 Then open <http://127.0.0.1:8765/>. On macOS you can also double-click `start.command`.
 
-Everything is self-hosted (Three.js, fonts, images, model, downloads). After the page loads, no internet connection is needed.
+All guide assets are self-hosted. Leave the local server running while using the local copy. Manufacturer links require an internet connection.
 
 ## What is in the guide
 
@@ -31,29 +64,33 @@ Everything is self-hosted (Three.js, fonts, images, model, downloads). After the
 | --- | --- |
 | Overview | Revision D system map and what changed from the B kit |
 | 3D model | All 200 parts in four layers; views, explode, gimbal detach, search, picking, isolate, fullscreen |
-| Prepare | 51-job print plan with filter/search, PETG callout (17 high-temp parts), filament profiles, hardware BOM, tools |
+| Prepare | 51 installed prints + 1 fit gauge, searchable checklist, plate estimates, profiles, hardware and tools |
 | Airframe | 9 steps — PETG mounts & bay covers feature, inserts, wing spar set, hinges, spine + fixed receiver, tail, close-out, component & wiring plan; carbon map and six-point sign-off |
 | Gimbal | 8 steps — dock, yaw fork, pitch drum, idler, RGB, thermal, IMU/loom, cowl and bench test |
 | Gear | 7 steps — carbon cuts, V-frames, axles/wheels, tailwheel, steering servo, final checks |
 | Finish | 5 steps — propulsion/wiring, controls, gimbal bench test, weigh-in calculator, ground roll |
-| Files | CAD, manuals, BOM/cut CSVs, print list, and P1S/P2S profile starters |
+| Files | CAD, manuals, BOM/cut CSVs, print list, and full P1S and P2S projects and mount kits |
 
-Build progress covers 31 steps and is saved in the browser (`localStorage`); use **Reset progress** in the footer to clear it.
+The browser saves the 31 assembly steps separately from the print inventory. **Reset progress** in the footer clears assembly steps. Tick or untick individual parts in Prepare to change the inventory. If you checked steps in the earlier version, revisit P1, A3 and F1.
 
 ## Files
 
-- `index.html` — page content and layout
+- `index.html`, `assembly.css` and `assembly.js` — the ten-stage guide, drawings, step links and printable checklist
+- `stages.js` — the stage order, task IDs, short instructions, questions and drawing paths
+- `ask.js`, `ask.css`, `guide-answers.js` and `reference-help.js` — in-browser question matching and the chat on both views
+- `reference.html` — the detailed technical reference
 - `styles.css` — styles
 - `app.js` — progress tracking, print table, mass calculator, lightbox, navigation, 3D viewer hooks
 - `viewer.js` — WebGL 3D explorer
-- `data.js` — print-plan rows (`PRINT_PARTS`)
+- `data.js` — part rows (`PRINT_PARTS`) and full-project plate estimates (`PLATES`)
 - `assets/` — images, stills, fonts, `Falcon_V2_D.glb`, and downloadable reference files
 - `assets/img/airframe/` — airframe figures: PETG parts plate, exploded spine, gimbal dock close-up, and the wing-spar, tail and wiring diagrams (SVG)
 - `vendor/three/` — Three.js 0.160.1 and OrbitControls (MIT)
 
 ## Editing
 
-- Print jobs live in `data.js`; checklist steps are the `.step-input[data-step]` inputs in `index.html` with chapter lists in `app.js` (`CHAPTER_STEPS`, `TOTAL_STEPS`).
+- Print settings and plate estimates live in `data.js`. Checklist steps are the `.step-input[data-step]` inputs in `reference.html` with chapter lists in `app.js` (`CHAPTER_STEPS`, `TOTAL_STEPS`).
 - The mass calculator defaults and ceiling are constants near the top of the calculator section in `app.js` (`MASS_DEFAULTS`, `MASS_CEILING`).
 - Parts, materials, and raw names used by "Inspect in 3D" buttons come from `viewer.js` (`PARTS`).
-- The 3MF files are B-era profile starters; skip old plate 41 (the servo cradle) because Revision D has no printed gear parts.
+- The full 3MF filenames retain the original asset paths for existing links. The internal project titles and browser downloads identify Revision D. Each has 52 objects on 20 plates. Keep the mount kit and full project consistent when revising parts 00, 35 or 36.
+- Bambu Studio 02.09.02.62 generated the baseline estimates. Plate totals include slicing allowances. Individual P1S model masses use positive extrusion on model paths, excluding support, brim, wipe and priming moves. The calculator excludes the gauge and adds the earlier 4,534.95 g allowance for equipment plus the 175.71 g gear estimate. The shell density setting changed from 1.07 to 1.04 g/cm³. Verify actual mass and balance with the installed equipment.
