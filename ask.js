@@ -1,6 +1,6 @@
-import {pick, homeUrl, refUrl, query} from './locale.js?rev=e3a';
-import { stages, tasks } from './stages.js?rev=e3a';
-import { answer } from './guide-answers.js?rev=e3a';
+import {pick, homeUrl, refUrl, query} from './locale.js?rev=e4a';
+import { stages, tasks } from './stages.js?rev=e4a';
+import { answer } from './guide-answers.js?rev=e4a';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';
@@ -53,8 +53,9 @@ function reply(q) {
   if(!q.trim()) return;
   const prompt=message(q,true);
   const findProject = /snapmaker|anycubic|kobra|ender.?3|v3 ?se|creality|创想三维|快造|纵维立方|打印机型号|下载工程|printer project|download.*3mf|\b(?:u1|s1|p1s|p2s|a1(?=.*print|.*3mf|.*打印))\b/i.test(q) && !/t65535|ams|warning|警告|65c|r2/i.test(q);
-  const e3 = /\be3\b|e3版|叉销|split fork|petg.*(gear|起落架)|(gear|起落架).*petg/i.test(q);
-  const result = e3 ? {text:pick('E3 uses 21 PETG HF parts and eight headed forks. Plate 1 is a separate trial joint. The hooks have only been checked in CAD. Keep the wheels unloaded and steering disconnected. No taxiing or flight.','E3 共 21 个 PETG HF 装机件，包含八根带头叉销。第 1 盘仅试装。倒钩仅经过模型检查。禁止机轮承重、滑行或飞行，转向舵机保持断电。'),links:[]} : findProject ? {text:pick(
+  const e3 = /\be3\b|e3版/i.test(q);
+  const e4 = !e3 && /\be4\b|e4版|叉销|split fork|petg.*(gear|起落架)|(gear|起落架).*petg|tailwheel|tail wheel|thread.?lock|957|尾轮|螺纹锁固|416.*(gear|轮)/i.test(q);
+  const result = e4 ? {text:pick('E4 uses 27 PETG HF parts. Keep the servo and two 957 springs. Each printed pin takes one short clip. If you printed E3, keep plates 2, 4 and 5. The original 957 screw requires threadlocker. Do not use 416 there. E4 avoids that screw. Bench only, no taxiing or flight.','E4 有 27 个 PETG HF 装机件。沿用舵机和两根 957 弹簧，每根打印圆销配一根短叉销。已打印 E3 可保留第 2、4、5 盘。原装 957 螺钉需要螺纹锁固剂，不可用 416 替代。E4 取消了这颗螺钉。仅供台架试验，禁止滑行或飞行。'),links:[]} : e3 ? {text:pick('E3 uses 21 PETG HF parts and eight headed forks. Plate 1 is a separate trial joint. The hooks have only been checked in CAD. Keep the wheels unloaded and steering disconnected. No taxiing or flight.','E3 共 21 个 PETG HF 装机件，包含八根带头叉销。第 1 盘仅试装。倒钩仅经过模型检查。禁止机轮承重、滑行或飞行，转向舵机保持断电。'),links:[]} : findProject ? {text:pick(
     'Choose your 0.4 mm printer under All projects. Use Snapmaker Orca for U1 or Ender-3 V3 SE, Anycubic Slicer Next for Kobra S1 or S1 Combo, and Bambu Studio for A1, P1S or P2S. A1 and V3 SE ABS layouts are references only. Both main frames exceed the V3 SE bed. Open the 3MF as a project, re-slice and review all warnings.',
     '在“全部工程”中选择 0.4 mm 喷嘴机型。U1 或 Ender-3 V3 SE 用 Snapmaker Orca，Kobra S1 或 S1 Combo 用 Anycubic Slicer Next，A1、P1S 或 P2S 用 Bambu Studio。A1 和 V3 SE 的 ABS 排版仅供参考。两个主架均超出 V3 SE 打印范围。将 3MF 作为工程打开，重新切片并检查所有警告。'
   ), links:[]} : answer(q,context,last);
@@ -62,7 +63,10 @@ function reply(q) {
   const bubble=message(result.text);
   const refs=add('div',bubble,'');
   refs.className='chat-refs';
-  if (e3) {
+  if (e4) {
+    const link=add('a',refs,pick('E4 manual ↗','E4 试装手册 ↗'));
+    link.href='e4.html'+query;
+  } else if (e3) {
     const link=add('a',refs,pick('E3 manual ↗','E3 试装手册 ↗'));
     link.href='e3.html'+query;
   } else if (findProject) {

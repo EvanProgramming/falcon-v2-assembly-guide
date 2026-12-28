@@ -1,5 +1,5 @@
-import {zh, refUrl} from './locale.js?rev=e3a';
-import {stageText, taskText} from './zh-stages.js?rev=e3a';
+import {zh, refUrl} from './locale.js?rev=e4a';
+import {stageText, taskText} from './zh-stages.js?rev=e4a';
 
 // Step IDs match the technical reference and shared links.
 const task = (id, title, action, drawing, question, words, ...notes) => ({

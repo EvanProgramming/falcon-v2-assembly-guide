@@ -1,6 +1,6 @@
-import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e3a';
-import {estimates} from './times.js?rev=e3a';
-import {PLATES} from './data.js?rev=e3a';
+import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4a';
+import {estimates} from './times.js?rev=e4a';
+import {PLATES} from './data.js?rev=e4a';
 
 const scopes = {all:['gear','carrier','mounts','base'], gear:['gear','carrier'], mounts:['mounts'], base:['base']};
 const labels = {
@@ -59,7 +59,7 @@ function content(scope) {
     t('Snapmaker U1 · E2 plates 2 and 3 ↗','Snapmaker U1 · E2 第 2、3 盘 ↗')+'</a></p>' : '';
   const times = !open && scopes[scope].includes('gear') ? '<p class="pr-note">'+t('E2 print estimates','E2 打印时间估算')+' · '+
     estimates[machine].gear.map((row,i)=>t('Plate '+(i+1),'第 '+(i+1)+' 盘')+' ≈ '+time(row.seconds)).join(' / ')+'</p>' : '';
-  const link = fit ? '<a class="pr-e3" href="e3.html'+query+'"><strong>'+t('E3 · PETG HF gear ↗','E3 · PETG HF 起落架 ↗')+'</strong><span>'+t('New prototype · open the matching manual and 3MF. The ABS projects below are E2. Keep the revisions separate.','新版样件 · 打开配套说明与 3MF。下方 ABS 工程为 E2，请勿混用。')+'</span></a>' : '';
+  const link = fit ? '<a class="pr-e3 pr-e4" href="e4.html'+query+'"><strong>'+t('E4 · Steerable PETG HF gear ↗','E4 · PETG HF 可转向起落架 ↗')+'</strong><span>'+t('Printed tailwheel with locking clips. No tail threadlocker. Bench prototype only. The steps and ABS files below are E2.','打印尾轮采用叉销固定，无需尾轮螺纹锁固剂。仅供台架试验。下方步骤及 ABS 文件属于 E2。')+'</span></a><a href="e3.html'+query+'">'+t('Earlier E3 with 957 · threadlocker required ↗','旧版 E3 配 957 · 需螺纹锁固剂 ↗')+'</a>' : '';
   return '<div class="pr-options" role="group" aria-label="'+t('Printer','打印机')+'">'+
     Object.entries(printers).map(([id,label])=>'<button type="button" data-printer="'+id+'" aria-pressed="'+(machine===id)+'">'+label+'</button>').join('')+
     '</div>'+link+'<p class="pr-note">'+t('Open as a project in ','用 ')+'<b>'+slicer+'</b>'+t('. Check filament assignments, slice again and review the preview before printing.',' 打开为工程。核对耗材分配，重新切片并检查打印预览。')+' '+message+'</p>'+
