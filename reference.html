@@ -3,32 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build the Falcon V2 Revision D with revised motor mounts, a dockable dual-camera gimbal and fixed wheels. Includes a 20-plate plan and motor fit check.">
+  <meta name="description" content="Build the Falcon V2 D + E2 with revised motor mounts, a dockable dual-camera gimbal and fixed wheels. Includes a 20-plate plan and motor fit check.">
   <meta name="theme-color" content="#f4f1ea">
-  <title>Technical reference · Falcon V2 Revision D</title>
+  <title>Technical reference · Falcon V2 D + E2</title>
   <link rel="canonical" href="https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Falcon V2 · Revision D Assembly Guide">
-  <meta property="og:title" content="Falcon V2 · Revision D Assembly Guide">
-  <meta property="og:description" content="Interactive build guide for the Titan Dynamics Falcon V2 Revision D: airframe, dual-camera gimbal, fixed wheeled gear, wiring and print plan, with a live 197-part 3D model.">
+  <meta property="og:site_name" content="Falcon V2 · D + E2 Assembly Guide">
+  <meta property="og:title" content="Falcon V2 · D + E2 Assembly Guide">
+  <meta property="og:description" content="Interactive build guide for the Titan Dynamics Falcon V2 D + E2: airframe, dual-camera gimbal, fixed wheeled gear, wiring and print plan, with a live 197-part 3D model.">
   <meta property="og:url" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html">
   <meta property="og:image" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Falcon V2 Revision D Assembly Guide — 31 steps, 197-part 3D model, 24 plates, 65 installed prints and four gauges.">
+  <meta property="og:image:alt" content="Falcon V2 D + E2 Assembly Guide — 31 steps, 197-part 3D model, 24 plates, 65 installed prints and four gauges.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Falcon V2 · Revision D Assembly Guide">
+  <meta name="twitter:title" content="Falcon V2 · D + E2 Assembly Guide">
   <meta name="twitter:description" content="Airframe, dual-camera gimbal, fixed wheeled gear, wiring and print plan — with a live 197-part 3D model and step-by-step diagrams.">
   <meta name="twitter:image" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/assets/img/og-card.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Crect width='56' height='46' rx='10' fill='%2313283a'/%3E%3Cpath d='M6 12h44L38 21H18zM20 24h16l-8 8z' fill='%23f05a24'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?rev=d13">
+  <link rel="stylesheet" href="styles.css?rev=e2">
   <link rel="stylesheet" href="ask.css">
   <link rel="stylesheet" href="locale.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
-  <script type="module" src="app.js?rev=e1"></script>
-  <script type="module" src="reference-help.js?rev=e1"></script>
+  <script type="module" src="app.js?rev=e2"></script>
+  <script type="module" src="reference-help.js?rev=e2"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview" data-zh-html="跳到指南正文">Skip to guide</a>
@@ -99,9 +99,9 @@
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" data-zh-html="Titan Dynamics · Falcon V2 · D + E 版"><span class="eyebrow-dot"></span>Titan Dynamics · Falcon V2 · D + E</p>
+          <p class="eyebrow" data-zh-html="Titan Dynamics · Falcon V2 · D + E2 版"><span class="eyebrow-dot"></span>Titan Dynamics · Falcon V2 · D + E2</p>
           <h1 data-zh-html="Falcon V2&lt;br&gt;&lt;span class=&quot;h1-mark&quot;&gt;装配技术手册&lt;/span&gt;">Falcon V2<br><span class="h1-mark">Technical reference</span></h1>
-<p class="hero-lead" data-zh-html="D 版机体、双摄云台和 E 版打印式起落架。已打印 B 版 P1S 65C r2？保留原机身，直接查看&lt;a href=&quot;#gear&quot;&gt;四盘改装方案&lt;/a&gt;。">Revision D airframe, twin cameras and E printed gear. Already printed B P1S 65C r2? Keep your shells and start with the <a href="#gear">four-plate retrofit</a>.</p>
+<p class="hero-lead" data-zh-html="已打印 B 版 P1S 65C r2 机体？保留原机身，直接查看&lt;a href=&quot;#gear&quot;&gt;E2 抱箍安装图&lt;/a&gt;。三维参考模型使用 D 版电机座与 E2 固定式起落架。">Already built the B P1S 65C r2 airframe? Keep the shells and open the <a href="#gear">E2 clamp guide</a>. The 3D reference shows the D motor mounts and E2 fixed gear.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#model" data-zh-text="查看三维模型"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg>Explore the 3D model</a>
             <a class="btn btn-ghost" href="./" data-zh-text="简明装配指南">Simple guide<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
@@ -110,24 +110,24 @@
             <div><dt data-zh-html="装机打印件">Installed prints</dt><dd>65</dd></div>
             <div><dt data-zh-html="模型零件">Model parts</dt><dd>197</dd></div>
             <div><dt data-zh-html="相机">Camera payloads</dt><dd>2</dd></div>
-            <div><dt data-zh-html="预计整机重量">Est. all-up mass</dt><dd>6,394.6<small>g</small></dd></div>
+            <div><dt data-zh-html="预计整机重量">Est. all-up mass</dt><dd>6,392.5<small>g</small></dd></div>
           </dl>
         </div>
 
         <figure class="hero-visual">
           <div class="hero-frame">
             <div class="hero-frame-head">
-              <span class="mono-tag" data-zh-html="FALCON V2 / D + E 版">FALCON V2 / D + E</span>
+              <span class="mono-tag" data-zh-html="FALCON V2 / D + E2 版">FALCON V2 / D + E2</span>
               <span class="status-chip" data-zh-text="整机"><i></i>Full aircraft</span>
             </div>
             <div class="hero-img-wrap">
-              <img src="assets/img/retrofit/installed.png" width="2100" height="1010" alt="Falcon V2 with printed gear and airframe, dual-camera gimbal under the belly, fixed main wheels and steerable tailwheel." fetchpriority="high" data-zh-alt="Falcon V2 D 版，机腹下方安装双摄云台，配有固定式主轮和可转向尾轮。">
+              <img src="assets/img/e2/Falcon-E2-installed.png" width="1920" height="1010" alt="Falcon V2 with printed gear and airframe, dual-camera gimbal under the belly, fixed main wheels and steerable tailwheel." fetchpriority="high" data-zh-alt="Falcon V2 D 版，机腹下方安装双摄云台，配有固定式主轮和可转向尾轮。">
               <span class="hotspot hotspot-gimbal"><i></i><b data-zh-html="双摄云台">Dual-camera gimbal</b></span>
               <span class="hotspot hotspot-main"><i></i><b data-zh-html="80 mm EVA 主轮">80 mm EVA mains</b></span>
               <span class="hotspot hotspot-tail"><i></i><b data-zh-html="可转向尾轮">Steerable tailwheel</b></span>
             </div>
             <figcaption class="hero-frame-foot">
-              <span data-zh-text=" · 固定式起落架与轻量化 M2 云台"><b data-zh-html="D + E 版">D + E</b> · fixed wheeled gear + light-frame M2 gimbal</span>
+              <span data-zh-text=" · 固定式起落架与轻量化 M2 云台"><b data-zh-html="D + E2 版">D + E2</b> · fixed wheeled gear + light-frame M2 gimbal</span>
               <span class="mono-tag" data-zh-html="三点着地 · 机头上仰 9.79°">3-point stance · 9.79° nose-up</span>
             </figcaption>
           </div>
@@ -204,7 +204,7 @@
 <p  data-zh-html="两个打印支架抱住原机身。沿用 80 mm 主轮和 DU-BRO 957 尾轮。">Two printed frames wrap around the existing shell. Reuse the 80 mm wheels and the DU-BRO 957 tailwheel.</p>
             <ul class="system-facts">
               <li data-zh-html="&lt;b&gt;14&lt;/b&gt; 件起落架专用打印件"><b>14</b> printed gear parts</li>
-              <li data-zh-html="起落架预计重 &lt;b&gt;176.47 g&lt;/b&gt;"><b>176.47 g</b> estimated gear mass</li>
+              <li data-zh-html="起落架预计重 &lt;b&gt;175.72 g&lt;/b&gt;"><b>175.72 g</b> estimated gear mass</li>
               <li data-zh-html="&lt;b&gt;7&lt;/b&gt; 个步骤"><b>7</b> build steps</li>
             </ul>
             <div class="map-progress"><div class="map-bar"><i></i></div><span class="map-progress-text">0 / 7</span></div>
@@ -242,7 +242,7 @@
             <h2 data-zh-html="上胶前查看各处接头">Look at every part before you touch glue.</h2>
           </div>
           <div class="model-intro">
-            <p class="section-lead" data-zh-html="拖动模型查看整机，按需显示各组件，调节分解距离或移出云台。点选零件即可了解名称、位置和用途。">Orbit the complete Revision D aircraft, switch assemblies on and off, raise the gimbal head out of its dock, and click any part for a plain-English description.</p>
+<p class="section-lead" data-zh-html="旋转模型，查看搭配 E2 固定式起落架的 D 版机体。可以单独显示尾轮，也可点选零件查看安装说明。">Rotate the D airframe with E2 fixed gear, isolate the tailwheel or click a part to see how it fits.</p>
             <ul class="model-meta" aria-label="Model facts" data-zh-aria-label="模型信息">
               <li data-zh-html="&lt;b&gt;197&lt;/b&gt; 个已命名零件"><b>197</b> named parts</li>
               <li data-zh-html="&lt;b&gt;4&lt;/b&gt; 个组件"><b>4</b> assemblies</li>
@@ -311,7 +311,7 @@
             <div class="v-side-block v-side-intro">
               <p class="v-side-kicker" data-zh-html="浏览">Explore</p>
               <h3 data-zh-html="在网页中查看装机模型">Real CAD, right in the page.</h3>
-              <p data-zh-html="此处显示 D 版实际装配模型。四块 PETG 翼舱盖未包含在模型中，详见机体章节的图示和安装说明。">Everything you see is the fitted Revision D assembly — not a simplified stand-in. The four PETG wing/flap bay covers appear in the airframe chapter. The motor fit gauge stays on the bench.</p>
+<p data-zh-html="模型显示 D 版电机座、M2 云台和 E2 固定式起落架。四块翼舱盖另见机体章节。保留现有 B 版机身。">The model shows the D motor mounts, M2 gimbal and E2 fixed gear. The four wing covers are shown separately in the airframe chapter. Keep the existing B shells.</p>
             </div>
             <div class="v-side-block">
               <h4 class="v-side-title" data-zh-text="组件"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Assemblies</h4>
@@ -407,7 +407,7 @@
                 <span class="check-text" data-zh-html="标为完成">Mark done</span>
               </label>
             </div>
-<p class="body-copy" data-zh-html="P1S 和 P2S 机体工程各有 20 盘。00 号检具不装机。E 版起落架另有独立的 &lt;a href=&quot;#gear&quot;&gt;P1S 工程&lt;/a&gt;，共 14 个装机件和三个检具。保留 B 版 P1S 65C r2 机身壳体。">The base P1S and P2S projects contain 20 plates each. Keep gauge 00 off the aircraft. For the E landing gear, use the separate <a href="#gear">P1S project</a> with 14 installed prints and three gauges. Keep your B P1S 65C r2 shells.</p>
+<p class="body-copy" data-zh-html="D 版 P1S 和 P2S 机体工程各有 20 盘。00 号检具不装机。E2 版起落架另有独立的 &lt;a href=&quot;#gear&quot;&gt;P1S 工程&lt;/a&gt;，共 14 个装机件和三个检具。保留 B 版 P1S 65C r2 机身壳体。">The D airframe P1S and P2S projects contain 20 plates each. Keep gauge 00 off the aircraft. For the E2 landing gear, use the separate <a href="#gear">P1S project</a> with 14 installed prints and three gauges. Keep your B P1S 65C r2 shells.</p>
 
             <div class="print-stats">
               <div class="print-stat"><span class="print-stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span><div><strong>51</strong><small data-zh-html="装机零件">installed parts</small><span data-zh-html="34 件 ABS/ASA · 17 件 PETG HF">34 ABS/ASA · 17 PETG HF</span></div></div>
@@ -650,11 +650,11 @@
             <details class="bom-box">
               <summary>
                 <span class="bom-icon bom-icon--gear"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
-<span class="bom-sum" data-zh-html="&lt;b&gt;E 版打印式起落架&lt;/b&gt;&lt;small&gt;支架、机轮、轴销、DU-BRO 957 和舵机&lt;/small&gt;"><b>E printed gear</b><small>Frames, wheels, pins, DU-BRO 957 and servo</small></span>
+<span class="bom-sum" data-zh-html="&lt;b&gt;E2 版打印式起落架&lt;/b&gt;&lt;small&gt;支架、机轮、轴销、DU-BRO 957 和舵机&lt;/small&gt;"><b>E2 printed gear</b><small>Frames, wheels, pins, DU-BRO 957 and servo</small></span>
                 <svg class="icon bom-chev" aria-hidden="true"><use href="#i-chevron"></use></svg>
               </summary>
               <div class="bom-body">
-<p  data-zh-html="14 个 ABS 打印件及普通 1.75 mm PETG 插销（6 根 7 mm，1 根 31 mm）。起落架碳纤维原料保留原样。">14 ABS prints and plain 1.75 mm PETG stops (6 × 7 mm + 1 × 31 mm). Leave the gear carbon intact.</p>
+<p data-zh-html="沿用 D 版采购表，数量不变。第 2–6 行包括两个 80 mm 主轮、957 套件、两根原长 Ø4 × 50 mm 钢销、四片 M4 垫圈及一包四个轴环和八颗紧定螺钉。第 7–10、12–13 行的材料留作备用。沿用第 11、15、16 行的延长线、舵机和舵盘。">Reuse the D shopping list unchanged. Rows 2–6 supply both 80 mm wheels, the 957 kit, two uncut Ø4 × 50 mm steel pins, four M4 washers and one pack of four collars with eight screws. Set aside rows 7–10 and 12–13. Reuse the extension, servo and horn from rows 11, 15 and 16.</p><p data-zh-html="从现有 1.75 mm PETG HF 线材取六根 7 mm 止销和一根 31 mm 舵机挡销。滑扣孔径 2.14 mm，挡销导孔直径 2.12 mm。直销可能滑出，不能靠摩擦、胶水或垫片防脱。">Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</p>
 
                 <p class="bom-group-label" data-zh-html="采购五金">Bought hardware</p>
                 <ul class="check-list check-list--dense">
@@ -667,7 +667,7 @@
                   <li data-zh-html="按实测走线长度选择成品三线舵机延长线 1 根">1 × factory 3-wire servo extension sized to the measured cable route</li>
 <li  data-zh-html="原装五金。DU-BRO 转向臂螺钉需螺纹锁固剂。只有 416 胶时仅限断电试装。">Stock hardware. The DU-BRO arm screw needs threadlocker. With 416 alone, dry fit only.</li>
                 </ul>
-<p class="bom-note" data-zh-html="预计装机重 176.47 g，其中打印件约 68.99 g。">Estimated 176.47 g installed, including 68.99 g of prints.</p>
+<p class="bom-note" data-zh-html="预计装机重 175.72 g，其中打印件约 68.25 g。">Estimated 175.72 g installed, including 68.25 g of prints.</p>
               </div>
             </details>
           </div>
@@ -1368,11 +1368,11 @@
         <header class="chapter-head">
           <div class="chapter-title">
             <p class="kicker" data-zh-html="&lt;span&gt;04&lt;/span&gt; 起落架"><span>04</span> Landing gear</p>
-<h2  data-zh-html="在原机身上安装打印式起落架">Fit printed gear to the existing shells</h2>
-<p class="section-lead" data-zh-html="适用于 B 版 P1S 65C r2 的 E 版改装方案。沿用 80 mm 主轮、原长钢销及 957 尾轮。保留起落架碳纤维原料，无需机身钻孔或结构胶。步骤沿用 D1–D7 编号。">E retrofit for B P1S 65C r2. Keep the 80 mm wheels, steel pins and 957 tailwheel. Leave all carbon stock intact. No shell holes or structural adhesive. Steps D1–D7 keep their original checklist IDs.</p>
+<h2 data-zh-html="在 B 版机身上试装 E2 抱箍">Fit the E2 clamps to the B airframe</h2>
+<p class="section-lead" data-zh-html="保留 B 版 P1S 65C r2 的 03 号中机身、07 号后座舱罩和 21 号尾锥。跳过旧收放机构和 B 版 41 号托架，保留 B 版 42 号云台固定座。无需另购零件或重打机身。起落架碳材保留原样。">Keep B P1S 65C r2 parts 03 (fuse2), 07 (canopy2) and 21 (tail2) intact. Omit the old retracts and B part 41. Keep B part 42 for the gimbal. No new purchases or airframe prints. Leave the gear carbon intact.</p>
             <div class="chapter-actions">
               <button type="button" class="btn btn-small btn-dark" data-inspect-part="rear_frame" data-zh-text="查看主起落架"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>Inspect the main gear</button>
-<span class="chapter-meta" data-zh-html="7 步 · 14 件打印件 · 预计 176.47 g">7 steps · 14 printed parts · 176.47 g estimated</span>
+<span class="chapter-meta" data-zh-html="7 步 · 14 件打印件 · 预计 175.72 g">7 steps · 14 printed parts · 175.72 g estimated</span>
             </div>
           </div>
           <div class="chapter-progress" data-chapter-progress="gear">
@@ -1382,19 +1382,19 @@
         </header>
 
         <div class="gear-overview">
-<figure class="figure figure--wide gear-installed-figure"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/installed.png" data-caption="Printed main gear and steerable tailwheel · fit prototype"><img src="assets/img/retrofit/installed.png" alt="Printed main gear and steerable tailwheel · fit prototype" loading="lazy"></button></button><figcaption  data-zh-html="打印式主起落架和可转向尾轮 · 试装原型">Printed main gear and steerable tailwheel · fit prototype</figcaption></figure>
+<figure class="figure figure--wide gear-installed-figure"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/Falcon-E2-installed.png" data-caption="Printed main gear and steerable tailwheel · fit prototype"><img src="assets/img/e2/Falcon-E2-installed.png" alt="Printed main gear and steerable tailwheel · fit prototype" loading="lazy"></button><figcaption  data-zh-html="打印式主起落架和可转向尾轮 · 试装原型">Printed main gear and steerable tailwheel · fit prototype</figcaption></figure>
 
           <aside class="gear-numbers">
             <p class="mini-kicker" data-zh-html="设计数据">The numbers</p>
             <h3 data-zh-html="起落架主要参数">What the gear has to deliver</h3>
             <dl class="number-grid">
-              <div><dt data-zh-html="预计装机重量">Installed estimate</dt><dd>176.47<small>g</small></dd></div>
+              <div><dt data-zh-html="预计装机重量">Installed estimate</dt><dd>175.72<small>g</small></dd></div>
               <div><dt data-zh-html="静置姿态">Rest attitude</dt><dd>9.79<small data-zh-html="° 机头上仰">° nose-up</small></dd></div>
               <div><dt data-zh-html="主轮">Main wheel</dt><dd>80<small data-zh-html="mm EVA · 两个">mm EVA · 2 off</small></dd></div>
               <div><dt data-zh-html="尾轮">Tailwheel</dt><dd>41.3<small data-zh-html="mm 可转向">mm steerable</small></dd></div>
             </dl>
             <ul class="gear-number-notes">
-              <li data-zh-html="比 B 版双滑橇起落架预计轻 &lt;b&gt;13.30 g&lt;/b&gt;。"><b>13.30 g</b> lighter than the B twin-runner gear.</li>
+<li data-zh-html="比 B 版收放式起落架预计轻 &lt;b&gt;14.05 g&lt;/b&gt;。"><b>14.05 g</b> lighter than the original B retracts.</li>
 <li  data-zh-html="&lt;b&gt;两个主抱箍均装在中机身。&lt;/b&gt;尾部抱箍装在尾锥。轮距从 288 mm 减至 262 mm。"><b>Both main cuffs fit fuse2.</b> The tail cuff fits tail2. Track narrows from 288 to 262 mm.</li>
 <li  data-zh-html="整机模型使用 D 版电机座。B 版电机座需另行检查。实物强度尚未验证。">The model uses D motor mounts. Inspect the B mounts separately. Physical strength remains unverified.</li>
             </ul>
@@ -1402,112 +1402,121 @@
         </div>
 
         <aside id="adhesive" class="mount-check gear-bonds">
-<p class="mini-kicker" data-zh-html="D1 前 · 断电并拆下两副螺旋桨">Before D1 · disconnect power and remove both propellers</p><h3  data-zh-html="先打印第 1 盘 · 约 26 分钟">Print plate 1 first · 26 minutes</h3><p  data-zh-html="按 DU-BRO 957 说明操作。转向臂紧定螺钉需要螺纹锁固剂。只有 416 时限于断电试装，落实规定的锁固措施前不要加载或推行。416 不能替代螺纹锁固剂。">Follow the DU-BRO 957 sheet. It calls for threadlocker on the arm set screw. If you only have 416, leave the mechanism at an unpowered dry fit until the specified locking method is available. Do not substitute 416.</p><p  data-zh-html="独立支撑机身。五金未锁定时禁止承重或推行。">Keep the aircraft supported. Do not load or roll it with unsecured hardware.</p><div class="chapter-actions" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" download href="assets/files/Falcon_E_P1S.3mf" data-zh-html="P1S 打印工程">P1S · 3MF</a> <a class="btn btn-primary" download href="assets/files/Falcon_E_kit.zip" data-zh-html="整套文件">STL + STEP kit</a> <a class="btn btn-primary" download href="assets/files/Falcon_E_BOM.csv" data-zh-html="物料清单">Parts list</a></div>
+<p class="mini-kicker" data-zh-html="D1 前 · 检查插销防脱">Before D1 · check pin retention</p><h3 data-zh-html="E2 · 仅限断电试装">E2 · Unpowered fit check only</h3><p data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</p><p data-zh-html="DU-BRO 957 转向臂紧定螺钉需使用相容的螺纹锁固剂（D 版采购表第 14 行）。只有 416 胶时仅限试装，转向舵机保持断电。">The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.</p><p data-zh-html="仅打印了 B 版机体？用四盘工程，先打第 1 盘。已打印上一版 E 起落架？只需更换尾轮托架。E2 第 4 盘已含此件，无需重复打印。">Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</p><p><a class="text-link" download href="assets/files/Falcon_E2_fixed_P1S.3mf" data-zh-html="E2 · 四盘工程 ↓">E2 · 4 plates ↓</a> &nbsp; <a class="text-link" download href="assets/files/Falcon_E2_carrier_P1S.3mf" data-zh-html="仅尾轮托架 ↓">Carrier only ↓</a></p>
 
         </aside>
         <div class="steps-heading">
           <p class="mini-kicker" data-zh-html="装配顺序">Assembly sequence</p>
-<h3  data-zh-html="E 版改装七步">Seven steps for the E retrofit</h3>
+<h3 data-zh-html="E2 起落架装配七步">E2 assembly in seven steps</h3>
         </div>
 
         <div class="step-rows">
           <!-- D1 -->
 <article class="step-row" id="step-d1">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/main.png" data-caption="D1 · Start with plate 1"><img src="assets/img/retrofit/main.png" alt="D1 · Start with plate 1" loading="lazy"></button></button><figcaption  data-zh-html="D1 · 先打印第 1 盘">D1 · Start with plate 1</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/main.png" data-caption="D1 · Choose your E2 print file"><img src="assets/img/e2/main.png" alt="D1 · Choose your E2 print file" loading="lazy"></button><figcaption data-zh-html="D1 · 选择 E2 打印工程">D1 · Choose your E2 print file</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D1</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d1"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="先打印第 1 盘">Start with plate 1</h4>
-<div class="note-chip" data-zh-html="打开独立的 Falcon_E_P1S.3mf 工程，先打印三个检具和一个滑扣。起落架碳纤维材料保留原样。">Print the three fit gauges and one slide lock. Keep all carbon stock intact. Use the separate Falcon_E_P1S.3mf project.</div>
+<h4 data-zh-html="选择 E2 打印工程">Choose your E2 print file</h4>
+<div class="note-chip" data-zh-html="先只打第 1 盘的三个检具和一个滑扣。起落架碳材保留原样。">Start with plate 1 only. It has three gauges and one clip. Keep all gear carbon intact.</div>
 <ol class="step-numbers">
-<li>On the B P1S 65C r2 build, keep 03 fuse2, 07 canopy2 and 21 tail2. Leave off the old retract assembly and B part 41. Keep B part 42 for the gimbal. Remove both props and unplug the battery.</li>
-<li>Check your two 80 mm wheels, uncut Ø4 × 50 mm pins, four M4 washers and all four collars. Measure the actual hub width, collar widths, screw reach and kit before continuing.</li>
+<li>Keep B P1S 65C r2 parts 03 (fuse2), 07 (canopy2) and 21 (tail2) intact. Omit the old retracts and B part 41. Keep B part 42 for the gimbal. No new purchases or airframe prints. Leave the gear carbon intact.</li>
+<li>Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</li>
+<li>Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</li>
+<li>Reuse the D shopping list unchanged. Rows 2–6 supply both 80 mm wheels, the 957 kit, two uncut Ø4 × 50 mm steel pins, four M4 washers and one pack of four collars with eight screws. Set aside rows 7–10 and 12–13. Reuse the extension, servo and horn from rows 11, 15 and 16.</li>
 <li>Open as a project at 100% with a 0.4 mm nozzle. Check the ABS spool and plate limits against the saved B 65 °C profile. Try the two holes with the actual axle and plain 1.75 mm filament. Slide the C-lock onto the test ears. It must capture both lips. Check the DU-BRO bracket against the 40 mm pitch gauge. Stop if anything binds or rocks. Do not enlarge the holes or force the hardware.</li>
-<li>Keep the lock. The three gauges stay on the bench. Check the actual servo with its ears and lead against the carrier before installation.</li>
+<li>Keep the clip. Set the three gauges aside. Check the axle, clip lips and bracket on the bench. Stop for any rocking, loose pins or binding.</li>
 </ol></div></article>
 <article class="step-row" id="step-d2">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/lock.png" data-caption="D2 · Print the frames and check the locks"><img src="assets/img/retrofit/lock.png" alt="D2 · Print the frames and check the locks" loading="lazy"></button></button><figcaption  data-zh-html="D2 · 打印支架并检查滑扣">D2 · Print the frames and check the locks</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/lock.png" data-caption="D2 · Identify the 14 installed parts"><img src="assets/img/e2/lock.png" alt="D2 · Identify the 14 installed parts" loading="lazy"></button><figcaption data-zh-html="D2 · 核对 14 个装机打印件">D2 · Identify the 14 installed parts</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D2</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="打印支架并检查滑扣">Print the frames and check the locks</h4>
-<div class="note-chip" data-zh-html="第 2 盘是前架，第 3 盘是带横拉杆的后架，第 4 盘有上箍、尾部零件和另外五个滑扣。">Plate 2 is the front frame. Plate 3 has the rear frame with an integral tie. Plate 4 supplies the caps, tail parts and five remaining locks.</div>
+<h4 data-zh-html="核对 14 个装机打印件">Identify the 14 installed parts</h4>
+<div class="note-chip" data-zh-html="第 2 盘是前架，第 3 盘是带横拉杆的后架，第 4 盘是上箍、尾部零件及另外五个滑扣。">Plate 2 holds the front frame. Plate 3 holds the rear frame with its crossbar. Plate 4 holds the caps, tail parts and five more clips.</div>
 <ol class="step-numbers">
-<li>No structural glue is specified. Printed cuffs, slide locks, pins and collars locate the gear. Never fill a loose joint with 416 or use it as threadlocker. Keep glue away from axles, steering, shell and sliding surfaces.</li>
-<li>Use the saved flat orientations. Inspect all hollow legs, bridge roofs, bores, clasp lips and the thin lower tie. Reject warp, broken walls, layer splits or sag into a hole. The complete set uses 14 installed prints.</li>
-<li>Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention.</li>
+<li>The gear needs no structural adhesive. Leave the shells, clips, axles and steering joints dry. Do not use 416 as a threadlocker or to retain loose pins.</li>
+<li>A complete set includes two frames, two main caps, a tail cuff and cap, the E2 carrier, a transverse key and six C-clips. Reject warped, split or incomplete prints.</li>
+<li>Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</li>
+<li>The P1S project uses ABS at 100%, a 0.4 mm nozzle, 0.20 mm layers, 3 walls and 28% gyroid. Check the 65 °C bed setting against your spool and plate.</li>
 </ol></div></article>
 <article class="step-row" id="step-d3">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/mount.png" data-caption="D3 · Close the two main cuffs"><img src="assets/img/retrofit/mount.png" alt="D3 · Close the two main cuffs" loading="lazy"></button></button><figcaption  data-zh-html="D3 · 合上前后主抱箍">D3 · Close the two main cuffs</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/E2-clamps-en.png" data-caption="D3 · Position the two main clamps"><img src="assets/img/e2/E2-clamps-en.png" alt="D3 · Position the two main clamps" loading="lazy"></button><figcaption data-zh-html="D3 · 定位两个主抱箍">D3 · Position the two main clamps</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D3</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d3"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="合上前后主抱箍">Close the two main cuffs</h4>
-<div class="note-chip" data-zh-html="小箍在前，大箍在后。带横拉杆的是后架。装上对应的上箍和四个 C 形滑扣。">Fit the smaller front hoop and the larger rear hoop around fuse2. The rear frame has the cross tie. Fit the matching upper arcs and four C-locks.</div>
+<h4 data-zh-html="定位两个主抱箍">Position the two main clamps</h4>
+<div class="note-chip" data-zh-html="从前机身与中机身的同一条接缝向后量。前箍中心距接缝 18.9 mm，后箍中心距接缝 94.7 mm。">Measure aft from the same fuse1 / fuse2 seam. The front clamp centre is 18.9 mm back and the rear is 94.7 mm back.</div>
 <ol class="step-numbers">
-<li>Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward.</li>
-<li>Offer both frames from below. Set the matching arcs over the shell and slide each C-lock along both lips until the holes line up. Seat the 7 mm stops. Check canopy seams and wiring. No cutting or drilling of the shell.</li>
-<li>The hoops are clearance models. Check both for sliding, rotation, lifting and local shell crushing. If the real fit needs a shim or extra force, stop for a corrected fit. Support the aircraft until both axles are installed and the assembly has been checked.</li>
+<li>Measure to each side joint centre, about 10 mm below the aircraft datum. The front legs slope 14° aft as they descend. The rear legs slope 5° forward.</li>
+<li>Hold the smaller front frame and the rear frame with the crossbar from below. Fit each matching cap from above. Slide one C-clip lengthwise over both lips on each side. Insert a 7 mm stop from outside each clip for a fit check. No drilling or glue.</li>
+<li>Inspect the canopy seam and wiring. Stop if a clamp slides, twists, rocks or dents the shell. Keep the body supported even with both axles fitted.</li>
+<li>Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</li>
 </ol></div></article>
 <article class="step-row" id="step-d4">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/axle.png" data-caption="D4 · Trap each uncut pin between two collars"><img src="assets/img/retrofit/axle.png" alt="D4 · Trap each uncut pin between two collars" loading="lazy"></button></button><figcaption  data-zh-html="D4 · 用两个轴环固定每根轮轴">D4 · Trap each uncut pin between two collars</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/axle.png" data-caption="D4 · Trap each uncut pin between two collars"><img src="assets/img/e2/axle.png" alt="D4 · Trap each uncut pin between two collars" loading="lazy"></button><figcaption data-zh-html="D4 · 用两个轴环固定每根轮轴">D4 · Trap each uncut pin between two collars</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D4</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="用两个轴环固定每根轮轴">Trap each uncut pin between two collars</h4>
+<h4 data-zh-html="用两个轴环固定每根轮轴">Trap each uncut pin between two collars</h4>
 <div class="note-chip" data-zh-html="从内向外依次为轴环 → 后架耳孔 → 前架耳孔 → 垫圈 → 主轮 → 垫圈 → 轴环。机轮应自由转动。">From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free.</div>
 <ol class="step-numbers">
 <li>Use both collars per wheel from the four-pack. Put the rear frame eye inboard of the front eye. The Ø4.34 mm printed holes are nominal. Pass each Ø4 × 50 pin through the aligned holes. Keep both ends full length.</li>
 <li>The model allows two 5.5 mm collars, 12.5 mm between the inner collar and first washer, two 0.8 mm washers, a 22 mm hub and 0.4 mm total wheel float. This leaves 2.5 mm combined end margin. Check actual dimensions, including screw positions.</li>
-<li>Secure both screws on each collar per its maker. Verify free rotation, constant toe and no axle migration, side play at the frame, binding or tire rub. Do not roll with two collars total.</li>
+<li>Check that both screws of each collar land on solid shaft. Spin each wheel by hand with the plane supported. Stop for binding, rubbing, axle movement or missing collars.</li>
 </ol></div></article>
 <article class="step-row" id="step-d5">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/tailmount.png" data-caption="D5 · Fit the tail cuff and carrier"><img src="assets/img/retrofit/tailmount.png" alt="D5 · Fit the tail cuff and carrier" loading="lazy"></button></button><figcaption  data-zh-html="D5 · 安装尾箍和尾轮托架">D5 · Fit the tail cuff and carrier</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/tail.png" data-caption="D5 · Check the tail clamp and bracket"><img src="assets/img/e2/tail.png" alt="D5 · Check the tail clamp and bracket" loading="lazy"></button><figcaption data-zh-html="D5 · 核对尾箍与支架">D5 · Check the tail clamp and bracket</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D5</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="安装尾箍和尾轮托架">Fit the tail cuff and carrier</h4>
-<div class="note-chip" data-zh-html="将托架前端插舌向前穿入下箍，推至台肩靠紧，插入横向定位键。整体放到尾锥下方。">Slide the carrier tongue forward through the lower cuff, seat its shoulder and insert the transverse key. Place the assembly under tail2.</div>
+<h4 data-zh-html="核对尾箍与支架">Check the tail clamp and bracket</h4>
+<div class="note-chip" data-zh-html="尾箍中心位于尾梁与尾锥接缝后方 16 mm，长臂朝后。先保持抱箍打开，方便试装舵机。">Mark the tail clamp centre 16 mm aft of the tail1 / tail2 seam. Point the long arm aft. Leave the clamp open for the servo.</div>
 <ol class="step-numbers">
 <li>Bench-fit the kit bolts and nuts first. The carrier has two Ø3.64 mm holes at an assumed 40 mm pitch. Confirm the stock screws, nut seats, actual case and wiring all clear. A mismatch requires a revised print.</li>
-<li>Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops.</li>
-<li>Check the key cannot back out and the carrier beds without rocking. The long tail arm must share load with the belly of tail2. Reject an unsupported lever, shell movement or a loose cuff.</li>
+<li>On the bench, slide the carrier tongue forward through the lower cuff, seat its shoulder and insert the transverse key.</li>
+<li>Check the contact area under tail2 ahead of the fin. Take the assembly back to the bench to fit the servo.</li>
+<li>The carrier should rest evenly against the underside of tail2. Stop if it rocks, if the key backs out or if the shell moves.</li>
+<li>Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</li>
 </ol></div></article>
 <article class="step-row" id="step-d6">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/steering.png" data-caption="D6 · Fit the 957 kit and steering servo"><img src="assets/img/retrofit/steering.png" alt="D6 · Fit the 957 kit and steering servo" loading="lazy"></button></button><figcaption  data-zh-html="D6 · 试装 957 套件和转向舵机">D6 · Fit the 957 kit and steering servo</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/installed_servo.png" data-caption="D6 · Slide in the existing steering servo"><img src="assets/img/e2/installed_servo.png" alt="D6 · Slide in the existing steering servo" loading="lazy"></button><figcaption data-zh-html="D6 · 装入现有转向舵机">D6 · Slide in the existing steering servo</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D6</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d6"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="试装 957 套件和转向舵机">Fit the 957 kit and steering servo</h4>
-<div class="note-chip" data-zh-html="使用原装紧固件。拆下螺旋桨，试装 ES08MA II、双臂舵盘和两根弹簧。">Use the stock kit hardware. Trial-fit the ES08MA II, double horn and springs with the propellers removed.</div>
+<h4 data-zh-html="装入现有转向舵机">Slide in the existing steering servo</h4>
+<div class="note-chip" data-zh-html="ES08MA II 仅用于转向。输出轴朝下并靠近机头，将两个安装耳横向滑入 E2 侧槽，保持断电。">The ES08MA II steers only. Slide both tabs into the E2 side slots with the shaft down and forward. Leave power off.</div>
 <ol class="step-numbers">
-<li>Follow the DU-BRO 957 sheet. It calls for threadlocker on the arm set screw. If you only have 416, leave the mechanism at an unpowered dry fit until the specified locking method is available. Do not substitute 416. <a href="https://d3if9wubzr0anm.cloudfront.net/manuals/DUB957-1.pdf" target="_blank" rel="noopener">DU-BRO 957 instructions</a></li>
-<li>Offer the servo from the open side with its shaft down. The envelope is 11.5 × 23 × 24 mm before tabs and lead. Feed the 31 mm keeper through both guides from aft. Check that the cable, ears, lugs and shaft fit without force. Reject a loose keeper or an unrestrained case.</li>
-<li>Only after retention is verified, centre the servo and fit the double horn. Attach both springs with equal light tension. Confirm a right command turns the nose right, then check centring, current and hook clearance. The ±20° model sweep is a check, not a radio setting.</li>
+<li>The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected. <a href="https://d3if9wubzr0anm.cloudfront.net/manuals/DUB957-1.pdf" target="_blank" rel="noopener">DU-BRO 957 instructions</a></li>
+<li>With the horn and long keeper off, point the output shaft down and toward the nose. Slide the servo inward from the open side. Seat both tabs in the side slots. Guide the wire through the open space above the front stop without pinching.</li>
+<li>Pass the existing 31 mm PETG keeper forward through both guides from the rear. It must stay captured. Stop for rocking, binding, a loose pin or interference. Do not force it or trim servo tabs. The CAD check used the 27.6 mm mounting-hole pitch and an assumed cable envelope.</li>
+<li>Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</li>
+<li>Use the original double horn, springs and kit hardware to check clearance by eye. Leave the linkage unpowered. Stop for pinched wires, interference or a loose keeper.</li>
+<li>With the aircraft supported, check the tail cuff at the 16 mm mark. Fit the top cap, last two clips and 7 mm stops. Keep the wheels unloaded.</li>
 </ol></div></article>
 <article class="step-row" id="step-d7">
-<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/retrofit/profile.png" data-caption="D7 · Check the loaded stance"><img src="assets/img/retrofit/profile.png" alt="D7 · Check the loaded stance" loading="lazy"></button></button><figcaption  data-zh-html="D7 · 检查承载姿态">D7 · Check the loaded stance</figcaption></figure>
+<figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/Falcon-E2-profile.png" data-caption="D7 · Review the E2 measurements"><img src="assets/img/e2/Falcon-E2-profile.png" alt="D7 · Review the E2 measurements" loading="lazy"></button><figcaption data-zh-html="D7 · 核对 E2 设计数据">D7 · Review the E2 measurements</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D7</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d7"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="检查承载姿态">Check the loaded stance</h4>
-<div class="note-chip" data-zh-html="实测整机姿态和各处固定情况。本方案为地面验证原型。">Measure the actual stance and verify retention before any push test. This retrofit is an unproven ground prototype.</div>
+<h4 data-zh-html="核对 E2 设计数据">Review the E2 measurements</h4>
+<div class="note-chip" data-zh-html="另行支撑机身，核对估重和间隙。机轮始终放下，无收放机构。">Check the mass estimate and clearances with the body supported. The wheels stay down. There is no retraction mechanism.</div>
 <ol class="step-numbers">
-<li>The model has a 262 mm track and a 9.79° nose-up stance. With a 12 mm tire allowance it predicts 33.6 mm under the gimbal on flat ground. Confirm both camera views, propeller envelope, actual clearances and wheel alignment under load.</li>
-<li>Estimated gear mass is 176.47 g, including 68.99 g of installed print paths. This saves 13.30 g against B but adds 0.76 g over D. Weigh the actual assembly. The narrower track reduces lateral stability.</li>
-<li>Support the aircraft independently. Validate retention, buckling, side and rear loads, asymmetric wheel loading, fatigue and impact capacity before any powered operation. Check every lock, pin, tail key and shell for movement, whitening or cracking. The model does not establish strength.</li>
+<li>The model predicts a 262 mm track, a 9.79° nose-up attitude and 33.6 mm gimbal clearance on flat ground with a 12 mm tire allowance. These values have not been measured on the aircraft.</li>
+<li>Estimated gear mass is 175.72 g, including 68.25 g of ABS, 0.22 g of PETG, 106.75 g of hardware and 0.50 g allowance. That saves 14.05 g over B. The B P1S 65C r2 aircraft with E2 is estimated at 6,392.47 g. Verify on a scale using independent supports.</li>
+<li>Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</li>
 </ol></div></article>
 
         </div>
 
-<div class="download-strip"><div class="download-strip-copy"><h3  data-zh-html="四盘 · 约 5 小时 21 分 · ABS 共 76.43 g">Four plates · about 5 h 21 min · 76.43 g ABS</h3><p  data-zh-html="含三个检具及裙边。保留第 1 盘的滑扣。整套下载包含 P1S 工程、STL、起落架 STEP、图文说明和物料清单。">Includes three gauges and brims. Retain the slide lock from plate 1. The kit includes the P1S project, STL files, gear STEP, illustrated guide and BOM.</p></div><a class="btn btn-primary" download href="assets/files/Falcon_E_kit.zip" data-zh-html="下载整套文件">Download kit</a></div>
+<div class="download-strip"><div class="download-strip-copy"><h3 data-zh-html="四盘 · 约 5 小时 19 分 · ABS 共 75.65 g">Four plates · 5 h 19 min · 75.65 g ABS</h3><p data-zh-html="第 1 盘约需 26 分钟，保留滑扣。仅打印尾轮托架约需 57 分钟，耗材 12.87 g。离线包包含两个工程、STL、STEP 和双语说明。">Plate 1 takes about 26 min. Keep the clip. The carrier alone takes about 57 min and 12.87 g. The kit includes both projects, STLs, STEP and bilingual instructions.</p></div><a class="btn btn-primary" download href="assets/files/Falcon_E2_fixed_gear.zip" data-zh-html="下载离线包">Download kit</a></div>
 
         </div>
       </div>
@@ -1520,7 +1529,7 @@
           <div class="chapter-title">
             <p class="kicker" data-zh-html="&lt;span&gt;05&lt;/span&gt; 总装与台架测试"><span>05</span> Finish &amp; bench checks</p>
             <h2 data-zh-html="完成总装，逐项测试。">Bring it together, then check it on the bench.</h2>
-            <p class="section-lead" data-zh-html="台架和推行测试时务必拆下螺旋桨。新电机座与打印式起落架仍为原型，实际配合、承载能力、疲劳寿命及耐热性都需要验证。">Leave propellers off for bench checks and push tests. The revised mounts and printed gear are prototypes. Physical fit, strength, fatigue and heat resistance still need validation.</p>
+<p class="section-lead" data-zh-html="独立固定机体，拆下螺旋桨并断开 E2 转向舵机，再单独检查电子设备。接触起落架前断开电池。禁止机轮承重。">Run separate electronics checks with the aircraft secured, propellers off and E2 steering unplugged. Disconnect the battery before touching the gear. Keep all loads off the wheels.</p>
           </div>
           <div class="chapter-progress" data-chapter-progress="finish">
             <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
@@ -1546,13 +1555,12 @@
               <div class="step-top"><span class="step-label">Step F2</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-              <h4 data-zh-html="舵面行程与转向">Controls, throws &amp; steering</h4>
-              <ul class="step-points">
-                <li>Set up the seven flight servos — two aileron, two flap, two elevator, one rudder. Check that both elevators move together, ailerons move opposite, and flaps move together.</li>
-                <li>Give every control surface <b>±30° or more</b> of free throw. Center all surfaces, check pushrods for binding, and confirm the hinges and horns are secure.</li>
-                <li>With both propellers off, power the tailwheel servo and check steering: a right-turn command must steer the nose <b>right</b>. Confirm centering, full travel, low current and no spring or linkage binding.</li>
-              </ul>
-            </article>
+              <h4 data-zh-html="检查舵面">Check the flight controls</h4>
+<div class="note-chip" data-zh-html="尾轮转向舵机保持断电。拆下螺旋桨，单独检查各舵面。">Keep the tailwheel servo disconnected. Check the flight controls separately with propellers removed.</div>
+<ul class="step-points">
+<li>With the airframe secured independently, check the seven flight controls separately. Elevators and flaps move in pairs, ailerons in opposite directions. Check the rudder.</li>
+<li>Verify at least ±30° of free mechanical travel without forcing any linkage. Keep the E2 steering servo unplugged.</li>
+</ul></article>
 
             <article class="finish-step" id="step-f3">
               <div class="step-top"><span class="step-label">Step F3</span>
@@ -1570,47 +1578,50 @@
               <div class="step-top"><span class="step-label">Step F4</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-              <h4 data-zh-html="称重与重心">Weigh-in &amp; balance</h4>
-              <ul class="step-points">
-                <li>Weigh the assembled aircraft ready to fly, with battery and all equipment. The project ceiling is <b>6,900 g</b>; the P1S-based estimate is <b>6,394.58 g</b>. Enter your measured masses in the calculator →</li>
-                <li>Balance at the CG marked under the wing. Keep the actual CG within <b>±10 mm</b> of that mark. With the aircraft on level ground, weigh the three wheels and record the tail share.</li>
-                <li>For scale only: at an illustrative CG position of Y +73, Z 0, the model puts about <b>18.7%</b> of the weight on the tailwheel. That is a balance example, not a target.</li>
-              </ul>
-            </article>
+              <h4 data-zh-html="架空称重并检查重心">Weigh the aircraft on supports</h4>
+<div class="note-chip" data-zh-html="支架去皮，保持机轮离地。记录实测重量，核对机翼重心标记。">Tare the supports and keep the wheels clear. Record the measured mass and check the wing balance mark.</div>
+<ul class="step-points">
+<li>Account for all equipment, including the battery and detached propellers. Keep the battery unplugged. Compare the total with the 6,900 g project limit.</li>
+<li>Use independent supports to check the centre of gravity within ±10 mm of the mark under the wing. Do not set the aircraft on its wheels.</li>
+</ul></article>
 
             <article class="finish-step" id="step-f5">
               <div class="step-top"><span class="step-label">Step F5</span>
                 <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
               </div>
-<h4  data-zh-html="检查地面推行">Check rolling on the ground</h4><ul class="step-points"><li>Only after retention and load checks, remove both props and start with an assisted, low-speed push on smooth ground.</li><li>If secure, repeat on short dry grass or firm dirt. Stop for sinking, dragging, nose-over, steering bind, a moving cuff, rotating pin, loose key or any joint movement.</li><li>This is a fit and ground-test design. It has no flight clearance. Do not use a completed checklist to authorize powered taxi, takeoff or landing.</li></ul>
-
-            </article>
+<h4 data-zh-html="架空试装后停止">Stop after the supported fit check</h4>
+<div class="note-chip" data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</div>
+<ul class="step-points">
+<li>Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</li>
+<li>The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.</li>
+<li>Pin retention and physical load, fatigue and impact tests are outstanding. Completing the checklist does not clear the gear for use.</li>
+</ul></article>
           </div>
 
           <aside class="finish-aside">
             <div class="mass-card" id="weighin">
               <p class="mini-kicker" data-zh-html="称重计算器">Weigh-in calculator</p>
               <h3 data-zh-html="整机重量是否低于 6,900 g？">Will it make 6,900 g?</h3>
-              <p class="mass-intro" data-zh-html="P1S 的估算包括装机打印件 1,683.16 g、其他设备 4,534.95 g 和起落架 176.47 g。壳体耗材的预设密度从 1.07 改为 1.04 g/cm³，因此估算总重降低。新电机座每对实际估算增加约 6.3 g。请在下方两栏填入实测值。">The P1S estimate combines 1,683.16 g of installed prints with 4,534.95 g of other equipment and 176.47 g of gear. The shell profile now assumes 1.04 g/cm³ versus 1.07 previously. That explains the lower estimate. The mounts themselves add about 6.3 g per pair. Replace both fields with scale readings.</p>
+<p class="mass-intro" data-zh-html="按 B 版 P1S 65C r2 估算，装机打印件 1,681.80 g，设备和余量 4,534.95 g，E2 起落架 175.72 g。已扣除旧的第 16 盘收放组件。请在下方输入实测值。">The B P1S 65C r2 estimate uses 1,681.80 g of installed prints, 4,534.95 g of equipment and allowances, and 175.72 g of E2 gear. It excludes the old plate 16 retract assembly. Enter measured values below.</p>
               <div class="mass-fields">
                 <label for="mass-airframe">
                   <span data-zh-text="除起落架外的重量">Non-gear mass <small data-zh-html="机体、航电、电池和相机">aircraft, avionics, battery, cameras</small></span>
-                  <span class="mass-input"><input type="number" id="mass-airframe" value="6218.11" min="0" step="0.01" inputmode="decimal" autocomplete="off"><i>g</i></span>
+                  <span class="mass-input"><input type="number" id="mass-airframe" value="6216.75" min="0" step="0.01" inputmode="decimal" autocomplete="off"><i>g</i></span>
                 </label>
                 <label for="mass-gear">
-                  <span data-zh-text="E 版起落架">Revision E gear <small data-zh-html="支架、机轮、附件及尾轮">frame, wheels, servicing, tailwheel</small></span>
-                  <span class="mass-input"><input type="number" id="mass-gear" value="176.47" min="0" step="0.01" inputmode="decimal" autocomplete="off"><i>g</i></span>
+                  <span data-zh-text="E2 版起落架">Revision E2 gear <small data-zh-html="支架、机轮、附件及尾轮">frames, wheels, servo and hardware</small></span>
+                  <span class="mass-input"><input type="number" id="mass-gear" value="175.72" min="0" step="0.01" inputmode="decimal" autocomplete="off"><i>g</i></span>
                 </label>
               </div>
               <div class="mass-result" id="mass-result" data-state="ok" aria-live="polite">
                 <div class="mass-result-top">
-                  <div><span data-zh-html="整机起飞重量">Ready-to-fly total</span><strong id="mass-total">6,394.6<small>g</small></strong></div>
-                  <div class="mass-verdict"><span id="mass-status" data-zh-html="低于上限">Within budget</span><small id="mass-margin" data-zh-html="比上限低 505.4 g">505.4 g below the ceiling</small></div>
+                  <div><span data-zh-html="整机起飞重量">Ready-to-fly total</span><strong id="mass-total">6,392.5<small>g</small></strong></div>
+                  <div class="mass-verdict"><span id="mass-status" data-zh-html="低于上限">Within budget</span><small id="mass-margin" data-zh-html="比上限低 507.5 g">507.5 g below the ceiling</small></div>
                 </div>
-                <div class="mass-meter" aria-hidden="true"><i id="mass-meter-fill"></i><b class="mass-ref" title="Reference estimate 6,394.6 g" data-zh-title="参考估算值 6,394.6 g"></b></div>
-                <div class="mass-meter-labels"><span>0 g</span><span data-zh-html="参考值 6,394.6 g">Reference 6,394.6 g</span><span data-zh-html="上限 6,900 g">Ceiling 6,900 g</span></div>
+                <div class="mass-meter" aria-hidden="true"><i id="mass-meter-fill"></i><b class="mass-ref" title="Reference estimate 6,392.5 g" data-zh-title="参考估算值 6,392.5 g"></b></div>
+                <div class="mass-meter-labels"><span>0 g</span><span data-zh-html="参考值 6,392.5 g">Reference 6,392.5 g</span><span data-zh-html="上限 6,900 g">Ceiling 6,900 g</span></div>
               </div>
-              <p class="mass-note" id="mass-note" data-zh-html="按起落架 176.47 g 计算，其他部分不得超过 6,723.5 g。计入秤的测量误差后，整机仍应低于 6,900 g。">At the 176.47 g gear estimate, non-gear mass must stay at or below <b>6,723.5 g</b>. Ready-to-fly weight must be under 6,900 g with allowance for scale uncertainty.</p>
+              <p class="mass-note" id="mass-note" data-zh-html="按起落架 175.72 g 计算，其他部分不得超过 6,724.3 g。计入秤的测量误差后，整机仍应低于 6,900 g。">At the 175.72 g gear estimate, non-gear mass must stay at or below <b>6,724.3 g</b>. Ready-to-fly weight must be under 6,900 g with allowance for scale uncertainty.</p>
               <button type="button" class="text-link mass-reset" id="mass-reset" data-zh-html="恢复估算值">Reset to CAD estimates</button>
             </div>
 
@@ -1620,9 +1631,9 @@
                 <li data-zh-html="&lt;span&gt;&lt;/span&gt;M2 和 M3 紧固件均已紧固，螺钉未顶到电机或电路板。"><span></span>All M2 / M3 fasteners snug; no screw bottoming a motor or PCB.</li>
                 <li data-zh-html="&lt;span&gt;&lt;/span&gt;云台对接牢固，两个限位销均有效，两路视频均正常。"><span></span>Gimbal dock tight; both stop pins engage; both video streams live.</li>
                 <li data-zh-html="&lt;span&gt;&lt;/span&gt;轴环牢固夹在完整轴段上，车轮转动顺畅且有侧向间隙。"><span></span>Wheel collars tight on the full pin; wheels spin free with side clearance.</li>
-                <li data-zh-html="&lt;span&gt;&lt;/span&gt;尾轮弹簧在中位时张力相等，转向可回中且方向正确。"><span></span>Tailwheel springs equal at neutral; steering centered and moving the right way.</li>
+<li data-zh-html="&lt;span&gt;&lt;/span&gt;尾轮舵机已断电，所有插销已清点。"><span></span>Tailwheel servo disconnected. All pins accounted for.</li>
                 <li data-zh-html="&lt;span&gt;&lt;/span&gt;重心在机翼标记前后 ±10 mm 范围内，实测重量低于 6,900 g。"><span></span>CG within ±10 mm of the wing mark; measured mass inside 6,900 g.</li>
-                <li data-zh-html="&lt;span&gt;&lt;/span&gt;电机座已通过热负载和承载检查。推行后复查粘接处和紧固件。"><span></span>Mount heat and load checks complete. Bonds and fasteners rechecked after rolling.</li>
+<li data-zh-html="&lt;span&gt;&lt;/span&gt;机体保持架空。插销防脱问题与实物承载验证尚未完成。"><span></span>Keep the aircraft supported. Pin retention and physical load tests remain unresolved.</li>
               </ul>
             </div>
           </aside>
@@ -1638,27 +1649,27 @@
             <p class="kicker" data-zh-html="&lt;span&gt;06&lt;/span&gt; 文件与下载"><span>06</span> Files &amp; downloads</p>
             <h2 data-zh-html="图纸、物料清单和打印工程">Everything here, ready for the bench.</h2>
           </div>
-          <p class="section-lead" data-zh-html="选择与打印机匹配的一个工程，在本机切片。原厂手册介绍原版套件。新版电机座和固定式起落架请按 P1、A3 和 D1–D7 操作。下载文件保留原始名称和语言。">Choose one printer project and slice for your machine. The base manual covers the original kit. Use P1, A3 and D1–D7 for the revised mounts and fixed wheels.</p>
+<p class="section-lead" data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</p><p class="section-lead" data-zh-html="仅打印了 B 版机体？用四盘工程，先打第 1 盘。已打印上一版 E 起落架？只需更换尾轮托架。E2 第 4 盘已含此件，无需重复打印。">Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</p>
         </div>
 
         <div class="files-group">
           <div class="files-group-head"><span>01</span><h3 data-zh-html="模型与 CAD">Models &amp; CAD</h3></div>
           <div class="files-grid">
-<a class="file-card" href="assets/models/Falcon_E.glb" download>
+<a class="file-card" href="assets/models/Falcon_E2.glb" download>
               <span class="file-icon file-icon--orange"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;Falcon V2 · D + E 版&lt;/b&gt;&lt;small&gt;GLB · 197 个零件，含打印式起落架&lt;/small&gt;"><b>Falcon V2 · D + E</b><small>GLB · 197 parts with printed gear</small></span>
-<span class="file-size">20.9 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+<span class="file-info" data-zh-html="&lt;b&gt;Falcon V2 · D + E2 版&lt;/b&gt;&lt;small&gt;GLB · 197 个零件，含打印式起落架&lt;/small&gt;"><b>Falcon V2 · D + E2</b><small>GLB · 197 parts with printed gear</small></span>
+<span class="file-size">21.0 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
-<a class="file-card" href="assets/files/Falcon_E_installed.step.zip" download>
+<a class="file-card" href="assets/files/Falcon_E2_installed.step.zip" download>
               <span class="file-icon file-icon--ink"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;整机装配 CAD · D + E 版&lt;/b&gt;&lt;small&gt;STEP · D 版电机座、M2 云台、E 版起落架&lt;/small&gt;"><b>Installed CAD · D + E</b><small>STEP · D motor mounts, M2 gimbal, E retrofit</small></span>
+<span class="file-info" data-zh-html="&lt;b&gt;整机装配 CAD · D + E2 版&lt;/b&gt;&lt;small&gt;STEP · D 版电机座、M2 云台、E2 版起落架&lt;/small&gt;"><b>Installed CAD · D + E2</b><small>STEP · D motor mounts, M2 gimbal, E2 retrofit</small></span>
 <span class="file-size">39.5 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
-<a class="file-card" href="assets/files/Falcon_E_gear.step" download>
+<a class="file-card" href="assets/files/Falcon_E2_fixed.step" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E 版起落架 · STEP&lt;/b&gt;&lt;small&gt;整机坐标系下的 49 个零件&lt;/small&gt;"><b>E gear · STEP</b><small>49 components in aircraft coordinates</small></span>
+<span class="file-info" data-zh-html="&lt;b&gt;E2 版起落架 · STEP&lt;/b&gt;&lt;small&gt;整机坐标系下的 49 个零件&lt;/small&gt;"><b>E2 gear · STEP</b><small>49 components in aircraft coordinates</small></span>
 <span class="file-size">4.5 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
@@ -1678,10 +1689,10 @@
               <span class="file-info" data-zh-html="&lt;b&gt;Falcon V2 制作与使用手册&lt;/b&gt;&lt;small&gt;PDF · 30 页 · Titan Dynamics 原厂机体及常规尾翼手册&lt;/small&gt;"><b>Falcon V2 Build &amp; User Manual</b><small>PDF · 30 pages · official Titan Dynamics manual for the base aircraft and conventional tail</small></span>
               <span class="file-size">20.0 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
-<a class="file-card" href="assets/files/Falcon_E_P1S.3mf" download>
+<a class="file-card" href="assets/files/Falcon_E2_fixed_P1S.3mf" download>
               <span class="file-icon file-icon--ink"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E 版起落架 · P1S&lt;/b&gt;&lt;small&gt;共四盘 · 先打印第 1 盘检具&lt;/small&gt;"><b>E gear · P1S</b><small>Four plates · start with the gauges on plate 1</small></span>
-<span class="file-size">185.3 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+<span class="file-info" data-zh-html="&lt;b&gt;E2 版起落架 · P1S&lt;/b&gt;&lt;small&gt;共四盘 · 先打印第 1 盘检具&lt;/small&gt;"><b>E2 gear · P1S</b><small>Four plates · start with the gauges on plate 1</small></span>
+<span class="file-size">184 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
             <a class="file-card" href="assets/files/Falcon_V2_D_print_list.csv" download>
@@ -1704,16 +1715,16 @@
               <span class="file-info" data-zh-html="&lt;b&gt;轻量化云台物料清单&lt;/b&gt;&lt;small&gt;CSV · 电子设备、紧固件、销、工具及试装检查&lt;/small&gt;"><b>Light-frame gimbal BOM</b><small>CSV · electronics, fasteners, pins, tools and fit checks</small></span>
               <span class="file-size">16.4 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
-<a class="file-card" href="assets/files/Falcon_E_BOM.csv" download>
+<a class="file-card" href="assets/files/Falcon_E2_carrier_P1S.3mf" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E 版起落架 · 物料清单&lt;/b&gt;&lt;small&gt;CSV · 复用五金和重量估算&lt;/small&gt;"><b>E gear · parts list</b><small>CSV · reused hardware and estimated mass</small></span>
-<span class="file-size">1.4 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+<span class="file-info" data-zh-html="&lt;b&gt;仅 E2 尾轮托架 · P1S&lt;/b&gt;&lt;small&gt;适用于已打印的 E 版 · E2 第 4 盘已含此件&lt;/small&gt;"><b>E2 carrier only · P1S</b><small>For earlier E prints · included on E2 plate 4</small></span>
+<span class="file-size">40 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
-<a class="file-card" href="assets/files/Falcon_E_kit.zip" download>
+<a class="file-card" href="assets/files/Falcon_E2_fixed_gear.zip" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E 版改装套件&lt;/b&gt;&lt;small&gt;3MF、STL、STEP、物料清单及图文指南&lt;/small&gt;"><b>E retrofit kit</b><small>3MF, STL, STEP, BOM and illustrated guide</small></span>
-<span class="file-size">3.7 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+<span class="file-info" data-zh-html="&lt;b&gt;E2 离线包&lt;/b&gt;&lt;small&gt;两个 3MF、STL、STEP 及双语图文指南&lt;/small&gt;"><b>E2 offline kit</b><small>Both 3MFs, STL, STEP and bilingual guide</small></span>
+<span class="file-size">3.6 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
           </div>
@@ -1765,7 +1776,7 @@
       <div class="footer-brand">
         <a class="brand brand--footer" href="./" aria-label="Return to the assembly guide" data-zh-aria-label="返回装配指南">
           <svg class="brand-mark" viewBox="0 0 56 46" aria-hidden="true"><path d="M1 7h54L41 18H14z" fill="currentColor"/><path d="M17 21h20L26 30z" fill="currentColor"/><path d="M26 30l14-9H26z" fill="#f4f1ea"/></svg>
-          <span class="brand-text"><strong data-zh-html="Falcon V2">Falcon V2</strong><small data-zh-html="D 版 · 装配指南">Revision D · Assembly guide</small></span>
+          <span class="brand-text"><strong data-zh-html="Falcon V2">Falcon V2</strong><small data-zh-html="D + E2 版 · 装配指南">D + E2 · Assembly guide</small></span>
         </a>
         <p data-zh-html="改版 Falcon V2 装配指南涵盖机体、双摄云台、固定式轮式起落架和总装检查。">The complete bench companion for our modified Falcon V2: airframe, dual-camera gimbal, fixed wheeled gear, and the checks that tie them together.</p>
       </div>
@@ -1778,8 +1789,8 @@
         <a href="#finish" data-zh-html="总装与台架测试">Finish &amp; bench checks</a>
       </div>
       <div class="footer-col">
-        <h4 data-zh-html="D 版">Revision D</h4>
-<p  data-zh-html="另行检查电机配合，保留 B 版 42 号云台固定座。&lt;a href=&quot;#gear&quot;&gt;E 版起落架&lt;/a&gt;单独打印四盘。">Check the motor fit separately. Keep B 42 for the gimbal. The <a href="#gear">E gear</a> has its own four plates.</p>
+        <h4 data-zh-html="D + E2 版">D + E2</h4>
+<p  data-zh-html="另行检查电机配合，保留 B 版 42 号云台固定座。&lt;a href=&quot;#gear&quot;&gt;E2 版起落架&lt;/a&gt;单独打印四盘。">Check the motor fit separately. Keep B 42 for the gimbal. The <a href="#gear">E2 gear</a> has its own four plates.</p>
         <a href="#build-map" data-zh-text="查看改动">See what changed<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
       <div class="footer-col">
@@ -1789,7 +1800,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span data-zh-html="Falcon V2 · D 版 · 装配指南">Falcon V2 · Revision D · Assembly guide</span>
+      <span data-zh-html="Falcon V2 · D + E2 版 · 装配指南">Falcon V2 · D + E2 · Assembly guide</span>
       <span data-zh-text="分享 ">Share it: <a href="https://evanprogramming.github.io/falcon-v2-assembly-guide/" target="_blank" rel="noopener" data-zh-html="evanprogramming.github.io/falcon-v2-assembly-guide/">evanprogramming.github.io/falcon-v2-assembly-guide</a></span>
     </div>
   </footer>

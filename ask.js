@@ -1,6 +1,6 @@
-import {pick, homeUrl} from './locale.js?rev=e1';
-import { stages, tasks } from './stages.js?rev=e1';
-import { answer } from './guide-answers.js?rev=e1';
+import {pick, homeUrl} from './locale.js?rev=e2';
+import { stages, tasks } from './stages.js?rev=e2';
+import { answer } from './guide-answers.js?rev=e2';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';

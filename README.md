@@ -1,4 +1,4 @@
-# Falcon V2 · Revision D — Interactive Assembly Guide
+# Falcon V2 · Revision D + E2 · Interactive Assembly Guide
 
 [English](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en) · [简体中文](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN)
 
@@ -14,9 +14,17 @@ The [technical reference](https://evanprogramming.github.io/falcon-v2-assembly-g
 
 For local use on macOS, open [start.command](start.command).
 
-## What to print
+## Fixed gear for the existing B P1S 65C r2 aircraft
 
-For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E gear project](assets/files/Falcon_E_P1S.3mf) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E_kit.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
+[English mounting guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=e2#gear) · [简体中文安装指南](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN&rev=e2#gear)
+
+**Unpowered fit check only.** Support the aircraft independently, remove the propellers and disconnect the battery. The 1.75 mm pins can slip through their 2.14 mm clip holes. Keep weight off the wheels. No rolling, powered steering, taxiing or flight. The DU-BRO 957 set screw requires compatible threadlocker. Do not substitute 416.
+
+Keep the B shells and the existing D shopping list. Leave the carbon intact. For a new E2 set, open the [four-plate project](assets/files/Falcon_E2_fixed_P1S.3mf) and start with plate 1. For a previously printed E set, use the [carrier alone](assets/files/Falcon_E2_carrier_P1S.3mf). The [offline kit](assets/files/Falcon_E2_fixed_gear.zip) includes both projects, the gear CAD and the bilingual guide.
+
+## D airframe reference
+
+For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E2 gear project](assets/files/Falcon_E2_fixed_P1S.3mf) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E2_fixed_gear.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
 
 1. Open the mount kit for [P1S](assets/files/Falcon_mounts_P1S.3mf) or [P2S](assets/files/Falcon_mounts_P2S.3mf), or use the [STL bundle](assets/files/Falcon_V2_mounts_13mm.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
 2. Use plate 1 to print gauge 00 in PETG HF. Check both unpowered motors with props removed. Never put the screws through the thin gauge. Check four M3 holes spaced 19 mm across both opposite pairs, a rotating diameter up to 13 mm and maximum projection of 12.3 mm towards the wing.
@@ -72,7 +80,7 @@ All guide assets are self-hosted. Leave the local server running while using the
 | Airframe | 9 steps — PETG mounts & bay covers feature, inserts, wing spar set, hinges, spine + fixed receiver, tail, close-out, component & wiring plan; carbon map and six-point sign-off |
 | Gimbal | 8 steps — dock, yaw fork, pitch drum, idler, RGB, thermal, IMU/loom, cowl and bench test |
 | Gear | 7 steps — printed cuffs and locks, hollow frames, axles/wheels, tailwheel, steering servo, final checks |
-| Finish | 5 steps — propulsion/wiring, controls, gimbal bench test, weigh-in calculator, ground roll |
+| Finish | 5 steps — propulsion/wiring, controls, gimbal bench test, weigh-in calculator, supported fit check |
 | Files | CAD, manuals, BOM CSVs, print list, and full P1S and P2S projects and mount kits |
 
 The browser saves the 31 assembly steps separately from the print inventory. **Reset progress** in the footer clears assembly steps. Tick or untick individual parts in Prepare to change the inventory. If you checked steps in the earlier version, revisit P1, A3 and F1.
@@ -89,7 +97,7 @@ The browser saves the 31 assembly steps separately from the print inventory. **R
 - `app.js` — progress tracking, print table, mass calculator, lightbox, navigation, 3D viewer hooks
 - `viewer.js` — WebGL 3D explorer
 - `data.js` — part rows (`PRINT_PARTS`) and full-project plate estimates (`PLATES`)
-- `assets/` — images, stills, fonts, `Falcon_V2_D.glb`, and downloadable reference files
+- `assets/` — images, stills, fonts, `Falcon_E2.glb`, and downloadable reference files
 - `assets/img/airframe/` — airframe figures: PETG parts plate, exploded spine, gimbal dock close-up, and the wing-spar, tail and wiring diagrams (SVG)
 - `vendor/three/` — Three.js 0.160.1 and OrbitControls (MIT)
 
@@ -99,4 +107,4 @@ The browser saves the 31 assembly steps separately from the print inventory. **R
 - The mass calculator defaults and ceiling are constants near the top of the calculator section in `app.js` (`MASS_DEFAULTS`, `MASS_CEILING`).
 - Parts, materials, and raw names used by "Inspect in 3D" buttons come from `viewer.js` (`PARTS`).
 - The full 3MF filenames retain the original asset paths for existing links. The internal project titles and browser downloads identify Revision D. Each has 52 objects on 20 plates. Keep the mount kit and full project consistent when revising parts 00, 35 or 36.
-- Bambu Studio 02.09.02.62 generated the baseline estimates. Plate totals include slicing allowances. Individual P1S model masses use positive extrusion on model paths, excluding support, brim, wipe and priming moves. The calculator excludes the gauge and adds the earlier 4,534.95 g allowance for equipment plus the 176.47 g gear estimate. The shell density setting changed from 1.07 to 1.04 g/cm³. Verify actual mass and balance with the installed equipment.
+- Bambu Studio 02.09.02.62 generated the baseline estimates. Plate totals include slicing allowances. Individual P1S model masses use positive extrusion on model paths, excluding support, brim, wipe and priming moves. The calculator excludes the gauge and adds the earlier 4,534.95 g allowance for equipment plus the 175.72 g gear estimate. The shell density setting changed from 1.07 to 1.04 g/cm³. Verify actual mass and balance with the installed equipment.

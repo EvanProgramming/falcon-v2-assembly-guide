@@ -1,6 +1,6 @@
-import {pick, query, refUrl} from './locale.js?rev=e1';
-import { stages, tasks, progressKey, readProgress, referenceLink } from './stages.js?rev=e1';
-import { ask } from './ask.js?rev=e1';
+import {pick, query, refUrl} from './locale.js?rev=e2';
+import { stages, tasks, progressKey, readProgress, referenceLink } from './stages.js?rev=e2';
+import { ask } from './ask.js?rev=e2';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -31,8 +31,8 @@ const resources = [
   [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf'],[pick('Mount files','电机座文件'),'slicer-projects']],
   [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
-  [[pick('P1S · 4 plates','P1S · 4 盘'),'Falcon_E_P1S.3mf'],[pick('STL + STEP kit','整套文件'),'Falcon_E_kit.zip'],[pick('Parts list','物料清单'),'Falcon_E_BOM.csv']],
-  [[pick('Tailwheel detail','尾轮详图'),'step-d6'],[pick('Gear parts','起落架零件'),'Falcon_E_BOM.csv']],
+  [[pick('E2 · 4 plates','E2 · 四盘工程'),'Falcon_E2_fixed_P1S.3mf'],[pick('Carrier only','仅尾轮托架'),'Falcon_E2_carrier_P1S.3mf'],[pick('Offline kit','离线包'),'Falcon_E2_fixed_gear.zip']],
+  [[pick('Carrier only','仅尾轮托架'),'Falcon_E2_carrier_P1S.3mf'],[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_fixed_gear.zip']],
   [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
   [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],
@@ -79,6 +79,8 @@ function render() {
   document.title = s.label + pick(' · Falcon V2 assembly guide',' · Falcon V2 装配指南');
   $('#position').textContent = pick('Stage ','阶段 ') + pad(current+1) + ' / ' + stages.length;
   $('#heading').textContent = s.title;
+  $('.gear-start').hidden = s.id !== 'prepare';
+  $('.fit-alert').hidden = !['gear','tailwheel','checks','electronics'].includes(s.id);
   const url = 'assets/img/' + s.image;
   if ($('#diagram').getAttribute('src') !== url) $('#diagram').src = url;
   $('#diagram').alt = s.caption;
@@ -87,7 +89,7 @@ function render() {
   $('#equipment').textContent = s.kit;
   $('#gate').textContent = s.check;
   $('#resources').innerHTML = resources[current].map(([title,file]) =>
-    '<a href="' + (file.includes('.')?'assets/files/':reference) + file + '">' + title + icon('open') + '</a>').join('');
+    '<a href="' + (file.includes('.')?'assets/files/':reference) + file + (file.includes('.') ? '" download>' : '">') + title + icon('open') + '</a>').join('');
   $('#rows').innerHTML = s.tasks.map(t => '<div class="task"><input type="checkbox" data-task="' + t.id +
     '" ' + pick('aria-label="Complete ','aria-label="完成 ') + t.title + '"><button class="task-open" data-id="' + t.id + '" aria-haspopup="dialog"><span class="task-name">' +
     t.title + '</span><small>' + t.action + '</small>' + icon('chevron') + '</button></div>').join('');
@@ -136,10 +138,14 @@ function zoomImage(url,alt) {
 }
 function showDetail(t) {
   const src = 'assets/img/' + t.drawing;
+  const fileChoices = t.id === 'd1' ? '<div class="resources">'+$('#resources').innerHTML+'</div>' : '';
+  const gearStep = /^d[1-7]$/.test(t.id);
+  const caution = gearStep ? '<p class="step-warning">'+item('f5').action+'</p>' : '';
+  const notes = gearStep || t.id === 'f5' ? [t.action,...t.notes.filter(n=>n!==item('f5').action)] : t.notes;
   detail.innerHTML = '<div class="modal-header"><div><span class="mini">' + stage().label + ' · ' + t.id.toUpperCase() +
     '</span><h2 id="detail-title">' + t.title + '</h2></div>' + document.querySelector('.bar .language').outerHTML + closeButton + '</div><div class="detail-body">' +
     '<button class="detail-image" ' + pick('aria-label="Enlarge drawing"','aria-label="放大图纸"') + '><img src="' + src + '" alt="' + t.title + '"><span>' + icon('expand') +
-    '</span></button><ol class="instructions">' + t.notes.map(n=>'<li>'+n+'</li>').join('') + '</ol></div>' +
+    '</span></button><div>' + caution + '<ol class="instructions">' + notes.map(n=>'<li>'+n+'</li>').join('') + '</ol>' + fileChoices + '</div></div>' +
     '<div class="modal-actions"><a href="' + referenceLink(t.id) + '">' + pick('Full reference ↗','技术手册 ↗') + '</a><button id="ask-task">' + pick('Ask about this','询问这一步') + '</button>' +
     '<button id="toggle-task" class="primary" data-id="' + t.id + '"></button></div>';
   detail.querySelector('.language').hash = t.id;
@@ -169,11 +175,11 @@ function review() {
   promptBox(missing.length ? pick('Checks still open','还有未完成的项目') : pick('Checklist complete','清单已完成'),
     (missing.length ? '<p>' + pick('Open a stage to finish its unchecked tasks.','打开以下阶段，完成尚未勾选的任务。') + '</p>' + missing.map(s=>'<a href="#'+s.id+'">'+s.label+
       ' · '+s.tasks.filter(t=>!done.has(t.id)).length + pick(' remaining',' 项未完成')+'</a>').join('') : '<p>' + pick('All tasks are checked in this browser. Keep a record of your bench tests and any unresolved issues.','此浏览器中的所有任务均已勾选。请记录台架试验结果和待解决的问题。') + '</p>') +
-    '<p>' + pick('Completing this guide does not certify the aircraft for flight.','完成本指南并不代表飞机已获准飞行。') + '</p>');
+    '<p>' + item('f5').action + '</p>');
 }
 function printList() {
-  $('#paper').innerHTML = '<h1>' + pick('Falcon V2 · D + E assembly checklist','Falcon V2 · D + E 版装配清单') + '</h1>' + stages.map((s,i) =>
-    '<article><h2>' + pad(i+1) + ' / ' + s.label + '</h2>' + s.tasks.map(t => '<p>' + (done.has(t.id)?'☑':'☐') +
+  $('#paper').innerHTML = '<h1>' + pick('Falcon V2 · D + E2 assembly checklist','Falcon V2 · D + E2 版装配清单') + '</h1>' + stages.map((s,i) =>
+    '<article><h2>' + pad(i+1) + ' / ' + s.label + '</h2>' + (s.id === 'gear' ? '<p class="hold">'+item('f5').action+'</p>' : '') + s.tasks.map(t => '<p>' + (done.has(t.id)?'☑':'☐') +
       ' <b>' + t.title + pick('.','。') + '</b> ' + t.action + '</p>').join('') + '<p class="hold">' + pick('Check · ','检查 · ') + s.check + '</p></article>').join('');
 }
 for(const el of document.querySelectorAll('[data-symbol]')) el.insertAdjacentHTML('afterbegin',icon(el.dataset.symbol));

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Falcon V2 · Assembly guide</title>
   <meta name="theme-color" content="#102737">
-  <meta name="description" content="Build the Falcon V2 Revision D in ten stages. Follow the illustrated checklists or ask a question about a part.">
+  <meta name="description" content="Assemble the Falcon V2 with E2 fixed gear in ten stages. Follow the illustrated checklists or ask a question about a part.">
   <link rel="canonical" href="https://evanprogramming.github.io/falcon-v2-assembly-guide/">
   <meta property="og:title" content="Falcon V2 · Assembly guide">
   <meta property="og:description" content="Ten illustrated stages from bench setup to ground checks, with a searchable guide for every part.">
@@ -15,10 +15,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M1 7h54L41 18H14zM17 21h20L26 30z' fill='%23ff672b'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assembly.css">
+  <link rel="stylesheet" href="assembly.css?rev=e2">
   <link rel="stylesheet" href="ask.css">
   <link rel="stylesheet" href="locale.css">
-  <script type="module" src="assembly.js?rev=e1"></script>
+  <script type="module" src="assembly.js?rev=e2"></script>
 </head>
 <body>
   <a class="skip" href="#work" data-zh-html="跳到装配说明">Skip to instructions</a>
@@ -26,7 +26,7 @@
     <aside id="rail">
       <a class="identity" href="#prepare" aria-label="Falcon V2, first stage" data-zh-aria-label="Falcon V2，第一阶段">
         <svg width="41" viewBox="0 0 56 46" aria-hidden="true"><path d="M1 7h54L41 18H14z" fill="#ff723f"/><path d="M17 21h20L26 30z" fill="#f8f8f4"/><path d="M26 30l14-9H26z" fill="#96aebe"/></svg>
-        <b>Falcon V2</b><span>D + E</span>
+        <b>Falcon V2</b><span>D + E2</span>
       </a>
       <div class="rail-inner">
         <h2 class="mini" data-zh-html="装配流程">Assembly line</h2>
@@ -41,7 +41,7 @@
     <div class="workspace">
       <header class="bar">
         <button class="mobile-menu" id="mobile-menu" aria-label="All stages" data-symbol="menu" data-zh-aria-label="所有阶段"></button>
-        <span class="bar-title" data-zh-html="装配指南">Assembly guide</span><span class="mobile-brand">Falcon V2 <small>D + E</small></span>
+        <span class="bar-title" data-zh-html="装配指南">Assembly guide</span><span class="mobile-brand">Falcon V2 <small>D + E2</small></span>
         <nav aria-label="Resources" data-zh-aria-label="参考资料">
           <a class="language" href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN">简体中文</a>
           <a href="reference.html#model" data-symbol="cube" aria-label="3D model" data-zh-aria-label="三维模型"><span data-zh-html="三维模型">3D model</span></a>
@@ -58,6 +58,8 @@
           </div>
         </div>
         <h1 id="heading"></h1>
+        <a class="gear-start" href="#gear" hidden><b data-zh-html="已打印 B 版 P1S 65C r2？">Already printed B P1S 65C r2?</b><span data-zh-html="查看 E2 抱箍安装图 →">Open the E2 clamp guide →</span></a>
+        <aside class="fit-alert" hidden><strong data-zh-html="E2 · 仅限断电试装">E2 · Unpowered fit check only</strong> <span data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</span></aside>
         <div class="station">
           <div class="visuals">
             <figure>
@@ -80,7 +82,7 @@
           <button id="previous" data-symbol="back" data-zh-html="上一步">Back</button>
           <button id="next" data-symbol="forward"></button>
         </footer>
-        <div class="bottom"><span data-zh-html="D + E 版 · 原型机装配">D + E · Prototype assembly</span><a href="reference.html#files" data-zh-html="图纸与下载">Drawings &amp; downloads</a></div>
+        <div class="bottom"><span data-zh-html="D + E2 版 · 原型机装配">D + E2 · Prototype assembly</span><a href="reference.html#files" data-zh-html="图纸与下载">Drawings &amp; downloads</a></div>
       </main>
       <noscript><p>Enable JavaScript for the illustrated checklist or <a href="reference.html">open the full reference</a>.</p></noscript>
     </div>

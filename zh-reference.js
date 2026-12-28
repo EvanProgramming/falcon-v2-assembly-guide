@@ -1,7 +1,9 @@
-import { tasks } from './stages.js?rev=e1';
-import { zh } from './locale.js?rev=e1';
+import { tasks } from './stages.js?rev=e2';
+import { zh } from './locale.js?rev=e2';
 
 if (zh) {
+  const clamp = document.querySelector('#step-d3 .figure-btn');
+  clamp.dataset.zoom = clamp.querySelector('img').src = 'assets/img/e2/E2-clamps-zh.png';
   for (const row of document.querySelectorAll('article[id^="step-"]')) {
     const task = tasks.find(t => 'step-' + t.id === row.id);
     row.querySelector('.step-label').textContent = '步骤 ' + task.id.toUpperCase();

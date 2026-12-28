@@ -1,6 +1,6 @@
-import {zh} from './locale.js?rev=e1';
-import {answerChinese} from './zh-answers.js?rev=e1';
-import { stages, tasks, readProgress } from './stages.js?rev=e1';
+import {zh} from './locale.js?rev=e2';
+import {answerChinese} from './zh-answers.js?rev=e2';
+import { stages, tasks, readProgress } from './stages.js?rev=e2';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -55,6 +55,23 @@ export function answer(question, stage, last=null) {
   const exact=tasks.find(t=>q===normal(t.question) || q===t.id || q==='step '+t.id);
   if(exact?.id==='d2') return one('d2',exact.notes[0]+' '+task('d6').notes[0]);
   if(exact) return one(exact.id,[exact.action,...exact.notes].join('\n\n'));
+  const gear = /gear|wheel|e2|cuff|clamp|keeper|957|carrier/.test(q) || ['gear','tailwheel'].includes(context?.id);
+  if (/\b(taxi|takeoff|fly|push test|ground roll|roll|grass|dirt|flight ready)\b/.test(q))
+    return one('f5',task('f5').action+' '+task('f5').notes.at(-1));
+  if (gear && !/gimbal|wing|motor|camera/.test(q)) {
+    if (/416|glue|threadlock|epoxy/.test(q)) return {text:task('d2').notes[0]+' '+task('d6').notes[0],links:['d2','d6']};
+    if (/weight|weigh|mass|lighter|heavy/.test(q)) return one('d7',task('d7').notes[1]);
+    if (/bom|buy|purchase|shopping/.test(q)) return one('d1',task('d1').notes[3]);
+    if (/carbon|cut|reprint.*(plane|fuse)/.test(q)) return one('d1',task('d1').notes[0]);
+    if (/retract|fixed|removable/.test(q)) return one('d7',task('d7').action+' '+task('d6').action);
+    if (/keeper|loose|stop pin|filament pin|retention/.test(q)) return one('d2',task('d2').notes[2]+' '+task('f5').action);
+    if (/print|stl|3mf|plate|which parts/.test(q) && !/infill|setting|material/.test(q))
+      return {text:task('d1').notes[1]+' '+task('d2').notes[1]+' '+task('f5').action,links:['d1','d2']};
+    if (/servo|steer|horn|957|wire|cable/.test(q)) return one('d6',task('d6').notes.join('\n\n'));
+    if (/tailwheel|tail clamp|carrier/.test(q)) return one('d5',task('d5').notes.join('\n\n'));
+    if (/attach|tie|strap|fix|install|clamp|mount|fit to|connect|fasten|secure|cuff/.test(q))
+      return {text:[task('d3').action,task('d3').notes[1],task('d5').action,task('f5').action].join('\n\n'),links:['d3','d5','d2']};
+  }
   if(/^(hi|hello|hey|help|start|how do i start|where do i start|what do i do|what should i do here)$/.test(q)) return overview(stage);
   if(/^(next|what next|what s next|what is next|what comes next|then what|what do i do next)$/.test(q)) {
     const next=last ? tasks[tasks.indexOf(prior)+1] : stage.tasks.find(t=>!readProgress().has(t.id)) || stages[stages.indexOf(stage)+1]?.tasks[0];
@@ -63,7 +80,7 @@ export function answer(question, stage, last=null) {
   if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
     return {text:context.kit,links:idsFor(context)};
   if ((['gear','tailwheel'].includes(context?.id) || /landing gear|wheel/.test(q)) && /infill|filament|petg|material|settings|wall loops/.test(q))
-    return {text:'E uses a separate P1S ABS project at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
+    return {text:'E2 uses a separate P1S ABS project at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
   for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
   if(/mount (the )?gimbal|attach (the )?gimbal|gimbal (mount|dock|attach)|remove (the )?gimbal/.test(q)) return one('g1',task('g1').notes.join('\n\n'));
   if(/\b(gimbal|gimble)\b/.test(q) && !/screw|bolt|glue|power|rub|bind|volt|camera|wire|cable|dock|motor|pin|stop|clearance|imu|idler|yaw|pitch|heat|vibrat|usb|current|receiver|mount/.test(q))

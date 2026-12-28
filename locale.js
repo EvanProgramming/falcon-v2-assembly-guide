@@ -13,13 +13,13 @@ function currentLanguage() {
 export const language = currentLanguage();
 export const zh = language === 'zh-CN';
 export const pick = (en, cn) => zh ? cn : en;
-export const query = '?lang=' + language;
+export const query = '?lang=' + language + '&rev=e2';
 export const homeUrl = './' + query;
 export const refUrl = 'reference.html' + query;
 
 function translatePage() {
   document.documentElement.lang = language;
-  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D + E 版装配技术手册' : 'Falcon V2 · 装配指南';
+  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D + E2 版装配技术手册' : 'Falcon V2 · 装配指南';
   // Only fixed translations from the site's markup contain HTML.
   for (const el of document.querySelectorAll('[data-zh-html]')) el.innerHTML = el.dataset.zhHtml;
   for (const el of document.querySelectorAll('[data-zh-text]')) {
@@ -45,6 +45,7 @@ function configureLinks() {
   function refresh(link) {
     const url = new URL(location.href);
     url.searchParams.set('lang', other);
+    url.searchParams.set('rev','e2');
     if (document.querySelector('#topbar') && !location.hash.startsWith('#step-')) {
       const targets = document.querySelectorAll('main section[id],main article[id],#kit,#motor-check,#print-inventory,#slicer-projects,#adhesive,#petg-parts,#build-map');
       const target = document.getElementById(location.hash.slice(1));
@@ -75,10 +76,10 @@ if (typeof document !== 'undefined') {
   configureLinks();
 }
 
-// Preserve unrelated work from the previous build. Recheck steering, mass and rolling.
+// Preserve unrelated work from the previous build. Recheck E2 fit, controls and mass.
 export function savedSteps() {
-  const saved = localStorage.getItem('falcon-v2-rev-e-progress-v1');
+  const saved = localStorage.getItem('falcon-v2-rev-e2-progress-v1');
   if (saved !== null) return saved;
-  const old = JSON.parse(localStorage.getItem('falcon-v2-rev-d-progress-v1') || '[]');
+  const old = JSON.parse(localStorage.getItem('falcon-v2-rev-e-progress-v1') ?? localStorage.getItem('falcon-v2-rev-d-progress-v1') ?? '[]');
   return JSON.stringify(Array.isArray(old) ? old.filter(id => !/^(d[1-7]|f[245])$/.test(id)) : []);
 }
