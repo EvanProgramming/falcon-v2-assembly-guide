@@ -1,3 +1,5 @@
+import {zh} from './locale.js';
+import {answerChinese} from './zh-answers.js';
 import { stages, tasks, readProgress } from './stages.js';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
@@ -44,6 +46,7 @@ const routes = [
 ];
 const overview = s => ({text:s.tasks.map(t=>t.title).join(' → ')+'. '+s.check, links:idsFor(s)});
 export function answer(question, stage, last=null) {
+  if (zh) return answerChinese(question,stage,last);
   const q=normal(question);
   const context=last ? groupFor(last) : stage;
   const prior=last && task(last);

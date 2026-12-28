@@ -1,3 +1,6 @@
+import {zh, refUrl} from './locale.js';
+import {stageText, taskText} from './zh-stages.js';
+
 // IDs stay aligned with the full reference so either view can update the same checklist.
 const task = (id, title, action, drawing, question, words, ...notes) => ({
   id, title, action, drawing, question, words, notes
@@ -218,6 +221,15 @@ export const stages = [
   }
 ];
 
+if (zh) {
+  for (const s of stages) {
+    [s.label, s.title, s.caption, s.kit, s.check] = stageText[s.id];
+    for (const t of s.tasks) {
+      [t.title, t.action, t.question, ...t.notes] = taskText[t.id];
+    }
+  }
+}
+
 export const tasks = stages.flatMap(s => s.tasks);
 export const progressKey = 'falcon-v2-rev-d-progress-v1';
 export function readProgress() {
@@ -227,5 +239,5 @@ export function readProgress() {
   } catch { return new Set(); }
 }
 export function referenceLink(id) {
-  return 'reference.html#' + (id === 'p1' ? 'motor-check' : id === 'p2' ? 'kit' : 'step-' + id);
+  return refUrl + '#' + (id === 'p1' ? 'motor-check' : id === 'p2' ? 'kit' : 'step-' + id);
 }

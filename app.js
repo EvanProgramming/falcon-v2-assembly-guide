@@ -1,4 +1,7 @@
-import { createViewer } from './viewer.js?rev=d13';
+import {zh, pick} from './locale.js';
+import './zh-reference.js';
+import {chinesePart, plateTitles} from './zh-parts.js';
+import { createViewer } from './viewer.js?rev=bi1';
 import { PRINT_PARTS, PLATES } from './data.js?rev=d13';
 
 /* ==========================================================================
@@ -52,7 +55,11 @@ function saveProgress() {
 
 function syncStepVisual(input) {
   const pill = input.closest('.step-check');
-  if (pill) pill.classList.toggle('is-done', input.checked);
+  if (pill) {
+    pill.classList.toggle('is-done', input.checked);
+    const label = $('.check-text', pill);
+    if (zh && label) label.textContent = input.checked ? '已完成' : '标为完成';
+  }
   const container = input.closest('.step-card, .finish-step, .step-row');
   if (container) container.classList.toggle('is-complete', input.checked);
 }
@@ -67,12 +74,12 @@ function updateProgressUI() {
   const pill = $('#progress-pill');
   if (pctEl) pctEl.textContent = `${pct}%`;
   if (ringEl) ringEl.style.setProperty('--p', String(pct));
-  if (countEl) countEl.textContent = `${done} / ${TOTAL_STEPS} steps`;
-  if (pill) pill.setAttribute('aria-label', `Build progress: ${done} of ${TOTAL_STEPS} steps complete`);
+  if (countEl) countEl.textContent = `${done} / ${TOTAL_STEPS}${pick(' steps',' 步')}`;
+  if (pill) pill.setAttribute('aria-label', pick(`Build progress: ${done} of ${TOTAL_STEPS} steps complete`, `装配进度，已完成 ${done} / ${TOTAL_STEPS} 步`));
 
   const footerProgress = $('#footer-progress');
   if (footerProgress) {
-    footerProgress.textContent = done === TOTAL_STEPS
+    footerProgress.textContent = zh ? `已完成 ${done} / ${TOTAL_STEPS} 步。进度仅保存在本浏览器中。` : done === TOTAL_STEPS
       ? `All ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`
       : `${done} of ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`;
   }
@@ -139,9 +146,9 @@ function initProgress() {
       });
       saveProgress();
       updateProgressUI();
-      resetBtn.textContent = 'Progress cleared';
+      resetBtn.textContent = pick('Progress cleared','已清空进度');
       window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => { resetBtn.textContent = 'Reset progress'; }, 1800);
+      resetTimer = window.setTimeout(() => { resetBtn.textContent = pick('Reset progress','重置进度'); }, 1800);
     });
   }
 }
@@ -150,6 +157,7 @@ function initProgress() {
    Print plan table
    ========================================================================== */
 
+const CAT_ZH = { airframe:'机体', mounts:'电机座与舱盖', gimbal:'云台', gauge:'检具' };
 const CAT_LABEL = { airframe: 'Airframe', mounts: 'Mounts and covers', gimbal: 'Gimbal', gauge: 'Gauge' };
 const CAT_COLOR = { airframe: '#819caf', mounts: '#0c8b84', gimbal: '#f05a24', gauge: '#bc8214' };
 const INVENTORY_KEY = 'falcon-v2-d-13mm-parts-v1';
@@ -158,46 +166,46 @@ const partId = id => String(id).padStart(2, '0');
 const inventory = new Set();
 
 function inventoryWarning() {
-  $('#inventory-help').textContent = 'Browser storage unavailable. Your ticks will only last until you reload the page.';
+  $('#inventory-help').textContent = pick('Browser storage unavailable. Your ticks will only last until you reload the page.','无法使用本地存储。重新加载后勾选记录将丢失。');
 }
 
 function updateInventory() {
   const installed = inventory.size - Number(inventory.has(0));
-  $('#inventory-status').textContent = installed + ' / 51 installed parts on hand · gauge ' + (inventory.has(0) ? 'ready' : 'unchecked');
+  $('#inventory-status').textContent = installed + pick(' / 51 installed parts on hand · gauge ',' / 51 件装机零件已备齐 · 检具') + (inventory.has(0) ? pick('ready','已备齐') : pick('unchecked','未勾选'));
 }
 
 function printRow(part) {
   const matClass = part.material.startsWith('ABS') ? 'mat-abs' : 'mat-petg';
-  const name = esc(part.part.replaceAll('_', ' '));
+  const name = esc((zh && chinesePart(part.part)?.name) || part.part.replaceAll('_', ' '));
   const id = partId(part.id);
   return [
-    '<tr><td><input type="checkbox" data-have="' + id + '" aria-label="Have ' + id + ' ' + name + '"' + (inventory.has(part.id) ? ' checked' : '') + '></td>',
+    '<tr><td><input type="checkbox" data-have="' + id + '" ' + pick('aria-label="Have ','aria-label="已备齐 ') + id + ' ' + name + '"' + (inventory.has(part.id) ? ' checked' : '') + '></td>',
     '<td>' + id + '</td><td>' + partId(part.plate) + '</td>',
     '<td><span class="part-cat-dot" style="--cat:' + CAT_COLOR[part.cat] + '"></span>' + name + '</td>',
     '<td><span class="mat-pill ' + matClass + '">' + esc(part.material) + '</span></td>',
     '<td class="num">' + part.mass.toFixed(2) + '</td>',
     '<td>' + part.layer.toFixed(2) + ' mm</td><td>' + part.walls + '</td>',
-    '<td>' + esc(part.infill) + ' ' + (part.pattern === 'gyroid' ? 'Gyroid' : 'Adaptive Cubic') + '</td>',
-    '<td title="Bed ' + part.bed + ' °C">' + esc(part.nozzle) + '</td></tr>'
+    '<td>' + esc(part.infill) + ' ' + (part.pattern === 'gyroid' ? pick('Gyroid','螺旋体') : pick('Adaptive Cubic','自适应立方体')) + '</td>',
+    '<td ' + pick('title="Bed ','title="热床 ') + part.bed + ' °C">' + esc(part.nozzle) + '</td></tr>'
   ].join('');
 }
 
 function renderPrintTable() {
   const body = $('#print-table-body');
   const q = printState.query.trim().toLowerCase().replaceAll('_', ' ');
-  const plate = q.match(/^plate\s*0*(\d+)$/);
-  const id = q.match(/^(?:id\s*|#)?(\d+)$/);
+  const plate = q.match(/^(?:plate|盘号|打印盘)\s*0*(\d+)$/) || q.match(/^(?:第\s*)?(\d+)\s*盘$/);
+  const id = q.match(/^(?:id\s*|编号\s*|#)?(\d+)号?$/);
   const rows = PRINT_PARTS.filter(part => {
     if (printState.filter !== 'all' && part.cat !== printState.filter) return false;
     if ($('#unchecked-only').checked && inventory.has(part.id)) return false;
     if (plate) return part.plate === Number(plate[1]);
     if (id) return part.id === Number(id[1]);
-    const terms = [part.part, CAT_LABEL[part.cat], part.material].join(' ').toLowerCase().replaceAll('_', ' ');
-    return terms.includes(q);
+    const terms = [part.part, chinesePart(part.part)?.name, CAT_LABEL[part.cat], part.material].join(' ').toLowerCase().replaceAll('_', ' ');
+    return terms.includes(q) || q === CAT_ZH[part.cat];
   });
   body.innerHTML = rows.length ? rows.map(printRow).join('')
-    : '<tr class="empty-row"><td colspan="10">No matching parts. Clear the search or change the filters.</td></tr>';
-  $('#print-summary').textContent = 'Showing ' + rows.length + ' of ' + PRINT_PARTS.length;
+    : '<tr class="empty-row"><td colspan="10">' + pick('No matching parts. Clear the search or change the filters.','没有匹配的零件。请清空搜索框或更改筛选条件。') + '</td></tr>';
+  $('#print-summary').textContent = pick('Showing ','显示 ') + rows.length + pick(' of ',' / ') + PRINT_PARTS.length;
   updateInventory();
 }
 
@@ -207,7 +215,7 @@ function renderPlates() {
     return Math.floor(minutes / 60) + 'h ' + partId(minutes % 60) + 'm / ' + item.grams.toFixed(2) + ' g';
   }
   $('#plate-body').innerHTML = PLATES.P1S.map((p, i) => {
-    const values = [partId(p.plate), p.name, p.ids.map(partId).join(' · '), p.material, estimate(p), estimate(PLATES.P2S[i])];
+    const values = [partId(p.plate), pick(p.name,plateTitles[p.plate-1]), p.ids.map(partId).join(' · '), p.material, estimate(p), estimate(PLATES.P2S[i])];
     return '<tr>' + values.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
   }).join('');
 }
@@ -313,10 +321,10 @@ function updateMass() {
   if (!valid) {
     result.dataset.state = 'invalid';
     totalEl.innerHTML = '—';
-    if (statusEl) statusEl.textContent = 'Check inputs';
-    if (marginEl) marginEl.textContent = 'Enter both masses in grams';
+    if (statusEl) statusEl.textContent = pick('Check inputs','检查输入值');
+    if (marginEl) marginEl.textContent = pick('Enter both masses in grams','请用克填写两项重量');
     if (meterFill) meterFill.style.width = '0%';
-    if (noteEl) noteEl.textContent = 'Enter both masses as positive numbers in grams to see your total and margin against the 6,900 g ceiling.';
+    if (noteEl) noteEl.textContent = pick('Enter both masses as positive numbers in grams to see your total and margin against the 6,900 g ceiling.','请填入两个以克为单位的正数，即可查看总重和距 6,900 g 上限的余量。');
     return;
   }
 
@@ -333,23 +341,24 @@ function updateMass() {
   else if (margin < 100) state = 'warn';
   result.dataset.state = state;
 
+  const limit = `起落架重 ${massFormat.format(gear)} g 时，其余部分合计不得超过 <b>${massFormat.format(maxNonGear)} g</b>。`;
   if (state === 'over') {
-    if (statusEl) statusEl.textContent = 'Over the ceiling';
-    if (marginEl) marginEl.textContent = `${massFormat.format(Math.abs(margin))} g above 6,900 g`;
+    if (statusEl) statusEl.textContent = pick('Over the ceiling','超出上限');
+    if (marginEl) marginEl.textContent = pick(`${massFormat.format(Math.abs(margin))} g above 6,900 g`, `超出上限 ${massFormat.format(Math.abs(margin))} g`);
     if (noteEl) {
-      noteEl.innerHTML = `Over the ceiling by <b>${massFormat.format(Math.abs(margin))} g</b>. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Lighten the build before flight.`;
+      noteEl.innerHTML = zh ? `已超重 <b>${massFormat.format(Math.abs(margin))} g</b>。${limit}请先减重。` : `Over the ceiling by <b>${massFormat.format(Math.abs(margin))} g</b>. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Lighten the build before flight.`;
     }
   } else if (state === 'warn') {
-    if (statusEl) statusEl.textContent = 'Close to ceiling';
-    if (marginEl) marginEl.textContent = `${massFormat.format(margin)} g below the ceiling`;
+    if (statusEl) statusEl.textContent = pick('Close to ceiling','接近上限');
+    if (marginEl) marginEl.textContent = pick(`${massFormat.format(margin)} g below the ceiling`, `距上限还有 ${massFormat.format(margin)} g`);
     if (noteEl) {
-      noteEl.innerHTML = `Only <b>${massFormat.format(margin)} g</b> of margin left. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Recheck the scale and keep the ready-to-fly total under 6,900 g.`;
+      noteEl.innerHTML = zh ? `仅剩 <b>${massFormat.format(margin)} g</b> 余量。${limit}请复核称重，确保起飞重量低于 6,900 g。` : `Only <b>${massFormat.format(margin)} g</b> of margin left. At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Recheck the scale and keep the ready-to-fly total under 6,900 g.`;
     }
   } else {
-    if (statusEl) statusEl.textContent = 'Within budget';
-    if (marginEl) marginEl.textContent = `${massFormat.format(margin)} g below the ceiling`;
+    if (statusEl) statusEl.textContent = pick('Within budget','未超重');
+    if (marginEl) marginEl.textContent = pick(`${massFormat.format(margin)} g below the ceiling`, `距上限还有 ${massFormat.format(margin)} g`);
     if (noteEl) {
-      noteEl.innerHTML = `At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Ready-to-fly weight must be under 6,900 g with allowance for scale uncertainty.`;
+      noteEl.innerHTML = zh ? `${limit}请预留称重误差，确保起飞重量低于 6,900 g。` : `At a ${massFormat.format(gear)} g gear mass, non-gear mass must stay at or below <b>${massFormat.format(maxNonGear)} g</b>. Ready-to-fly weight must be under 6,900 g with allowance for scale uncertainty.`;
     }
   }
 }
@@ -394,7 +403,7 @@ function initLightbox() {
       if (!source) return;
       const thumb = $('img', btn);
       img.src = source;
-      img.alt = thumb?.alt || btn.dataset.caption || 'Enlarged figure';
+      img.alt = thumb?.alt || btn.dataset.caption || pick('Enlarged figure','放大图');
       caption.textContent = btn.dataset.caption || '';
       dialog.showModal();
       document.body.classList.add('lightbox-open');
@@ -472,7 +481,7 @@ function initNavigation() {
     if (!menuToggle || !siteNav) return;
     siteNav.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuToggle.setAttribute('aria-label', open ? pick('Close menu','关闭菜单') : pick('Open menu','打开菜单'));
   };
 
   menuToggle?.addEventListener('click', () => {

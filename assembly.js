@@ -1,3 +1,4 @@
+import {pick, query, refUrl} from './locale.js';
 import { stages, tasks, progressKey, readProgress, referenceLink } from './stages.js';
 import { ask } from './ask.js';
 
@@ -16,7 +17,7 @@ const symbols = {
   open:'M7 17 17 7M7 7h10v10'
 };
 const icon = name => '<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="' + symbols[name] + '"/></svg>';
-const closeButton = '<button class="close" aria-label="Close" data-close>' + icon('close') + '</button>';
+const closeButton = '<button class="close" ' + pick('aria-label="Close"','aria-label="关闭"') + ' data-close>' + icon('close') + '</button>';
 const pad = x => String(x).padStart(2,'0');
 const item = id => tasks.find(t => t.id === id);
 const detail = $('#detail');
@@ -24,18 +25,18 @@ const menu = $('#menu-dialog');
 const notice = $('#notice');
 const zoom = $('#image-view');
 const canonical = $('link[rel=canonical]').href;
-const reference = 'reference.html#';
+const reference = refUrl + '#';
 const resources = [
-  [['Tools & hardware','kit'],['Print list','print-inventory']],
-  [['Motor fit sheet','Fit_check.pdf'],['Mount files','slicer-projects']],
-  [['Spar diagram','step-a4'],['Base manual','Falcon_V2_User_Manual.pdf']],
-  [['Wiring diagram','step-a9'],['Receiver detail','step-a6']],
-  [['A4 pattern · p. 6','Falcon_D_wheels.pdf#page=6'],['Cut list','Falcon_D_gear_cuts.csv'],['Bonding guide','adhesive']],
-  [['Tailwheel detail','step-d6'],['Gear parts','Falcon_D_gear_BOM.csv']],
-  [['Gimbal hardware','Falcon_light_frame_BOM.csv'],['Gimbal reference','gimbal']],
-  [['Camera hardware','Falcon_light_frame_BOM.csv'],['Cowl check','step-g8']],
-  [['Wiring diagram','step-a9'],['Power checks','step-f1']],
-  [['Balance check','step-f4'],['Gear checks','step-d7']]
+  [[pick('Tools & hardware','工具和五金'),'kit'],[pick('Print list','打印清单'),'print-inventory']],
+  [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf'],[pick('Mount files','电机座文件'),'slicer-projects']],
+  [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
+  [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
+  [[pick('A4 pattern · p. 6','A4 样板 · 第 6 页'),'Falcon_D_wheels.pdf#page=6'],[pick('Cut list','下料表'),'Falcon_D_gear_cuts.csv'],[pick('Bonding guide','粘接指南'),'adhesive']],
+  [[pick('Tailwheel detail','尾轮详图'),'step-d6'],[pick('Gear parts','起落架零件'),'Falcon_D_gear_BOM.csv']],
+  [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
+  [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
+  [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],
+  [[pick('Balance check','重心检查'),'step-f4'],[pick('Gear checks','起落架检查'),'step-d7']]
 ];
 let current = 0;
 let done = readProgress();
@@ -50,7 +51,7 @@ function toast(message) {
 }
 function save() {
   try { localStorage.setItem(progressKey,JSON.stringify([...done])); }
-  catch { storageOK = false; toast('Storage unavailable. Checks last for this visit.'); }
+  catch { storageOK = false; toast(pick('Storage unavailable. Checks last for this visit.','无法使用本地存储，勾选记录仅在本次访问期间有效。')); }
   progress();
 }
 function navigation() {
@@ -60,23 +61,23 @@ function navigation() {
     return '<a class="stage-link' + (here?' current':'') + (finished?' done':'') + '" href="#' + s.id + '"' +
       (here?' aria-current="step"':'') + '><span class="bubble" aria-hidden="true">' +
       (finished ? icon('check') : pad(i+1)) + '</span><span>' + s.label + '</span>' +
-      (finished ? '<span class="sr">Complete</span>' : s.tasks.some(t => done.has(t.id)) ? '<i class="signal"></i>' : '') + '</a>';
+      (finished ? '<span class="sr">' + pick('Complete','已完成') + '</span>' : s.tasks.some(t => done.has(t.id)) ? '<i class="signal"></i>' : '') + '</a>';
   }).join('');
 }
 function progress() {
   $('#stations').innerHTML = navigation();
   $('#progress').textContent = done.size + ' / ' + tasks.length;
   $('#meter').value = done.size;
-  $('#count').textContent = stage().tasks.filter(t=>done.has(t.id)).length + ' / ' + stage().tasks.length + ' done';
-  $('#saved').textContent = storageOK ? 'Saved in this browser' : 'This visit only';
+  $('#count').textContent = stage().tasks.filter(t=>done.has(t.id)).length + ' / ' + stage().tasks.length + pick(' done',' 已完成');
+  $('#saved').textContent = storageOK ? pick('Saved in this browser','已保存在此浏览器中') : pick('This visit only','仅本次访问有效');
   for(const el of document.querySelectorAll('input[data-task]')) el.checked = done.has(el.dataset.task);
   const toggle = $('#toggle-task');
-  if(toggle) toggle.textContent = done.has(toggle.dataset.id) ? 'Undo completion' : 'Mark complete';
+  if(toggle) toggle.textContent = done.has(toggle.dataset.id) ? pick('Undo completion','撤销完成') : pick('Mark complete','标记为完成');
 }
 function render() {
   const s = stage();
-  document.title = s.label + ' · Falcon V2 assembly guide';
-  $('#position').textContent = 'Stage ' + pad(current+1) + ' / ' + stages.length;
+  document.title = s.label + pick(' · Falcon V2 assembly guide',' · Falcon V2 装配指南');
+  $('#position').textContent = pick('Stage ','阶段 ') + pad(current+1) + ' / ' + stages.length;
   $('#heading').textContent = s.title;
   const url = 'assets/img/' + s.image;
   if ($('#diagram').getAttribute('src') !== url) $('#diagram').src = url;
@@ -86,12 +87,12 @@ function render() {
   $('#equipment').textContent = s.kit;
   $('#gate').textContent = s.check;
   $('#resources').innerHTML = resources[current].map(([title,file]) =>
-    '<a href="' + (file.includes('.')?'assets/files/':'reference.html#') + file + '">' + title + icon('open') + '</a>').join('');
+    '<a href="' + (file.includes('.')?'assets/files/':reference) + file + '">' + title + icon('open') + '</a>').join('');
   $('#rows').innerHTML = s.tasks.map(t => '<div class="task"><input type="checkbox" data-task="' + t.id +
-    '" aria-label="Complete ' + t.title + '"><button class="task-open" data-id="' + t.id + '" aria-haspopup="dialog"><span class="task-name">' +
+    '" ' + pick('aria-label="Complete ','aria-label="完成 ') + t.title + '"><button class="task-open" data-id="' + t.id + '" aria-haspopup="dialog"><span class="task-name">' +
     t.title + '</span><small>' + t.action + '</small>' + icon('chevron') + '</button></div>').join('');
   $('#previous').disabled = current === 0;
-  $('#next').innerHTML = icon('forward') + (current < stages.length-1 ? 'Next · ' + stages[current+1].label : 'Review checklist');
+  $('#next').innerHTML = icon('forward') + (current < stages.length-1 ? pick('Next · ','下一步 · ') + stages[current+1].label : pick('Review checklist','复查清单'));
   progress();
 }
 function handleRoute() {
@@ -117,16 +118,16 @@ function handleRoute() {
 function promptBox(title,html,action='',callback=null) {
   notice.innerHTML = '<div class="modal-header"><h2 id="notice-title">' + title + '</h2>' + closeButton +
     '</div><div class="notice-body">' + html + '</div>' +
-    (action?'<div class="modal-actions"><button data-close>Cancel</button><button class="primary">' + action + '</button></div>':'');
+    (action?'<div class="modal-actions"><button data-close>' + pick('Cancel','取消') + '</button><button class="primary">' + action + '</button></div>':'');
   if(callback) notice.querySelector('.primary').onclick = () => {notice.close();callback();};
   notice.showModal();
 }
 function zoomImage(url,alt) {
-  zoom.innerHTML = '<div class="zoom-bar"><button id="scale">Zoom in</button>' + closeButton + '</div><div id="zoom-pane"><img alt="' + alt + '" src="' + url + '"></div>';
+  zoom.innerHTML = '<div class="zoom-bar"><button id="scale">' + pick('Zoom in','放大') + '</button>' + closeButton + '</div><div id="zoom-pane"><img alt="' + alt + '" src="' + url + '"></div>';
   const pane = $('#zoom-pane');
   function scale() {
     const big = pane.classList.toggle('enlarged');
-    $('#scale').textContent = big ? 'Fit image' : 'Zoom in';
+    $('#scale').textContent = big ? pick('Fit image','适应窗口') : pick('Zoom in','放大');
     pane.scrollTo((pane.scrollWidth-pane.clientWidth)/2,(pane.scrollHeight-pane.clientHeight)/2);
   }
   $('#scale').onclick = scale;
@@ -136,11 +137,12 @@ function zoomImage(url,alt) {
 function showDetail(t) {
   const src = 'assets/img/' + t.drawing;
   detail.innerHTML = '<div class="modal-header"><div><span class="mini">' + stage().label + ' · ' + t.id.toUpperCase() +
-    '</span><h2 id="detail-title">' + t.title + '</h2></div>' + closeButton + '</div><div class="detail-body">' +
-    '<button class="detail-image" aria-label="Enlarge drawing"><img src="' + src + '" alt="' + t.title + '"><span>' + icon('expand') +
+    '</span><h2 id="detail-title">' + t.title + '</h2></div>' + document.querySelector('.bar .language').outerHTML + closeButton + '</div><div class="detail-body">' +
+    '<button class="detail-image" ' + pick('aria-label="Enlarge drawing"','aria-label="放大图纸"') + '><img src="' + src + '" alt="' + t.title + '"><span>' + icon('expand') +
     '</span></button><ol class="instructions">' + t.notes.map(n=>'<li>'+n+'</li>').join('') + '</ol></div>' +
-    '<div class="modal-actions"><a href="' + referenceLink(t.id) + '">Full reference ↗</a><button id="ask-task">Ask about this</button>' +
+    '<div class="modal-actions"><a href="' + referenceLink(t.id) + '">' + pick('Full reference ↗','技术手册 ↗') + '</a><button id="ask-task">' + pick('Ask about this','询问这一步') + '</button>' +
     '<button id="toggle-task" class="primary" data-id="' + t.id + '"></button></div>';
+  detail.querySelector('.language').hash = t.id;
   $('.detail-image').onclick = () => zoomImage(src,t.title);
   $('#ask-task').onclick = () => ask(stage(),t);
   $('#toggle-task').onclick = () => {
@@ -156,7 +158,7 @@ detail.addEventListener('close', () => {
   if(!detail.open && item(location.hash.slice(1).replace(/^step-/,''))) history.replaceState(null,'','#'+stage().id);
 });
 function openMenu() {
-  menu.innerHTML = '<header><b>Assembly line</b>' + closeButton + '</header><div class="rail-inner"><nav>' +
+  menu.innerHTML = '<header><b>' + pick('Assembly line','装配流程') + '</b>' + closeButton + '</header><div class="rail-inner"><nav>' +
     navigation() + '</nav><div class="rail-foot">' + $('.rail-foot').innerHTML.replace(/id="[^"]*"/g,'') + '</div></div>';
   menu.querySelector('.rail-foot button').onclick = () => {menu.close();$('#reset').click();};
   menu.showModal();
@@ -164,15 +166,15 @@ function openMenu() {
 }
 function review() {
   const missing = stages.filter(s=>!complete(s));
-  promptBox(missing.length ? 'Checks still open' : 'Checklist complete',
-    (missing.length ? '<p>Open a stage to finish its unchecked tasks.</p>' + missing.map(s=>'<a href="#'+s.id+'">'+s.label+
-      ' · '+s.tasks.filter(t=>!done.has(t.id)).length+' remaining</a>').join('') : '<p>All tasks are checked in this browser. Keep a record of your bench tests and any unresolved issues.</p>') +
-    '<p>Completing this guide does not certify the aircraft for flight.</p>');
+  promptBox(missing.length ? pick('Checks still open','还有未完成的项目') : pick('Checklist complete','清单已完成'),
+    (missing.length ? '<p>' + pick('Open a stage to finish its unchecked tasks.','打开以下阶段，完成尚未勾选的任务。') + '</p>' + missing.map(s=>'<a href="#'+s.id+'">'+s.label+
+      ' · '+s.tasks.filter(t=>!done.has(t.id)).length + pick(' remaining',' 项未完成')+'</a>').join('') : '<p>' + pick('All tasks are checked in this browser. Keep a record of your bench tests and any unresolved issues.','此浏览器中的所有任务均已勾选。请记录台架试验结果和待解决的问题。') + '</p>') +
+    '<p>' + pick('Completing this guide does not certify the aircraft for flight.','完成本指南并不代表飞机已获准飞行。') + '</p>');
 }
 function printList() {
-  $('#paper').innerHTML = '<h1>Falcon V2 · Revision D assembly checklist</h1>' + stages.map((s,i) =>
+  $('#paper').innerHTML = '<h1>' + pick('Falcon V2 · Revision D assembly checklist','Falcon V2 · D 版装配清单') + '</h1>' + stages.map((s,i) =>
     '<article><h2>' + pad(i+1) + ' / ' + s.label + '</h2>' + s.tasks.map(t => '<p>' + (done.has(t.id)?'☑':'☐') +
-      ' <b>' + t.title + '.</b> ' + t.action + '</p>').join('') + '<p class="hold">Check · ' + s.check + '</p></article>').join('');
+      ' <b>' + t.title + pick('.','。') + '</b> ' + t.action + '</p>').join('') + '<p class="hold">' + pick('Check · ','检查 · ') + s.check + '</p></article>').join('');
 }
 for(const el of document.querySelectorAll('[data-symbol]')) el.insertAdjacentHTML('afterbegin',icon(el.dataset.symbol));
 document.addEventListener('click',event=>{
@@ -211,12 +213,12 @@ $('#next').onclick = () => {
   else location.hash=stages[current+1].id;
 };
 $('#print').onclick = () => {printList();window.print();};
-$('#reset').onclick = () => promptBox('Clear assembly checks?', 'This resets the checkmarks in both views on this browser. Your parts inventory stays saved.', 'Clear checks', () => {done.clear();save();});
+$('#reset').onclick = () => promptBox(pick('Clear assembly checks?','清空装配进度？'), pick('This resets the checkmarks in both views on this browser. Your parts inventory stays saved.','将清空此浏览器中简明指南与技术手册的装配进度。零件库存记录将保留。'), pick('Clear checks','清空进度'), () => {done.clear();save();});
 $('#share').onclick = async () => {
-  const url = canonical + '#' + stage().id;
-  try { await navigator.clipboard.writeText(url); toast('Stage link copied'); }
+  const url = canonical + query + '#' + stage().id;
+  try { await navigator.clipboard.writeText(url); toast(pick('Stage link copied','已复制本阶段链接')); }
   catch {
-    promptBox('Share this stage','<input readonly aria-label="Stage address" value="' + url + '">');
+    promptBox(pick('Share this stage','分享本阶段'),'<input readonly ' + pick('aria-label="Stage address"','aria-label="阶段链接"') + ' value="' + url + '">');
     notice.querySelector('input').select();
   }
 };

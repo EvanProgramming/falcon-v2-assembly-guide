@@ -1,6 +1,10 @@
 # Falcon V2 · Revision D — Interactive Assembly Guide
 
-**Published site** · <https://evanprogramming.github.io/falcon-v2-assembly-guide/>
+[English](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en) · [简体中文](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN)
+
+在页面顶部切换语言。装配进度和零件库存保存在当前浏览器中，两种语言共用同一份记录。[云台装配](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN#gimbal)和[技术手册](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=zh-CN)均提供中文问答。下载文件和原图内的英文标注保留原样。
+
+Use the language switch at the top of either page. The guide remembers your choice in this browser. A link with `?lang=zh-CN` or `?lang=en` opens in the specified language. Stage and part IDs stay the same across languages.
 
 Start with the [ten-stage assembly guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/). Select a task to see its drawing and instructions. The checkbox records completion. Use **Copy link** to send a stage to a teammate. To link directly to the gimbal, use [stage 7](https://evanprogramming.github.io/falcon-v2-assembly-guide/#gimbal). [Stage 8](https://evanprogramming.github.io/falcon-v2-assembly-guide/#cameras) covers the cameras and sensor.
 
@@ -76,6 +80,8 @@ The browser saves the 31 assembly steps separately from the print inventory. **R
 ## Files
 
 - `index.html`, `assembly.css` and `assembly.js` — the ten-stage guide, drawings, step links and printable checklist
+- `locale.js` and `locale.css` handle the language choice, links and typography. The HTML files pair static copy with Chinese translations in `data-zh-*` attributes.
+- `zh-stages.js`, `zh-reference.js`, `zh-answers.js` and `zh-parts.js` supply the Chinese instructions, reference steps, chat responses and part names.
 - `stages.js` — the stage order, task IDs, short instructions, questions and drawing paths
 - `ask.js`, `ask.css`, `guide-answers.js` and `reference-help.js` — in-browser question matching and the chat on both views
 - `reference.html` — the detailed technical reference

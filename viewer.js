@@ -1,19 +1,21 @@
+import {pick, zh} from './locale.js';
+import {chinesePart} from './zh-parts.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
-const GROUP_LABELS = ['Airframe', 'Dual camera gimbal', 'Main gear', 'Tailwheel'];
-const GROUP_SHORT = ['Airframe', 'Gimbal', 'Main gear', 'Tailwheel'];
+const GROUP_LABELS = [pick('Airframe','机体'), pick('Dual camera gimbal','双摄云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
+const GROUP_SHORT = [pick('Airframe','机体'), pick('Gimbal','云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
 const GROUP_COLORS = ['#9fb3c1', '#f2642a', '#0b8a86', '#e7a43a'];
 const GROUP_COUNTS = [37, 111, 31, 21];
 const MODEL_URL = './assets/models/Falcon_V2_D.glb?rev=d13';
 
 const VIEWS = {
-  all:        { label: 'Complete',  eye: [1.22, 0.55, 1.0],  target: [0, 0.20, 0.055],  w: 1.95, h: 1.04, groups: [1, 1, 1, 1] },
-  airframe:   { label: 'Airframe',  eye: [1.22, 0.55, 1.0],  target: [0, 0.22, 0.055],  w: 1.88, h: 1.00, groups: [1, 0, 0, 0] },
-  gimbal:     { label: 'Gimbal',    eye: [0.54, -0.82, 1.0], target: [0, 0.152, -0.118], w: 0.41, h: 0.33, groups: [0, 1, 0, 0], noFloor: true },
-  gear:       { label: 'Main gear', eye: [0.57, -0.20, 1.0], target: [0, 0.15, 0.215],  w: 0.58, h: 0.45, groups: [0, 0, 1, 0] },
-  tailwheel:  { label: 'Tailwheel', eye: [1.0, -0.25, 0.62], target: [0, 0.085, -0.455], w: 0.33, h: 0.28, groups: [0, 0, 0, 1] },
-  underside:  { label: 'Underside', eye: [0.001, -1.0, 0.02], target: [0, 0.20, -0.025], w: 2.36, h: 1.52, groups: [1, 1, 1, 1], noFloor: true },
+  all:        { label: pick('Complete','整机'),  eye: [1.22, 0.55, 1.0],  target: [0, 0.20, 0.055],  w: 1.95, h: 1.04, groups: [1, 1, 1, 1] },
+  airframe:   { label: pick('Airframe','机体'),  eye: [1.22, 0.55, 1.0],  target: [0, 0.22, 0.055],  w: 1.88, h: 1.00, groups: [1, 0, 0, 0] },
+  gimbal:     { label: pick('Gimbal','云台'),    eye: [0.54, -0.82, 1.0], target: [0, 0.152, -0.118], w: 0.41, h: 0.33, groups: [0, 1, 0, 0], noFloor: true },
+  gear:       { label: pick('Main gear','主起落架'), eye: [0.57, -0.20, 1.0], target: [0, 0.15, 0.215],  w: 0.58, h: 0.45, groups: [0, 0, 1, 0] },
+  tailwheel:  { label: pick('Tailwheel','尾轮'), eye: [1.0, -0.25, 0.62], target: [0, 0.085, -0.455], w: 0.33, h: 0.28, groups: [0, 0, 0, 1] },
+  underside:  { label: pick('Underside','仰视'), eye: [0.001, -1.0, 0.02], target: [0, 0.20, -0.025], w: 2.36, h: 1.52, groups: [1, 1, 1, 1], noFloor: true },
 
   // Clean presets used for the static illustrations on the page.
   'cap-airframe':  { eye: [1.22, 0.55, 1.0], target: [0, 0.215, 0.055], w: 1.88, h: 1.02, groups: [1, 0, 0, 0] },
@@ -343,7 +345,7 @@ export async function createViewer({ mount, onStateChange }) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.domElement.className = 'viewer-canvas';
-  renderer.domElement.setAttribute('aria-label', 'Interactive 3D model of the Falcon V2 Revision D');
+  renderer.domElement.setAttribute('aria-label', pick('Interactive 3D model of the Falcon V2 Revision D','Falcon V2 D 版交互式三维模型'));
   canvasHost.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
@@ -501,8 +503,8 @@ export async function createViewer({ mount, onStateChange }) {
       detachBtn.setAttribute('aria-pressed', state.detach ? 'true' : 'false');
       const label = detachBtn.querySelector('b');
       const sub = detachBtn.querySelector('small');
-      if (label) label.textContent = state.detach ? 'Raise gimbal head' : 'Lower gimbal head';
-      if (sub) sub.textContent = state.detach ? 'Slide it back into the receiver dock' : 'Slide it out of the receiver dock';
+      if (label) label.textContent = state.detach ? pick('Raise gimbal head','升起云台') : pick('Lower gimbal head','下移云台');
+      if (sub) sub.textContent = state.detach ? pick('Slide it back into the receiver dock','将云台装回固定座') : pick('Slide it out of the receiver dock','从固定座中移出云台');
     }
     const rotBtn = $('#v-rotate', mount);
     if (rotBtn) rotBtn.setAttribute('aria-pressed', state.autoRotate ? 'true' : 'false');
@@ -513,9 +515,9 @@ export async function createViewer({ mount, onStateChange }) {
     });
     const stageView = $('#v-stage-view', mount);
     if (stageView) {
-      let title = state.isolated ? 'Isolated part' : (VIEWS[state.viewName]?.label || 'Custom mix');
-      if (!state.isolated && state.detach) title = 'Gimbal lowered';
-      if (!state.isolated && state.explode > 0) title += ` · ${Math.round(state.explode * 100)}% exploded`;
+      let title = state.isolated ? pick('Isolated part','零件特写') : (VIEWS[state.viewName]?.label || pick('Custom mix','自选组件'));
+      if (!state.isolated && state.detach) title = pick('Gimbal lowered','云台已下移');
+      if (!state.isolated && state.explode > 0) title += ` · ${Math.round(state.explode * 100)}%${pick(' exploded',' 分解')}`;
       stageView.textContent = title;
     }
   }
@@ -733,7 +735,7 @@ export async function createViewer({ mount, onStateChange }) {
     const descEl = $('#v-part-desc', card);
     if (descEl) descEl.textContent = part.desc;
     const isoBtn = $('#v-isolate', card);
-    if (isoBtn) isoBtn.textContent = state.isolated ? 'Return to view' : 'Isolate part';
+    if (isoBtn) isoBtn.textContent = state.isolated ? pick('Return to view','返回整体视图') : pick('Isolate part','单独查看');
   }
 
   function applyView(name, opts = {}) {
@@ -790,7 +792,7 @@ export async function createViewer({ mount, onStateChange }) {
       loaded += value.length;
       const pct = total ? Math.min(100, Math.round(loaded / total * 100)) : 0;
       if (loadBar) loadBar.style.width = `${Math.max(6, pct)}%`;
-      if (loadText) loadText.textContent = total ? `Loading 3D model · ${pct}%` : 'Loading 3D model…';
+      if (loadText) loadText.textContent = total ? pick('Loading 3D model','正在加载三维模型') + ` · ${pct}%` : pick('Loading 3D model…','正在加载三维模型…');
     }
     const bytes = new Uint8Array(loaded);
     let offset = 0;
@@ -843,8 +845,10 @@ export async function createViewer({ mount, onStateChange }) {
         const center = new THREE.Vector3();
         const box = new THREE.Box3().setFromBufferAttribute(geom.getAttribute('position'));
         box.getCenter(center);
-        const meta = lookupPart(node.name, gi);
-        const part = { raw: node.name, name: meta.name, desc: meta.desc, groupIndex: gi, mesh, center, box };
+        const en = lookupPart(node.name, gi);
+        const cn = chinesePart(node.name) || en;
+        const meta = pick(en,cn);
+        const part = { raw: node.name, alternate: zh ? en.name : cn.name, name: meta.name, desc: meta.desc, groupIndex: gi, mesh, center, box };
         mesh.userData.part = part;
         parts.push(part);
       }
@@ -932,9 +936,9 @@ export async function createViewer({ mount, onStateChange }) {
       mount.classList.toggle('is-fullscreen', state.fullscreen);
       document.body.classList.toggle('viewer-fullscreen', state.fullscreen);
       fullscreenBtn.setAttribute('aria-pressed', state.fullscreen ? 'true' : 'false');
-      fullscreenBtn.setAttribute('aria-label', state.fullscreen ? 'Exit full screen' : 'Full screen');
+      fullscreenBtn.setAttribute('aria-label', state.fullscreen ? pick('Exit full screen','退出全屏') : pick('Full screen','全屏'));
       const label = fullscreenBtn.querySelector('span');
-      if (label) label.textContent = state.fullscreen ? 'Exit full screen' : 'Full screen';
+      if (label) label.textContent = state.fullscreen ? pick('Exit full screen','退出全屏') : pick('Full screen','全屏');
       if (state.fullscreen) mount.focus({ preventScroll: true });
       requestAnimationFrame(() => { resize(false); draw(); });
     });
@@ -989,17 +993,18 @@ export async function createViewer({ mount, onStateChange }) {
       .map(p => {
         const n = p.name.toLowerCase();
         const r = p.raw.toLowerCase();
+        const alias = p.alternate.toLowerCase();
         let score = 0;
-        if (n === q || r === q) score = 100;
-        else if (n.startsWith(q) || r.startsWith(q)) score = 70;
-        else if (n.includes(q) || r.includes(q)) score = 40;
+        if (n === q || r === q || alias === q) score = 100;
+        else if (n.startsWith(q) || r.startsWith(q) || alias.startsWith(q)) score = 70;
+        else if (n.includes(q) || r.includes(q) || alias.includes(q)) score = 40;
         return { p, score };
       })
       .filter(x => x.score > 0)
       .sort((a, b) => b.score - a.score || a.p.raw.localeCompare(b.p.raw))
       .slice(0, 8);
     if (!hits.length) {
-      searchResults.innerHTML = '<div class="v-search-empty">No part matches that name.</div>';
+      searchResults.innerHTML = '<div class="v-search-empty">' + pick('No part matches that name.','未找到匹配的零件。') + '</div>';
       searchResults.hidden = false;
       searchIndex = -1;
       return;
@@ -1135,7 +1140,7 @@ export async function createViewer({ mount, onStateChange }) {
   let modelReady = false;
   try {
     const raw = await fetchModel(MODEL_URL);
-    if (loadText) loadText.textContent = 'Building scene…';
+    if (loadText) loadText.textContent = pick('Building scene…','正在构建模型…');
     if (loadBar) loadBar.style.width = '90%';
     parseGlb(raw);
     applyLayerVisibility();

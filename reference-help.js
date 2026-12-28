@@ -1,9 +1,10 @@
+import {pick} from './locale.js';
 import {ask} from './ask.js';
 import {stages} from './stages.js';
 
 const launch=document.createElement('button');
 launch.className='reference-chat';
-launch.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 4v-5a4 4 0 0 1-2-3V8a4 4 0 0 1 4-4Z"/></svg>Ask the guide';
+launch.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-6 4v-5a4 4 0 0 1-2-3V8a4 4 0 0 1 4-4Z"/></svg>'+pick('Ask the guide','装配问答');
 document.body.append(launch);
 launch.onclick=()=>{
   const line=innerHeight*.45;

@@ -1,0 +1,51 @@
+a.language, .bar nav a.language {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  min-height: 34px; height: auto; padding: 6px 11px; white-space: nowrap;
+  border: 1px solid #b6d6d2; background: #eff8f6; border-radius: 9px;
+  color: #155f58; font: 650 .82rem/1.3 system-ui, sans-serif; letter-spacing: 0;
+}
+a.language:hover, .bar nav a.language:hover { background:#d9eeea; text-decoration:none; }
+html:lang(zh-CN) :is(h1,h2,h3,h4,h5,.mini,.stage-link,.bar-title,.task-name,.kicker,.step-label,.nav-link,.brand-text small,.v-label,.check-text,th) {
+  letter-spacing: normal; line-height: 1.42; text-transform: none;
+}
+html:lang(zh-CN) :is(.instructions li,.task-open small,.step-numbers li,.step-points li,.kit p,.reply) { line-height: 1.75; }
+html:lang(zh-CN) :is(.task-open small, .kit p, .instructions, .step-numbers, .step-points, .reply) {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html:lang(zh-CN) .bar nav #ask { white-space: nowrap; }
+html:lang(zh-CN) .site-footer a { overflow-wrap: anywhere; }
+@media(min-width:1081px) and (max-width:1320px) {
+  .topbar-inner { gap: 10px; }
+  .site-nav { gap: 0; }
+  .nav-link { padding-inline: 7px; }
+  .progress-text > span { display:none; }
+}
+@media(max-width:540px) {
+  .bar nav,.topbar-actions { gap: 9px; }
+  .mobile-brand small,.progress-pill .progress-text { display:none; }
+  .bar { gap: 8px; }
+  .bar nav a.language,.topbar a.language { padding: 5px 7px; font-size:.76rem; }
+  .mobile-brand { font-size: 1.08rem; }
+  #ask { padding: 9px; }
+  #ask svg { display: none; }
+}
+@media(max-width:400px) {
+  .bar .mobile-brand { font-size: .96rem; }
+  .topbar .brand-mark { display:none; }
+  .topbar-actions,.bar nav { gap: 6px; }
+}
+@media(max-width:359px) {
+  .bar .mobile-brand { display:none; }
+  .topbar .brand-text strong { font-size: 1rem; }
+}
+@media print { .language { display:none !important; } }
+
+#detail .modal-header > div { flex: 1; min-width: 0; }
+html:lang(zh-CN) :is(.section-head h2, .step-content h4, .modal-header h2) { text-wrap:balance; }
+@media(max-width:540px) {
+  #detail .modal-header { flex-wrap:wrap; gap:6px; }
+  #detail .modal-header > div { flex: 1 0 100%; order: 1; }
+  #detail .modal-header h2 { margin-top: 0; }
+  #detail .modal-header .mini { position:absolute; top:26px; }
+  #detail .modal-header .language { margin-left:auto; }
+}
