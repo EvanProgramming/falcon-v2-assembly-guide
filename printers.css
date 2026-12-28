@@ -19,3 +19,5 @@
 #slicer-projects{scroll-margin-top:90px}
 @media(max-width:610px){.pr-options{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-options button{font-size:13px}.pr-head strong{font-size:16px}.pr-panel a.pr-card{padding:12px}}
 @media print{.pr-panel{break-inside:avoid}.pr-options button[aria-pressed=false],.pr-head a{display:none}.pr-grid{grid-template-columns:1fr 1fr}.pr-panel .pr-action b,.pr-options button[aria-pressed=true]{color:#102737}}
+a.pr-e3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 15px;margin:16px 0;padding:14px 18px;border-radius:10px;background:#0d4b52;color:white;text-decoration:none;line-height:1.5}
+.pr-e3 strong{font-size:16px}.pr-e3 span{font-size:14px;flex:1 1 275px}.pr-e3:hover strong{text-decoration:underline}

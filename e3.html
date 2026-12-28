@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Falcon V2 · E3 PETG HF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#102d41;font:16px/1.6 system-ui,-apple-system,sans-serif}main,nav{width:min(1080px,92%);margin:auto}
+nav,header,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:17px 0}nav b{letter-spacing:.07em}header{background:white;border-bottom:1px solid #cedce0}
+a{color:#096c67;font-weight:660;text-underline-offset:4px}a:hover{text-decoration:underline}button,select,.btn{font:inherit;font-weight:650;cursor:pointer;border:1px solid #bacdd2;background:#fff;padding:10px 14px;border-radius:9px;color:#12374a;text-decoration:none;max-width:100%}.btn{background:#066d67;border-color:#066d67;color:white;display:inline-block}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,47px);line-height:1.12;letter-spacing:-.035em}h2{font-size:24px;line-height:1.32;letter-spacing:-.02em}h3{font-size:17px}p{margin-top:9px;color:#354f5e}.label{font-weight:750;color:#066c64;letter-spacing:.08em;font-size:13px;margin-bottom:8px}
+section,.box{margin:20px 0;background:white;border:1px solid #d4e1e4;border-radius:16px;overflow:hidden;padding:clamp(16px,3vw,30px)}.hero{display:grid;grid-template-columns:1fr 1.36fr;align-items:center;gap:14px;background:#f4f7f9}.hero img{width:100%}.alert{background:#fff2e3;border-left:4px solid #cf501b;padding:14px 18px;border-radius:8px;color:#773515}
+.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div,.note{padding:15px;background:#eef6f6;border-radius:10px}.stats strong{display:block;font-size:clamp(19px,2.8vw,27px);color:#006863}.note{margin:12px 0}.row{margin-top:16px}.pic{display:block;background:#f4f7f9;border-radius:9px;overflow:hidden}.pic img{width:100%;display:block}.step{padding:16px 0 0;break-inside:avoid}.step h3{margin-top:10px}.step p{font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #d4e1e4;vertical-align:top}td:first-child{font-weight:750;color:#066c64}td:last-child{text-align:right}th:last-child{text-align:right}small{color:#4c6875;font-size:14px;display:block;margin-top:9px}footer{margin:30px 0 48px}details{margin-top:16px}summary{cursor:pointer;font-weight:700}
+@media(max-width:710px){.hero,.grid{grid-template-columns:1fr}.hero{padding:16px}.stats{grid-template-columns:1fr;gap:6px}.stats div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px}.row>*{width:100%;text-align:center}table{font-size:13px}td,th{padding:8px 3px}h2{font-size:21px}nav{font-size:14px}.step{padding-top:2px}}
+@media print{body{font-size:10pt;background:#fff}header,.row,.btn,button,select,footer{display:none}section{border:0;padding:6px;margin:8px 0;overflow:visible}main{width:100%}.hero,.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.step p{font-size:10pt}.grid{gap:9px}.pic img{max-height:48mm;object-fit:contain}.step{padding-top:4px}.item{break-before:page}h2{break-after:avoid}table{font-size:9pt}}
+</style></head><body>
+<header><nav><b>FALCON V2　/　E3</b><a id="swap" href="#">简体中文</a></nav></header>
+<main id="guide"></main>
+<script>
+const stats={"P1S": [[1656, 5.67, 5.578], [3629, 12.51, 12.418], [5047, 20.54, 20.443], [4909, 22.79, 22.697], [5353, 25.61, 25.514]], "P2S": [[1730, 5.57, 5.57], [3708, 12.42, 12.418], [5161, 20.44, 20.443], [4914, 22.7, 22.701], [5354, 25.51, 25.514]], "U1": [[1323, 5.6, 5.556], [3714, 12.52, 12.476], [4798, 20.02, 19.971], [4571, 22.19, 22.147], [4975, 24.3, 24.252]], "A1": [[1863, 5.59, 5.528], [3930, 12.39, 12.323], [5507, 20.33, 20.261], [5218, 22.55, 22.483], [5671, 25.35, 25.28]], "S1": [[1345, 5.52, 5.494], [3394, 12.48, 12.462], [4704, 20.0, 19.974], [4824, 21.96, 21.938], [5233, 24.06, 24.04]], "V3SE": [[1970, 5.41, 5.315], [5669, 12.29, 12.199], [6882, 20.13, 20.034]]}, root='assets/files/', offline=!root, pics=offline?'art/':'assets/img/e3/';
+const models={U1:'Snapmaker U1',S1:'Anycubic Kobra S1 / S1 Combo',P1S:'Bambu Lab P1S',P2S:'Bambu Lab P2S',A1:'Bambu Lab A1',V3SE:'Creality Ender-3 V3 SE'};
+const url=new URL(location.href);
+function saved(k){try{return localStorage.getItem('falcon-v2-'+k)}catch{}}
+let cn=(url.searchParams.get('lang')||saved('language')||'en').startsWith('zh');
+let m=url.searchParams.get('printer')||saved('printer')||'U1';
+if(!Object.hasOwn(models,m))m='U1';
+const t=(a,b)=>cn?b:a;
+const img=(n,desc)=>'<a target="_blank" rel="noopener" class="pic" href="'+pics+n+'.png"><img src="'+pics+n+'.png" alt="'+desc+'"></a>';
+const step=(n,a,b,c,d)=>'<div class="step">'+img(n,t(a,b))+'<h3>'+t(a,b)+'</h3><p>'+t(c,d)+'</p></div>';
+const time=s=>{let r=Math.round(s/60);return (r>=60?Math.floor(r/60)+t(' h ',' 小时 '):'')+r%60+t(' min',' 分钟')};
+function render(){
+const small=m==='V3SE',s=stats[m],g=s.slice(1).reduce((a,b)=>a+b[2],107.2473),wt=g+6216.7483;
+const slicer=m==='S1'?'Anycubic Slicer Next':m==='V3SE'||m==='U1'?'Snapmaker Orca':'Bambu Studio';
+const lang=t('en','zh-CN'),other=t('zh-CN','en');
+document.documentElement.lang=lang;document.title=t('Falcon V2 · E3 fixed landing gear','Falcon V2 · E3 固定式起落架');
+document.querySelector('#swap').textContent=t('简体中文','English');
+document.querySelector('#swap').href='?lang='+other+'&printer='+m+'&rev=e3a';
+const rows=[
+ t('Trial only · two sample jaws, one sleeve, one short fork and a 957 hole gauge. Keep all five off the aircraft.','仅试配 · 两片试装夹爪、一个滑套、一根短叉销和一个 957 孔距检具。五件均不装机。'),
+ t('Front and rear caps, six C-sleeves and six short clamp forks (19.43 mm).','前后上箍、六个 C 形滑套、六根抱箍短叉销（19.43 mm）。'),
+ t('Tail cuff, cap, carrier, 24.13 mm cross fork and 34.46 mm servo fork.','尾轮下箍、上箍、托架、24.13 mm 横向叉销和 34.46 mm 舵机叉销。'),
+ t('Front frame · no crossbar.','前主架 · 无横梁。'),t('Rear frame · integral crossbar.','后主架 · 带一体横梁。')];
+document.getElementById('guide').innerHTML=`
+<section class="hero"><div><div class="label">PETG HF　 /　E3　 /　0.4 mm</div><h1>${t('Fixed landing gear','固定式起落架')}</h1>
+<p>${t('Keep the B airframe and D hardware. Eight printed forks replace the loose pins and key. Use E3 parts together.','沿用 B 版机体和 D 版五金。八根打印叉销取代旧直销和横键。整套使用 E3 零件。')}</p></div>${img('plane',t('Installed CAD view','安装效果图'))}</section>
+<p class="alert"><b>${t('Engineering prototype · no taxiing, takeoff or landing.','工程样件 · 禁止滑行、起飞和降落。')}</b> ${t('The hooks engage in CAD. Printed strength, retention, shell grip and impact resistance have not been tested. Support the fuselage separately, unplug the battery and remove both props. Keep the wheels unloaded.','模型中倒钩能扣住，但实物强度、防脱能力、机身夹紧力及耐冲击性均未验证。另行支撑机身，拔下电池，拆下两副螺旋桨。禁止机轮承重。')}</p>
+<section><div class="label">01　 /　${t('PRINT','打印')}</div><h2>${t('Start with the test joint','先试装一个接头')}</h2>
+<div class="row"><select id="pick" aria-label="${t('Printer','打印机')}">${Object.keys(models).map(k=>'<option value="'+k+'" '+(m===k?'selected':'')+'>'+models[k]+'</option>').join('')}</select>
+<a class="btn" id="project" download href="${root}Falcon_E3_PETG_HF_${m}.3mf">↓ ${m} · ${small?t('Small parts','仅小件'):t('Complete E3','E3 全套')} · 3MF</a></div>
+<p>${t('Open the project in','在')} <b>${slicer}</b> ${t('at 100%. Select the PETG HF spool, re-slice and preview each plate. Use the saved orientations, 0.20 mm layers, three walls, four top and bottom layers and 25% gyroid. No supports. Inspect bridges and fork roots.','中以工程方式打开，比例 100%。选择 PETG HF，重新切片并逐盘预览。保持原方向，层高 0.20 mm，三层墙，顶底各四层，25% 螺旋体填充，不加支撑。检查悬桥与叉销根部。')}</p>
+${small?'<p class="alert">'+t('V3 SE includes plates 1–3 only. Both frames exceed its bed. Get plates 4 and 5 from the U1 project. Never split or scale the frames.','V3 SE 仅含第 1–3 盘。两个主架均超出热床范围，请用 U1 工程打印第 4、5 盘。禁止切分或缩放主架。')+' <a href="'+root+'Falcon_E3_PETG_HF_U1.3mf" download>↓ U1 · 3MF</a></p>':''}
+<small>${m==='P2S'?t('Stop until the T65535 AMS unload warning is resolved in Bambu Studio.','请先在 Bambu Studio 中解决 T65535 退料警告。'):m==='S1'||m==='U1'||small?t('The slicer reported a bed exclusion area warning. Confirm boundaries and startup paths.','切片软件提示禁打区异常，请核对打印范围和起始路径。')+(m==='S1'?t(' Use filament 2, PETG HF, on every plate.',' 每盘均使用第 2 种耗材 PETG HF。'):''):t('Check the embedded machine preset and the plate in Bambu Studio.','请在 Bambu Studio 内核对机型预设和打印板。')}</small>
+<table><thead><tr><th>${t('Plate','盘号')}</th><th>${t('Parts','零件')}</th><th>${t('Slicer estimate','切片估算')}</th></tr></thead><tbody>${s.map(([seconds,grams],i)=>'<tr><td>0'+(i+1)+'</td><td>'+rows[i]+'</td><td>'+time(seconds)+'<br>'+grams.toFixed(2)+' g</td></tr>').join('')}</tbody></table>
+<div class="stats"><div>${t('Print time','打印用时')}<strong>${time(s.reduce((v,r)=>v+r[0],0))}</strong></div><div>${t('Filament incl. trials','含试件耗材')}<strong>${s.reduce((v,r)=>v+r[1],0).toFixed(1)} g</strong></div><div>${small?t('Local plates','本机盘数'):t('Installed gear','起落架装机估重')}<strong>${small?'3 / 5':g.toFixed(1)+' g'}</strong></div></div>
+<small>${small?t('Time and material exclude the two frames.','用时与耗材不含前后主架。'):t('Estimated whole aircraft','整机估重')+' ≈ '+wt.toFixed(1)+' g. '+t('Includes 106.75 g hardware, 0.50 g allowance, model paths on plates 2–5 and the prior 6,216.75 g airframe and equipment estimate. Weigh the actual build and check balance.','含 106.75 g 五金、0.50 g 余量、第 2–5 盘装机零件及原机体与设备估重 6,216.75 g。请实测整机重量和重心。')}</small>
+</section>
+<section class="item"><div class="label">02　 /　${t('THE LOCK','防脱机构')}</div>
+<h2>${t('Try the joint off the aircraft','先在工作台验证接头')}</h2>
+<p class="note">${t('Use plate 1, one uncut 4 × 50 mm axle and the DU-BRO 957 bracket. Test the axle in both round holes. Check the bracket against the two 3.64 mm holes at 40 mm centres. Stop if they do not match.','准备第 1 盘试件、一根原长 4 × 50 mm 轮轴和 DU-BRO 957 支架。用轮轴试配两个圆孔，核对支架与两个直径 3.64 mm、中心距 40 mm 的孔。若不匹配，请暂停。')}</p>
+<div class="grid">
+${step('apart','1 · Match the jaws','1 · 对齐夹爪','Face the two flat handle edges together. Both rectangular slots must line up. The colours identify parts in the drawings.','两片试件的手柄平边相对，矩形孔上下对齐。图中颜色用于区分零件。')}
+${step('sleeve','2 · Slide the sleeve','2 · 推入滑套','Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open.','黄色 C 形滑套沿机身纵向套住上下凸缘，对齐方孔。不要撬开滑套。')}
+${step('fork','3 · Insert the short fork','3 · 插入短叉销','Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks.','橙色短叉销从上方穿过滑套、两个夹爪和滑套底部。两脚向内收拢。不要敲击、钻孔、粘接或修剪倒钩。')}
+${step('capture','4 · Check both shoulders','4 · 核对两侧倒钩','Both hooks must spring fully apart beyond the bottom face. Pull gently on the head and push the sleeve both ways. Stop if either hook stays folded, whitens, cracks or slips. Do not reuse a removed fork.','两个倒钩均须越过底面并完全弹开。轻拉销头并向两端推滑套。任何一侧未弹开、发白、开裂或滑脱均需暂停。拆下的叉销不可复用。')}
+</div></section>
+<section class="item"><div class="label">03　 /　${t('MAIN WHEELS','主轮')}</div><h2>${t('Fit the frames to the existing shells','抱箍安装到原机身')}</h2>
+<p class="note">${t('Use plates 2, 4 and 5. Keep two sleeves and two short forks for the tail. Set out two 80 mm wheels, two uncut 4 × 50 mm steel pins, four collars with all eight set screws and four M4 washers. Leave carbon stock intact.','使用第 2、4、5 盘。为尾轮留两个滑套和两根短叉销。取两个 80 mm 主轮、两根原长 4 × 50 mm 钢销、四个轴环及八颗紧定螺钉、四个 M4 垫圈。碳材保持原样。')}</p>
+<div class="grid">
+${step('mains','1 · Identify front and rear','1 · 区分前后','The front frame slopes aft by 14°. The rear slopes forward by 5° and has a crossbar. Pair the narrower cap with the front. Keep the full-width edge of each cap on the same side as its printed frame face.','前架向后倾 14°，后架向前倾 5°，带横梁。较窄上箍配前架。上箍全宽侧与主架打印底面同侧。')}
+${step('mount','2 · Locate the joints','2 · 定位抱箍','From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as in section 02. Stop for any twist, sliding, shell dent or trapped wire.','从 fuse1 / fuse2 接缝沿侧面向后量至接头中心，前架 18.9 mm，后架 94.7 mm。下方托起主架，上方盖上上箍，顺应轮廓，不要强压。按第 02 节装四个滑套及四根短叉销。如有扭动、滑移、壳体凹陷或压线，请暂停。')}
+${step('axle-out','3 · Stack each axle','3 · 逐侧组装轮轴','From the centre outwards fit inner collar → rear eye → front eye → washer → wheel → washer → outer collar. The drawing spreads parts apart for clarity. Use the full 50 mm shaft.','从机身中心向外依次为内轴环 → 后架轴孔 → 前架轴孔 → 垫圈 → 主轮 → 垫圈 → 外轴环。图中为分解示意。钢销保留原长 50 mm。')}
+${step('axle','4 · Inspect the stack','4 · 核对轮轴','The envelope assumes a 22 mm hub and 5.5 mm collars. Check the real stack. Both screws in each collar must land fully on steel. With the aircraft supported independently, check for free wheel rotation and no axle migration. Stop for any binding or incomplete engagement.','模型假定轮毂宽 22 mm，轴环宽 5.5 mm。请实测。每个轴环的两颗螺钉均须完整压在钢轴上。另行支撑机身，手转轮子，检查转动及轮轴防窜。卡滞或压紧位置不足均需暂停。')}
+</div></section>
+<section class="item"><div class="label">04　 /　${t('TAILWHEEL','尾轮')}</div><h2>${t('Lock the carrier and steering servo','锁住尾轮托架和转向舵机')}</h2>
+<p class="note">${t('Use plate 3, the two reserved sleeves and short forks, the 957 kit, ES08MA II servo, double horn, springs and extension. Work on the bench with power disconnected.','使用第 3 盘、预留的两个滑套和两根短叉销、957 套件、ES08MA II 舵机、双臂舵盘、弹簧和延长线。在工作台上断电操作。')}</p>
+<div class="grid">
+${step('key','1 · Lock through the cuff','1 · 横穿下箍','Slide the carrier tongue forward into the lower cuff until its shoulder seats. From the right, pass the 24.13 mm fork across the cuff, tongue and opposite wall. Confirm both hooks open on the left.','托架榫头向前插入下箍，直到肩部贴合。24.13 mm 横向叉销从右侧穿过下箍、榫头及另一侧壁，两钩在左侧完全弹开。')}
+${step('servo-out','2 · Seat both servo tabs','2 · 装入舵机双耳','With the horn off, slide the servo from the open left side into both ledges. Point the output down and toward the nose. Keep the lead clear of the forward guide.','取下舵盘，舵机从左侧开口滑入，两安装耳均落在托台上。输出轴向下靠机头，线缆避开前导槽。')}
+${step('servo','3 · Capture the case','3 · 锁住舵机','Slide the 34.46 mm fork forward from the rear through both guides beside the case. Confirm its head is seated and both hooks open beyond the forward guide. Check for wire contact and case movement.','将 34.46 mm 长叉销从后向前穿过舵机旁两处导槽。确认销头贴合，两钩在前导槽外弹开。检查是否压线或舵机晃动。')}
+${step('tail','4 · Fit the tail assembly','4 · 安装尾轮组件','Dry-fit the kit bracket and original bolts. Position the cuff centre 16 mm aft of the tail1 / tail2 seam. The carrier extends aft under tail2. Fit the last cap, two sleeves and short forks. Check both hook pairs and stop if the saddle rocks or leaves a gap under load-free hand seating.','试装支架和原配螺栓。下箍中心位于 tail1 / tail2 接缝向后 16 mm 处，托架沿 tail2 底部向后延伸。装上箍及两个滑套和短叉销。检查两组倒钩。若轻贴时托架摇晃或悬空，请暂停。')}
+</div>
+<p class="alert"><a href="https://d3if9wubzr0anm.cloudfront.net/manuals/DUB957-1.pdf">DU-BRO 957 ↗</a> · ${t('The manufacturer specifies threadlocker for the steering-arm set screw. Check the supplies already on hand. If you have only 416, stop at dry fit and leave steering disconnected. Do not substitute 416, use it to lock the forks, or bond the gear to the shell.','厂家要求在转向臂紧定螺钉上使用螺纹锁固剂。请检查现有物料。若只有 416 胶，仅做试装，转向舵机保持断电。不可用 416 代替锁固剂、粘叉销或粘机身。')}</p></section>
+<section><div class="label">05　 /　${t('VALIDATION','验证')}</div><h2>${t('What the model establishes','模型验证范围')}</h2>
+<p>${t('The digital assembly has 49 solids and 21 printed parts. At nominal dimensions each pair of hooks opens to 6.96 mm across a 5.14 mm slot. That gives 0.91 mm of engagement per side when centred. CAD checks cover insertion space and blocked withdrawal with the hooks open. They do not simulate flexing, wear or strength. The main sleeve is a nominal contact fit. Printed tolerances can prevent assembly or leave play.','数字装配含 49 个实体，其中 21 个为打印件。倒钩完全展开宽 6.96 mm，槽宽 5.14 mm，居中时每侧扣合 0.91 mm。模型核对了插入空间和展开后的几何防脱，未模拟弹性变形、磨损和强度。滑套按名义贴合设计，打印误差可能导致装不上或松动。')}</p>
+<p>${t('The 262 mm track and 33.6 mm minimum modeled camera clearance assume the original geometry and flat ground. This is no assurance of clearance in grass or on uneven dirt. Check actual hub widths, axle ends, servo tabs, bracket pattern, shell grip, weight and centre of gravity.','模型轮距 262 mm，原几何及平地工况下相机最小离地间隙约 33.6 mm。草地或不平土面上无法保证该间隙。请实测轮毂宽度、轮轴端部、舵机安装耳、支架孔距、机身夹持、重量和重心。')}</p>
+<p><b>${t('Before any operational use','实际使用前')}</b> · ${t('A qualified reviewer needs to establish design loads and verify a representative assembly in a restrained fixture. Required evidence includes hook pullout and fatigue, PETG creep, shell slip and local crushing, one-wheel and side loads, repeated impact, steering travel and fastener retention. Do not drop the aircraft to test it. A dry fit or a single static load cannot establish flight readiness.','需由具备相应能力的人员确定设计载荷，在约束试验台上验证有代表性的组件。需验证倒钩抗拔与疲劳、PETG 蠕变、壳体滑移与局部压溃、单轮及侧向载荷、反复冲击、转向行程及紧固件防松。不要摔落整机做试验。试装或单次静载无法证明可飞行。')}</p></section>
+<footer class="row"><a href="${root}Falcon_E3_gear.step" download>↓ STEP · E3</a>${offline?'':'<a href="'+root+'Falcon_E3_kit.zip" download>↓ '+t('Complete offline kit','完整离线包')+' · ZIP</a>'}<button id="print">${t('Print guide','打印指南')}</button></footer>`;
+document.querySelector('#pick').onchange=e=>{m=e.target.value;url.searchParams.set('printer',m);try{history.replaceState(null,'',url);localStorage.setItem('falcon-v2-printer',m)}catch{}render();document.querySelector('#pick').focus({preventScroll:true})};
+document.querySelector('#print').onclick=()=>window.print();
+}
+render();
+</script></body></html>

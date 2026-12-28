@@ -1,8 +1,8 @@
-import {printerPanel} from './printers.js?rev=m3';
-import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m3';
-import {pick, query, refUrl} from './locale.js?rev=m3';
-import { stages, tasks, referenceLink } from './stages.js?rev=m3';
-import { ask } from './ask.js?rev=m3';
+import {printerPanel} from './printers.js?rev=e3a';
+import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e3a';
+import {pick, query, refUrl} from './locale.js?rev=e3a';
+import { stages, tasks, referenceLink } from './stages.js?rev=e3a';
+import { ask } from './ask.js?rev=e3a';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -97,7 +97,8 @@ function render(){
   $('#time-line').innerHTML='<b>'+pick('Hands-on · ','动手时间 · ')+timeFor(s.tasks)+'</b><span>'+timingNote+'</span>';
   $('.fit-alert').hidden=!['gear','tailwheel','checks'].includes(s.id);
   const extra = s.id==='electronics' ? '<p class="fit-alert">'+pick('Secure the airframe independently and remove both propellers. Disconnect E2 steering before separate electronics tests.','单独固定机体，拆下两副螺旋桨，断开 E2 转向舵机，再单独测试电子设备。')+'</p>' : '';
-  $('#gather').innerHTML=extra+'<div class="opening"><div><h2 id="parts-heading">'+pick('What you’ll need','先准备这些物品')+'</h2>'+
+  const newest = ['gear','tailwheel','checks','prepare'].includes(s.id) ? '<a class="pr-e3" href="e3.html'+query+'"><strong>'+pick('E3 · PETG HF landing gear ↗','E3 · PETG HF 起落架 ↗')+'</strong><span>'+pick('Open the new manual and printer projects for bench evaluation. The gear instructions below apply to E2 only. Neither version is cleared for flight.','点击查看新版台架验证说明和打印工程。下方起落架步骤仅适用于 E2。两个版本均未获准飞行。')+'</span></a>' : '';
+  $('#gather').innerHTML=newest+extra+'<div class="opening"><div><h2 id="parts-heading">'+pick('What you’ll need','先准备这些物品')+'</h2>'+
     sourceList(s)+'</div>'+drawing(s.image,s.caption)+'</div>'+printerPanel(projectScopes[s.id])+'<div class="resources">'+resources[current].map(resource).join('')+'</div>'+(current===0?wholeBuild():'');
   $('#jump').innerHTML=s.tasks.map((t,i)=>'<a href="#'+t.id+'"><b>'+pad(i+1)+'</b>'+t.title+'</a>').join('');
   $('#method').innerHTML=s.tasks.map(formatStep).join('');

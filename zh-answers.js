@@ -1,4 +1,4 @@
-import {stages, tasks} from './stages.js?rev=m3';
+import {stages, tasks} from './stages.js?rev=e3a';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
