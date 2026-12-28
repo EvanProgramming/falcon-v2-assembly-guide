@@ -1,5 +1,5 @@
-import { tasks } from './stages.js?rev=e4b';
-import { zh } from './locale.js?rev=e4b';
+import { tasks } from './stages.js?rev=e4c';
+import { zh } from './locale.js?rev=e4c';
 
 if (zh) {
   for (const row of document.querySelectorAll('article[id^="step-"]')) {

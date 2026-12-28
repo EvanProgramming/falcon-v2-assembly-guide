@@ -1,15 +1,15 @@
-import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4b';
-import {estimates} from './times.js?rev=e4b';
-import {PLATES} from './data.js?rev=e4b';
+import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4c';
+import {estimates} from './times.js?rev=e4c';
+import {PLATES} from './data.js?rev=e4c';
 
 const scopes = {all:['gear','mounts','base'], gear:['gear'], mounts:['mounts'], base:['base']};
 const labels = {
-  gear: t('E4 gear · 5 plates','E4 起落架 · 5 盘'),
+  gear: t('E4 gear · 4 plates','E4 起落架 · 4 盘'),
   mounts: t('Motor mounts · 2 plates','电机座 · 2 盘'),
   base: t('D airframe and gimbal · 20 plates','D 版机体与云台 · 20 盘')
 };
 const steps = {
-  gear:t('1 practice · 2 clamps · 3 steering and tailwheel · 4 front frame · 5 rear frame.','第 1 盘练习件，第 2 盘抱箍件，第 3 盘转向尾轮，第 4 盘前架，第 5 盘后架。'),
+  gear:t('1 clamps · 2 steerable tailwheel · 3 front frame · 4 rear frame.','第 1 盘抱箍，第 2 盘转向尾轮，第 3 盘前架，第 4 盘后架。'),
   mounts:t('Use gauge 00 on plate 1 for both motors. Plate 2 contains mounts 35 and 36.','第 1 盘的 00 号检具供两台电机共用。第 2 盘为 35 和 36 号电机座。'),
   base:t('For new builds. Keep existing B shells. Includes mounts on plate 16. Get E4 separately.','用于新机。保留已打印的 B 版机身。第 16 盘已含电机座，E4 起落架需单独下载。')
 };
@@ -22,8 +22,8 @@ function card(kind) {
   const small = machine==='V3SE' && kind==='gear';
   const open = machine==='V3SE' || machine==='A1';
   const name = prefixes[kind]+machine+'.3mf';
-  const title = small ? t('E4 small parts · 3 plates','E4 小件 · 3 盘') : labels[kind];
-  let note = small?t('Practice, clamps and steering. Use the U1 for plates 4 and 5.','练习件、抱箍件与尾轮组件。第 4、5 盘用 U1 打印。'):steps[kind];
+  const title = small ? t('E4 small parts · 2 plates','E4 小件 · 2 盘') : labels[kind];
+  let note = small?t('Clamps and steering. Print frames on the U1 using plates 3 and 4.','抱箍和尾轮组件。用 U1 打印第 3、4 盘的两个主架。'):steps[kind];
   if (open && kind==='base') note = t('Plates 1–14 are ABS references only. For PETG parts use plates 15–20. Keep existing shells.','第 1–14 盘 ABS 仅供参考。PETG 零件用第 15–20 盘。保留现有机身。');
   const file = kind==='base' && PLATES[machine] ? 'Falcon_V2_'+machine+'_base.3mf' : name;
   const rows = estimates[machine][kind] || (kind==='base' ? PLATES[machine] : null);
@@ -33,7 +33,7 @@ function card(kind) {
   const stats = rows ? ' · ≈ '+time(total('seconds'))+' · '+total('grams').toFixed(2)+' g' : '';
   const plates = (kind==='gear' || kind==='mounts') ? '<span class="pr-time">'+t('Plate 1','第 1 盘')+' ≈ '+
     (rows ? time(rows[0].seconds) : (machine==='P1S'?9:10)+t(' min',' 分钟'))+'</span>' : '';
-  return '<a class="pr-card" data-kit="'+kind+'" href="assets/files/'+file+(kind==='gear'?'?rev=e4b':'')+'" download="'+name+'">'+
+  return '<a class="pr-card" data-kit="'+kind+'" href="assets/files/'+file+(kind==='gear'?'?rev=e4c':'')+'" download="'+name+'">'+
     '<strong>'+title+'</strong><span>'+note+'</span><small>'+material+stats+'</small>'+
     '<span class="pr-action"><b>↓ '+machine+' · 3MF</b>'+plates+'</span></a>';
 }
@@ -44,13 +44,13 @@ function content(scope) {
     machine==='P1S' ? '' : t('The slicer flagged bed exclusion zones. Verify printable boundaries.', '切片软件提示禁打区域异常，请核对打印范围。')+
       (scopes[scope].includes('base') ? t(' The D project also flagged support calculations. Inspect supports on each plate.','D 版工程还提示支撑计算异常，请逐盘检查支撑。') : '');
   const gearNote=machine==='S1'?t(' Assign PETG HF to filament 2 on all E4 plates.',' E4 所有盘使用第 2 种耗材 PETG HF。'):'';
-  const fit = scopes[scope].includes('gear') ? t('E4 uses PETG HF at 100%. The six practice parts stay off the aircraft.','E4 使用 PETG HF，比例 100%。六个练习件不装机。')+gearNote : '';
+  const fit = scopes[scope].includes('gear') ? t('E4 · PETG HF · 100% scale','E4 · PETG HF · 100% 比例')+gearNote : '';
   const limits = open && scopes[scope].includes('base') ? '<p class="pr-caution">'+
     t('Use these ABS layouts for reference only. Keep the specified materials and 100% scale. Use the team’s ABS-capable printer for ABS parts.','此机型的 ABS 排版仅供参考。请保留原材料和 100% 比例，ABS 件请用团队中适合 ABS 的打印机制作。')+'</p>' : '';
   const frames = machine==='V3SE' && fit ? '<p class="pr-note">'+
     t('Do not split or shrink either frame. See ','请勿切分或缩小主架。请查看 ')+
     '<a style="text-decoration:underline" href="'+refUrl.replace('printer=V3SE','printer=U1')+'#slicer-projects">'+
-    t('Snapmaker U1 · E4 plates 4 and 5 ↗','Snapmaker U1 · E4 第 4、5 盘 ↗')+'</a></p>' : '';
+    t('Snapmaker U1 · E4 plates 3 and 4 ↗','Snapmaker U1 · E4 第 3、4 盘 ↗')+'</a></p>' : '';
   const times = scopes[scope].includes('gear') ? '<p class="pr-note">'+t('E4 print estimates','E4 打印时间估算')+' · '+
     estimates[machine].gear.map((row,i)=>t('Plate '+(i+1),'第 '+(i+1)+' 盘')+' ≈ '+time(row.seconds)).join(' / ')+'</p>' : '';
   const link = fit ? '<a class="pr-e3 pr-e4" href="e4.html'+query+'"><strong>'+t('E4 · Assembly and parts ↗','E4 · 装配与零件 ↗')+'</strong><span>'+t('27 installed prints. Keep the original B airframe.','装机打印件 27 件，沿用 B 版机体。')+'</span></a>' : '';

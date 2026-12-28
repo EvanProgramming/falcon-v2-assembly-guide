@@ -1,4 +1,4 @@
-import {stages, tasks} from './stages.js?rev=e4b';
+import {stages, tasks} from './stages.js?rev=e4c';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
@@ -40,13 +40,13 @@ export function answerChinese(question, stage, last) {
     if (/bom|购买|买|采购|物料/.test(q)) return details('d1',find('d1').notes[3]);
     if (/碳|切割|重打机身/.test(q)) return details('d1',find('d1').notes[0]);
     if (/收放|伸缩|可拆|固定式/.test(q)) return details('d7',find('d7').action+find('d6').action);
-    if (/止销|挡销|松动|防脱|插销/.test(q)) return details('d2',find('d2').notes.at(-1)+find('f5').action);
+    if (/止销|挡销|松动|防脱|插销/.test(q)) return details('d2',find('d3').notes.at(-1)+find('f5').action);
     if (/打印|重打|零件|几盘|stl|3mf/.test(q) && !/参数|填充|材料/.test(q))
       return {text:find('d1').notes[1]+find('d2').action+find('f5').action,links:['d1','d2']};
     if (/舵机|转向|舵盘|957|线缆/.test(q)) return details('d6');
     if (/尾轮|尾箍|托架/.test(q)) return details('d5');
     if (/固定|抱箍|装|连接|绑|位置|机身/.test(q))
-      return {text:[find('d3').action,find('d3').notes[0],find('d5').action,find('f5').action].join('\n\n'),links:['d3','d5','d2']};
+      return {text:[find('d2').action,find('d3').action,find('d5').action,find('f5').action].join('\n\n'),links:['d3','d5','d2']};
   }
   if ((['gear','tailwheel'].includes(current.id)||/起落架|尾轮|主轮/.test(q)) && /填充|线材|耗材|材料|参数|墙数|petg/.test(q))
     return details('d2','E4 使用 PETG HF，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，25% 螺旋体填充。');

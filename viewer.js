@@ -1,5 +1,5 @@
-import {pick, zh} from './locale.js?rev=e4b';
-import {chinesePart} from './zh-parts.js?rev=e4b';
+import {pick, zh} from './locale.js?rev=e4c';
+import {chinesePart} from './zh-parts.js?rev=e4c';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
@@ -113,12 +113,12 @@ const PART_INFO = {
   EVA_80_L: ['Left main wheel — 80 mm EVA', '80×22 mm sponge wheel with a 4.3 mm bore. Rotates independently on its pin.'],
   free_hub_R: ['Right wheel hub envelope', 'Free-spinning hub envelope shown inside the right EVA wheel.'],
   free_hub_L: ['Left wheel hub envelope', 'Free-spinning hub envelope shown inside the left EVA wheel.'],
-  front_cap: ["Front cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  front_cap: ["Front cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D3. Stop for any twist, sliding, shell dent or trapped wire."],
   front_lock_L: ["Front sleeve · L", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
   front_stop_L: ["Front short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
   front_lock_R: ["Front sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
   front_stop_R: ["Front short clip · R", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
-  rear_cap: ["Rear cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  rear_cap: ["Rear cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D3. Stop for any twist, sliding, shell dent or trapped wire."],
   rear_lock_L: ["Rear sleeve · L", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
   rear_stop_L: ["Rear short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
   rear_lock_R: ["Rear sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
@@ -128,8 +128,8 @@ const PART_INFO = {
   tail_stop_L: ["Tail short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
   tail_lock_R: ["Tail sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
   tail_stop_R: ["Tail short clip · R", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
-  front_frame: ["Front frame · plate 4", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
-  rear_frame: ["Rear frame and crossbar · plate 5", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  front_frame: ["Front frame · plate 3", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D3. Stop for any twist, sliding, shell dent or trapped wire."],
+  rear_frame: ["Rear frame and crossbar · plate 4", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D3. Stop for any twist, sliding, shell dent or trapped wire."],
   tail_key: ["Cuff clip · 24.13 mm", "Slide the carrier tongue forward into the lower cuff until its shoulder seats. From the right, pass the 24.13 mm fork across the cuff, tongue and opposite wall. Confirm both hooks open on the left."],
   tail_carrier: ["Tail carrier", "Slide the carrier tongue forward into the lower cuff until its shoulder seats. From the right, pass the 24.13 mm fork across the cuff, tongue and opposite wall. Confirm both hooks open on the left."],
   tail_cuff: ["Tail cuff", "Centre the cuff 16 mm behind the tail1 / tail2 seam. The carrier follows the belly aft. Add the cap, two sleeves and two fresh short clips. Stop for gaps, rocking or shell distortion. Leave the lead disconnected."],
@@ -146,7 +146,7 @@ const PART_INFO = {
   tail_axle_stop: ["Axle clip", "On the left, turn the window aft and push the other short clip forward. Check both hooks, then gently pull each pin head and spin the unloaded wheel. Stop for drag, spreading, whitening or a pin that backs out."],
   tail_roller: ["Printed tailwheel · 41.3 mm", "Bring the printed wheel up between the legs. Align the hub with both eyes. Slide the other round pin through from the aircraft right. Leave the metal main axles with the main gear."],
   tail2: ["Tail cone · tail2", "Centre the cuff 16 mm behind the tail1 / tail2 seam. The carrier follows the belly aft. Add the cap, two sleeves and two fresh short clips. Stop for gaps, rocking or shell distortion. Leave the lead disconnected."],
-  fuse2: ["Centre fuselage · fuse2", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  fuse2: ["Centre fuselage · fuse2", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D3. Stop for any twist, sliding, shell dent or trapped wire."],
 };
 
 const SCREW_LABELS = {

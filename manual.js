@@ -1,4 +1,4 @@
-import {pick} from './locale.js?rev=e4b';
+import {pick} from './locale.js?rev=e4c';
 
 // IDs on the physical B P1S 65C r2 parts come first. D numbers refer to the reference drawings.
 const t = pick;
@@ -13,8 +13,8 @@ export const materials = {
       'B 版 P1S 65C r2 · 按编号整理第 1–15 盘。第 16 盘的 B41 旧托架不用。保留第 17–20 盘的 B42–52 云台件。'),
     t('Set out M3 heat-set inserts (up to 6 mm tall) and countersunk screws. Sort airframe, wheel and gimbal hardware into three trays. Group M2 screws by length.',
       '取出高度不超过 6 mm 的 M3 热熔螺母和沉头螺钉。用三个托盘分装机体、机轮和云台五金。M2 螺钉按长度分开。'),
-    t('Use your B shells. See chapter 2 for the motor gauge. Start E4 with plate 1 in PETG HF, then print the missing plates from 2–5.',
-      '沿用 B 版机身。电机检具见第 2 章。用 PETG HF 先打 E4 第 1 盘，再补打第 2–5 盘中缺少的部分。'),
+    t('Use your B shells. See chapter 2 for the motor gauge. Print the missing parts from E4 plates 1–4 in PETG HF.',
+      '沿用 B 版机身。电机检具见第 2 章。用 PETG HF 补打 E4 第 1–4 盘中缺少的部分。'),
     t('Flat board, labelled trays, calipers, drivers, clamps and a temperature-controlled iron.','平板、带标签的托盘、卡尺、螺丝刀、夹具和控温烙铁。')
   ],
   motors: [
@@ -41,15 +41,15 @@ export const materials = {
     none, t('Flat board, square, clamps, drivers and multimeter.','平板、直角尺、夹具、螺丝刀和万用表。')
   ],
   gear: [
-    t("E4 plates 2, 4 and 5. Reserve two sleeves and two short clips for the tail.","取 E4 第 2、4、5 盘。另留两个滑套和两根短叉销给尾轮。"),
+    t("E4 plates 1, 3 and 4. Reserve two sleeves and two short clips for the tail.","取 E4 第 1、3、4 盘。另留两个滑套和两根短叉销给尾轮。"),
     t("Two 80 mm wheels, two uncut 4 × 50 mm steel pins, four M4 washers and four collars with eight set screws.","两个 80 mm 主轮、两根原长 4 × 50 mm 钢轴、四片 M4 垫圈和四个轴环（共八颗紧定螺钉）。"),
-    t("Start with plate 1 for practice. For the main gear print plate 2 and both frames on 4 and 5. Plate 3 is for the tail. Print only missing E4 parts.","先打印第 1 盘练习件。主轮用第 2 盘和第 4、5 盘主架。第 3 盘为尾轮。只补打缺少的 E4 零件。"),
+    t("Plate 1 holds 14 clamp parts. Plates 3 and 4 hold one frame each. Print plate 2 for the tailwheel.","第 1 盘为 14 个抱箍件，第 3、4 盘各一个主架。第 2 盘打印尾轮组件。"),
     t("Ruler, calipers, matching driver and fuselage supports.","直尺、卡尺、配套螺丝刀和机身支架。")
   ],
   tailwheel: [
-    t("All 11 pieces from plate 3 plus the two sleeves and two short clips saved from plate 2.","取第 3 盘全部 11 件和第 2 盘预留的两个滑套、两根短叉销。"),
+    t("All 11 pieces from plate 2 plus the two sleeves and two short clips saved from plate 1.","取第 2 盘全部 11 件和第 1 盘预留的两个滑套、两根短叉销。"),
     t("ES08MA II, double horn with original screw, extension and the pair of loose 957 springs. Leave the 957 wheel assembly intact.","ES08MA II、双臂舵盘及原装螺钉、延长线、两根 957 独立弹簧。保留 957 原轮组。"),
-    t("Plate 3 contains the complete printed tail module. Skip parts you already have from E4.","第 3 盘为尾轮模块。已打印的 E4 零件无需重复打印。"),
+    t("Plate 2 contains the complete printed tail module. Skip parts you already have from E4.","第 2 盘为尾轮模块。已打印的 E4 零件无需重复打印。"),
     t("Ruler, calipers, horn driver and supports. Work with power disconnected.","直尺、卡尺、舵盘螺丝刀和支架。断电操作。")
   ],
   gimbal: [
@@ -96,11 +96,11 @@ export const stepKit = {
   a7:[30,50,t('B20–28, B33–34, four rods, tail bolts and assembled wings.','B20–28、B33–34、四根杆、尾段螺钉和已装好的机翼。')],
   a9:[40,75,t('Battery, control and power modules, two speed controllers, GPS, receiver, video transmitter and leads.','电池、飞控和电源模块、两个电调、GPS、接收机、图传发射机及线束。')],
   a8:[20,35,t('B01, B05–09, B37–40, countersunk screws and 16 M3 screws for the four wing covers.','B01、B05–09、B37–40、沉头螺钉及四块翼舱盖用的 16 颗 M3 螺钉。')],
-  d1:[3,5,t("E4 plates 2–5 and the existing B shells.","E4 第 2–5 盘及原 B 版机身。")],
-  d2:[5,10,t("Plate 1 practice set and a 4 mm main axle.","第 1 盘练习件和一根 4 mm 主轮轴。")],
-  d3:[15,25,t("Two frames and caps, four sleeves, four short clips.","两个主架、两个上箍、四个滑套和四根短叉销。")],
+  d1:[3,5,t("E4 plates 1–4 and the existing B shells.","E4 第 1–4 盘及原 B 版机身。")],
+  d2:[5,10,t("Both frames and caps, ruler and fuselage supports.","两个主架和两个上箍、直尺及机身支架。")],
+  d3:[5,10,t("Four sleeves and four short clips from plate 1.","第 1 盘的四个滑套和四根短叉销。")],
   d4:[10,20,t("Per side, one steel pin, two collars with screws, two washers and one wheel.","每侧一根钢轴、两个带螺钉的轴环、两片垫圈及一个主轮。")],
-  d5:[10,20,t("Carrier, steering fork, printed wheel, two identical pins and two short clips from plate 3.","第 3 盘托架、转向轮叉、打印轮、两根相同圆销和两根短叉销。")],
+  d5:[10,20,t("Carrier, steering fork, printed wheel, two identical pins and two short clips from plate 2.","第 2 盘托架、转向轮叉、打印轮、两根相同圆销和两根短叉销。")],
   d6:[15,30,t("Cuff, cap, 24.13 mm cross clip, 34.46 mm servo clip, servo, horn, springs, extension and two reserved sleeve sets.","下箍、上箍、24.13 mm 横向叉销、34.46 mm 舵机叉销、舵机、舵盘、弹簧、延长线及两组预留滑套和短叉销。")],
   g1:[15,25,t('B42–43 (D41–42), four M2 square nuts, two Ø3 × 8 mm dowels, four M2×10 screws and four metal washers.','B42–43（D41–42）、四颗 M2 方螺母、两根 Ø3 × 8 mm 销、四颗 M2×10 和四片金属垫圈。')],
   g2:[20,35,t('B43–44, one GB2208, Tiny+, four M3×10 with 5 mm sleeves, four M2×10, two M2×5 with insulating washers and the Ø3 × 6 mm stop.','B43–44、一个 GB2208、Tiny+、四颗 M3×10 及 5 mm 套筒、四颗 M2×10、两颗 M2×5 及绝缘垫圈、Ø3 × 6 mm 限位销。')],

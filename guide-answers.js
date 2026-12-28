@@ -1,7 +1,7 @@
-import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4b';
-import {zh} from './locale.js?rev=e4b';
-import {answerChinese} from './zh-answers.js?rev=e4b';
-import { stages, tasks } from './stages.js?rev=e4b';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4c';
+import {zh} from './locale.js?rev=e4c';
+import {answerChinese} from './zh-answers.js?rev=e4c';
+import { stages, tasks } from './stages.js?rev=e4c';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -92,13 +92,13 @@ export function answer(question, stage, last=null) {
     if (/bom|buy|purchase|shopping/.test(q)) return one('d1',task('d1').notes[3]);
     if (/carbon|cut|reprint.*(plane|fuse)/.test(q)) return one('d1',task('d1').notes[0]);
     if (/retract|fixed|removable/.test(q)) return one('d7',task('d7').action+' '+task('d6').action);
-    if (/keeper|loose|stop pin|filament pin|retention/.test(q)) return one('d2',task('d2').notes.at(-1)+' '+task('f5').action);
+    if (/keeper|loose|stop pin|filament pin|retention/.test(q)) return one('d2',task('d3').notes.at(-1)+' '+task('f5').action);
     if (/print|stl|3mf|plate|which parts/.test(q) && !/infill|setting|material/.test(q))
       return {text:task('d1').notes[1]+' '+task('d2').action+' '+task('f5').action,links:['d1','d2']};
     if (/servo|steer|horn|957|wire|cable/.test(q)) return one('d6',task('d6').notes.join('\n\n'));
     if (/tailwheel|tail clamp|carrier/.test(q)) return one('d5',task('d5').notes.join('\n\n'));
     if (/attach|tie|strap|fix|install|clamp|mount|fit to|connect|fasten|secure|cuff/.test(q))
-      return {text:[task('d3').action,task('d3').notes[0],task('d5').action,task('f5').action].join('\n\n'),links:['d3','d5','d2']};
+      return {text:[task('d2').action,task('d3').action,task('d5').action,task('f5').action].join('\n\n'),links:['d3','d5','d2']};
   }
   if(/^(hi|hello|hey|help|start|how do i start|where do i start|what do i do|what should i do here)$/.test(q)) return overview(stage);
   if(/^(next|what next|what s next|what is next|what comes next|then what|what do i do next)$/.test(q)) {

@@ -30,7 +30,7 @@ function initialPrinter() {
 }
 export let machine = initialPrinter(), query, homeUrl, refUrl;
 function updatePaths() {
-  query = '?lang=' + language + '&printer=' + machine + '&rev=e4b';
+  query = '?lang=' + language + '&printer=' + machine + '&rev=e4c';
   homeUrl = './' + query;
   refUrl = 'reference.html' + query;
 }
@@ -80,7 +80,7 @@ function configureLinks() {
     const url = new URL(location.href);
     url.searchParams.set('lang', other);
     url.searchParams.set('printer',machine);
-    url.searchParams.set('rev','e4b');
+    url.searchParams.set('rev','e4c');
     if (document.querySelector('#topbar') && !location.hash.startsWith('#step-')) {
       const targets = document.querySelectorAll('main section[id],main article[id],#kit,#motor-check,#print-inventory,#slicer-projects,#adhesive,#petg-parts,#build-map');
       const target = document.getElementById(location.hash.slice(1));
