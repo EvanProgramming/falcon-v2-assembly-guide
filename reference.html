@@ -23,12 +23,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Crect width='56' height='46' rx='10' fill='%2313283a'/%3E%3Cpath d='M6 12h44L38 21H18zM20 24h16l-8 8z' fill='%23f05a24'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?rev=m1">
+  <link rel="stylesheet" href="styles.css?rev=m2">
   <link rel="stylesheet" href="ask.css">
   <link rel="stylesheet" href="locale.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
-  <script type="module" src="app.js?rev=m1"></script>
-  <script type="module" src="reference-help.js?rev=m1"></script>
+  <script type="module" src="app.js?rev=m2"></script>
+  <script type="module" src="reference-help.js?rev=m2"></script>
+  <link rel="stylesheet" href="printers.css?rev=m2">
 </head>
 <body>
   <a class="skip-link" href="#overview" data-zh-html="跳到指南正文">Skip to guide</a>
@@ -392,7 +393,7 @@
               </div>
 
             </div>
-<p class="body-copy" data-zh-html="D 版 P1S 和 P2S 机体工程各有 20 盘。00 号检具不装机。E2 版起落架另有独立的 &lt;a href=&quot;#gear&quot;&gt;P1S 工程&lt;/a&gt;，共 14 个装机件和三个检具。保留 B 版 P1S 65C r2 机身壳体。">The D airframe P1S and P2S projects contain 20 plates each. Keep gauge 00 off the aircraft. For the E2 landing gear, use the separate <a href="#gear">P1S project</a> with 14 installed prints and three gauges. Keep your B P1S 65C r2 shells.</p>
+<p class="body-copy" data-zh-html="四款打印机的 D 版机体工程各有 20 盘。00 号检具不装机。E2 版起落架另有独立的 &lt;a href=&quot;#gear&quot;&gt;打印工程&lt;/a&gt;，共 14 个装机件和三个检具。保留 B 版 P1S 65C r2 机身壳体。">The four D airframe projects contain 20 plates each. Keep gauge 00 off the aircraft. For the E2 landing gear, use the separate <a href="#gear">printer project</a> with 14 installed prints and three gauges. Keep your B P1S 65C r2 shells.</p>
 
             <div class="print-stats">
               <div class="print-stat"><span class="print-stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span><div><strong>51</strong><small data-zh-html="装机零件">installed parts</small><span data-zh-html="34 件 ABS/ASA · 17 件 PETG HF">34 ABS/ASA · 17 PETG HF</span></div></div>
@@ -411,7 +412,7 @@
             <section class="mount-check" id="motor-check" aria-labelledby="mount-title">
               <p class="mini-kicker" data-zh-html="电机座升级">Motor mounts · upgrade path</p>
               <h3 id="mount-title" data-zh-html="先打印检具">Print the gauge first</h3>
-              <p data-zh-html="一个检具即可检查两台电机。单独打印约需 9–10 分钟，耗材不足 1 g PETG HF。如果已有四个圆孔、中心通孔为 Ø13.8 mm 的新版电机座，检查合格后可继续使用。">Use one gauge for both motors. On its own plate it takes about 9–10 minutes and less than 1 g of PETG HF. If you already have the revised pair with four round holes and a Ø13.8 mm through-bore, check the fit and reuse them if they pass.</p>
+              <p data-zh-html="一个检具即可检查两台电机。单独打印约需 3–10 分钟，耗材不足 1 g PETG HF。如果已有四个圆孔、中心通孔为 Ø13.8 mm 的新版电机座，检查合格后可继续使用。">Use one gauge for both motors. On its own plate it takes about 3–10 minutes and less than 1 g of PETG HF. If you already have the revised pair with four round holes and a Ø13.8 mm through-bore, check the fit and reuse them if they pass.</p>
               <div class="mount-map">
                 <div><b data-zh-html="电机座专用工程 · 共 2 盘">Mount kit · 2 plates</b><span data-zh-html="第 1 盘　仅 00 号检具">1 &nbsp; Gauge 00 only</span><span data-zh-html="第 2 盘　右 35 + 左 36">2 &nbsp; Right 35 + left 36</span></div>
                 <div><b data-zh-html="完整工程 · 共 20 盘">Full project · 20 plates</b><span data-zh-html="第 15 盘　00 号检具和四块舱盖">15 &nbsp; Gauge 00 + four covers</span><span data-zh-html="第 16 盘　右 35 + 左 36">16 &nbsp; Right 35 + left 36</span></div>
@@ -422,11 +423,11 @@
                 <li data-zh-html="&lt;b&gt;测量旋转件。&lt;/b&gt;测量 Ø5 mm 轴周围的转环、卡簧和凸出的螺钉。旋转外径上限为 Ø13 mm。从安装面向机翼方向量，含轴向游隙的伸出长度不得超过 12.3 mm。间隙不明时停下。"><b>Measure the turning parts.</b> Include the ring, clip and any protruding screw around the Ø5 mm shaft. This design assumes a maximum Ø13 mm rotating envelope. Check projection towards the wing from the seating face, including axial play. Stop above 12.3 mm or if clearance is uncertain.</li>
                 <li data-zh-html="&lt;b&gt;两台电机都合格后再打印电机座。&lt;/b&gt;打印盘左边是飞机右侧的 35 号，右边是飞机左侧的 36 号。取下前先标记。粘接前完成 &lt;a href=&quot;#step-a3&quot;&gt;A3&lt;/a&gt;。扩钻旧款长圆孔会破坏螺钉座。"><b>Print the pair only after both motors pass.</b> On the bed, the left print is aircraft right (35) and the right print is aircraft left (36). Label them before lifting. Follow <a href="#step-a3">A3</a> before bonding. Drilling the old slots wider would break through the screw seats.</li>
               </ol>
+              <div data-projects="mounts"></div>
               <div class="kit-links">
-                <a class="btn btn-primary" href="assets/files/Falcon_mounts_P1S.3mf" download data-zh-html="P1S 电机座工程">P1S mount kit</a>
-                <a class="btn btn-ghost" href="assets/files/Falcon_mounts_P2S.3mf" download data-zh-html="P2S 电机座工程">P2S mount kit</a>
+
                 <a class="text-link" href="assets/files/Fit_check.pdf" data-zh-html="试装图纸 ↗">Fit sheet ↗</a>
-                <a class="text-link" href="assets/files/Falcon_V2_mounts_13mm.zip" download data-zh-html="STL 和工程文件 ↓">STLs + projects ↓</a>
+                <a class="text-link" href="assets/files/Falcon_mounts_all_printers.zip" download data-zh-html="STL 和工程文件 ↓">STLs + projects ↓</a>
               </div>
               <div class="kit-links stl-links" aria-label="Individual STL files" data-zh-aria-label="单个 STL 文件">
                 <b data-zh-html="STL · 毫米">STL · mm</b>
@@ -434,7 +435,7 @@
                 <a class="text-link" href="assets/files/35_right_source.stl" download data-zh-html="35 右电机座 ↓">35 Right mount ↓</a>
                 <a class="text-link" href="assets/files/36_left_mirror.stl" download data-zh-html="36 左电机座 ↓">36 Left mount ↓</a>
               </div>
-              <p class="machine-warning" data-zh-html="&lt;b&gt;P2S 打印前检查。&lt;/b&gt;两个 P2S 工程的默认 AMS 退料程序均触发 Bambu Studio 的 T65535 警告。核对官方机型预设、固件和结束代码，再重新切片并预览。排除警告后再打印。"><b>P2S check before printing.</b> Bambu Studio flagged <code>T65535</code> in the stock AMS unload sequence on both P2S projects. Confirm the current official machine preset, firmware and end sequence, then re-slice and review Preview. Resolve the warning before running the printer.</p>
+              <p class="machine-warning" data-zh-html="&lt;b&gt;P2S 打印前检查。&lt;/b&gt;P2S 工程的默认 AMS 退料程序均触发 Bambu Studio 的 T65535 警告。核对官方机型预设、固件和结束代码，再重新切片并预览。排除警告后再打印。"><b>P2S check before printing.</b> Bambu Studio flagged <code>T65535</code> in the stock AMS unload sequence on P2S projects. Confirm the current official machine preset, firmware and end sequence, then re-slice and review Preview. Resolve the warning before running the printer.</p>
               <details>
                 <summary data-zh-html="还在使用旧版 B、S1C 或 Snapmaker U1 工程？">Using an older B, S1C or Snapmaker U1 project?</summary>
                 <p data-zh-html="&lt;b&gt;B 版引导工程（含 S1C）。&lt;/b&gt;第 15 盘只保留 37–40 号舱盖。跳过第 16 盘旧舵机托架（B 版 41 号）。第 17–20 盘的 B 版 42–52 号对应 D 版 41–51 号。保留云台固定座，用本机配置重新切片三个新 STL。"><b>B guided projects, including S1C.</b> On plate 15 keep only covers 37–40. Skip the old servo cradle on plate 16 (B part 41). B gimbal IDs 42–52 on plates 17–20 correspond to D IDs 41–51. Keep the fixed receiver. Slice the three new STLs with your own printer profile.</p>
@@ -551,14 +552,14 @@
             <a class="text-link text-link--file" href="assets/files/Falcon_V2_D_print_list.csv" download data-zh-text="打印清单 CSV"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Print list CSV</a>
           </div>
           <details class="plate-plan">
-            <summary data-zh-html="查看各盘用时和耗材 · P1S / P2S">View time and filament by plate · P1S and P2S</summary>
+            <summary data-zh-html="查看各盘用时和耗材 · U1 / S1 / P1S / P2S">View time and filament by plate · U1, S1, P1S and P2S</summary>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Full project plate estimates" data-zh-aria-label="完整工程各盘估算值">
               <table class="print-table">
-                <thead><tr><th scope="col" data-zh-html="盘号">Plate</th><th scope="col" data-zh-html="零件">Parts</th><th scope="col" data-zh-html="零件编号">IDs</th><th scope="col" data-zh-html="材料">Material</th><th scope="col" data-zh-html="P1S · 用时 / 克">P1S · time / g</th><th scope="col" data-zh-html="P2S · 用时 / 克">P2S · time / g</th></tr></thead>
+                <thead><tr><th scope="col" data-zh-html="盘号">Plate</th><th scope="col" data-zh-html="零件">Parts</th><th scope="col" data-zh-html="零件编号">IDs</th><th scope="col" data-zh-html="材料">Material</th><th scope="col" data-zh-html="U1 · 用时 / 克">U1 · time / g</th><th scope="col" data-zh-html="S1 · 用时 / 克">S1 · time / g</th><th scope="col" data-zh-html="P1S · 用时 / 克">P1S · time / g</th><th scope="col" data-zh-html="P2S · 用时 / 克">P2S · time / g</th></tr></thead>
                 <tbody id="plate-body"></tbody>
               </table>
             </div>
-            <div class="table-foot"><span class="table-note" data-zh-html="整盘数据包含检具、支撑和切片软件预留量。Bambu Studio 02.09.02.62 的估算不含重打和换料时间。">Whole plates include the gauge, supports and slicer allowances. Bambu Studio 02.09.02.62 estimates exclude retries and spool changes.</span><a class="text-link" href="assets/files/Falcon_V2_D_plates.csv" download data-zh-html="各盘统计 CSV ↓">Plate totals CSV ↓</a></div>
+            <div class="table-foot"><span class="table-note" data-zh-html="整盘数据包含检具、支撑和切片软件预留量。各机型切片估算不含重打和换料时间。">Whole plates include the gauge, supports and slicer allowances. Slicer estimates exclude retries and spool changes.</span><a class="text-link" href="assets/files/Falcon_V2_D_plates_all.csv" download data-zh-html="各盘统计 CSV ↓">Plate totals CSV ↓</a></div>
           </details>
         </div>
 
@@ -1371,7 +1372,8 @@
         </div>
 
         <aside id="adhesive" class="mount-check gear-bonds">
-<p class="mini-kicker" data-zh-html="D1 前 · 检查插销防脱">Before D1 · check pin retention</p><h3 data-zh-html="E2 · 仅限断电试装">E2 · Unpowered fit check only</h3><p data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</p><p data-zh-html="DU-BRO 957 转向臂紧定螺钉需使用相容的螺纹锁固剂（D 版采购表第 14 行）。只有 416 胶时仅限试装，转向舵机保持断电。">The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.</p><p data-zh-html="仅打印了 B 版机体？用四盘工程，先打第 1 盘。已打印上一版 E 起落架？只需更换尾轮托架。E2 第 4 盘已含此件，无需重复打印。">Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</p><p><a class="text-link" download href="assets/files/Falcon_E2_fixed_P1S.3mf" data-zh-html="E2 · 四盘工程 ↓">E2 · 4 plates ↓</a> &nbsp; <a class="text-link" download href="assets/files/Falcon_E2_carrier_P1S.3mf" data-zh-html="仅尾轮托架 ↓">Carrier only ↓</a></p>
+<p class="mini-kicker" data-zh-html="D1 前 · 检查插销防脱">Before D1 · check pin retention</p><h3 data-zh-html="E2 · 仅限断电试装">E2 · Unpowered fit check only</h3><p data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</p><p data-zh-html="DU-BRO 957 转向臂紧定螺钉需使用相容的螺纹锁固剂（D 版采购表第 14 行）。只有 416 胶时仅限试装，转向舵机保持断电。">The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.</p><p data-zh-html="仅打印了 B 版机体？用四盘工程，先打第 1 盘。已打印上一版 E 起落架？只需更换尾轮托架。E2 第 4 盘已含此件，无需重复打印。">Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</p>
+<div data-projects="gear"></div>
 
         </aside>
         <div class="steps-heading">
@@ -1409,7 +1411,7 @@
 <li>The gear needs no structural adhesive. Leave the shells, clips, axles and steering joints dry. Do not use 416 as a threadlocker or to retain loose pins.</li>
 <li>A complete set includes two frames, two main caps, a tail cuff and cap, the E2 carrier, a transverse key and six C-clips. Reject warped, split or incomplete prints.</li>
 <li>Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</li>
-<li>The P1S project uses ABS at 100%, a 0.4 mm nozzle, 0.20 mm layers, 3 walls and 28% gyroid. Check the 65 °C bed setting against your spool and plate.</li>
+<li>Each E2 project uses ABS at 100%, a 0.4 mm nozzle, 0.20 mm layers, 3 walls and 28% gyroid. Check the 65 °C bed setting against your spool and plate.</li>
 </ol></div></article>
 <article class="step-row" id="step-d3">
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/E2-clamps-en.png" data-caption="D3 · Position the two main clamps"><img src="assets/img/e2/E2-clamps-en.png" alt="D3 · Position the two main clamps" loading="lazy"></button><figcaption data-zh-html="D3 · 定位两个主抱箍">D3 · Position the two main clamps</figcaption></figure>
@@ -1485,7 +1487,7 @@
 
         </div>
 
-<div class="download-strip"><div class="download-strip-copy"><h3 data-zh-html="四盘 · 约 5 小时 19 分 · ABS 共 75.65 g">Four plates · 5 h 19 min · 75.65 g ABS</h3><p data-zh-html="第 1 盘约需 26 分钟，保留滑扣。仅打印尾轮托架约需 57 分钟，耗材 12.87 g。离线包包含两个工程、STL、STEP 和双语说明。">Plate 1 takes about 26 min. Keep the clip. The carrier alone takes about 57 min and 12.87 g. The kit includes both projects, STLs, STEP and bilingual instructions.</p></div><a class="btn btn-primary" download href="assets/files/Falcon_E2_fixed_gear.zip" data-zh-html="下载离线包">Download kit</a></div>
+<div class="download-strip"><div class="download-strip-copy"><h3 data-zh-html="E2 离线包 · 四款打印机">E2 offline kit · all four printers</h3><p data-zh-html="每款机型各有四盘起落架工程和单独的尾轮托架工程，另含 STL、STEP 和双语说明。">Includes the four-plate set and separate tailwheel carrier for each printer, plus STLs, STEP and bilingual instructions.</p></div><a class="btn btn-primary" download href="assets/files/Falcon_E2_all_printers.zip" data-zh-html="下载离线包">Download kit</a></div>
 
         </div>
       </div>
@@ -1616,7 +1618,7 @@
           </div>
 <p class="section-lead" data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</p><p class="section-lead" data-zh-html="仅打印了 B 版机体？用四盘工程，先打第 1 盘。已打印上一版 E 起落架？只需更换尾轮托架。E2 第 4 盘已含此件，无需重复打印。">Only the B aircraft printed? Use the four-plate project. Start with plate 1. If you already printed the earlier E gear, only the tailwheel carrier changed. The E2 set already includes it on plate 4.</p>
         </div>
-
+        <div id="slicer-projects" data-projects="all"></div>
         <div class="files-group">
           <div class="files-group-head"><span>01</span><h3 data-zh-html="模型与 CAD">Models &amp; CAD</h3></div>
           <div class="files-grid">
@@ -1654,21 +1656,16 @@
               <span class="file-info" data-zh-html="&lt;b&gt;Falcon V2 制作与使用手册&lt;/b&gt;&lt;small&gt;PDF · 30 页 · Titan Dynamics 原厂机体及常规尾翼手册&lt;/small&gt;"><b>Falcon V2 Build &amp; User Manual</b><small>PDF · 30 pages · official Titan Dynamics manual for the base aircraft and conventional tail</small></span>
               <span class="file-size">20.0 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
-<a class="file-card" href="assets/files/Falcon_E2_fixed_P1S.3mf" download>
-              <span class="file-icon file-icon--ink"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E2 版起落架 · P1S&lt;/b&gt;&lt;small&gt;共四盘 · 先打印第 1 盘检具&lt;/small&gt;"><b>E2 gear · P1S</b><small>Four plates · start with the gauges on plate 1</small></span>
-<span class="file-size">184 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-</a>
 
             <a class="file-card" href="assets/files/Falcon_V2_D_print_list.csv" download>
               <span class="file-icon file-icon--ink"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
               <span class="file-info" data-zh-html="&lt;b&gt;D 版打印清单&lt;/b&gt;&lt;small&gt;CSV · 51 个装机零件及检具，含编号、盘号、模型重量和设置&lt;/small&gt;"><b>Revision D print list</b><small>CSV · 51 installed parts + gauge · IDs, plates, model grams and settings</small></span>
               <span class="file-size">4.5 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
-            <a class="file-card" href="assets/files/Falcon_V2_D_plates.csv" download>
+            <a class="file-card" href="assets/files/Falcon_V2_D_plates_all.csv" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
               <span class="file-info" data-zh-html="&lt;b&gt;完整工程各盘汇总&lt;/b&gt;&lt;small&gt;CSV · 每款打印机各 20 盘的耗时、材料和零件编号&lt;/small&gt;"><b>Full project plate totals</b><small>CSV · time, material and part IDs for all 20 plates on each printer</small></span>
-              <span class="file-size">2.7 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span class="file-size">5.2 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
             <a class="file-card" href="assets/files/Fit_check.pdf" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
@@ -1680,49 +1677,25 @@
               <span class="file-info" data-zh-html="&lt;b&gt;轻量化云台物料清单&lt;/b&gt;&lt;small&gt;CSV · 电子设备、紧固件、销、工具及试装检查&lt;/small&gt;"><b>Light-frame gimbal BOM</b><small>CSV · electronics, fasteners, pins, tools and fit checks</small></span>
               <span class="file-size">16.4 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
-<a class="file-card" href="assets/files/Falcon_E2_carrier_P1S.3mf" download>
-              <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;仅 E2 尾轮托架 · P1S&lt;/b&gt;&lt;small&gt;适用于已打印的 E 版 · E2 第 4 盘已含此件&lt;/small&gt;"><b>E2 carrier only · P1S</b><small>For earlier E prints · included on E2 plate 4</small></span>
-<span class="file-size">40 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-</a>
 
-<a class="file-card" href="assets/files/Falcon_E2_fixed_gear.zip" download>
+<a class="file-card" href="assets/files/Falcon_E2_all_printers.zip" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
-<span class="file-info" data-zh-html="&lt;b&gt;E2 离线包&lt;/b&gt;&lt;small&gt;两个 3MF、STL、STEP 及双语图文指南&lt;/small&gt;"><b>E2 offline kit</b><small>Both 3MFs, STL, STEP and bilingual guide</small></span>
-<span class="file-size">3.6 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+<span class="file-info" data-zh-html="&lt;b&gt;E2 离线包&lt;/b&gt;&lt;small&gt;八个 3MF、STL、STEP 及双语图文指南&lt;/small&gt;"><b>E2 offline kit</b><small>Eight 3MFs, STL, STEP and bilingual guide</small></span>
+<span class="file-size">4.3 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
 </a>
 
           </div>
         </div>
 
         <div class="files-group">
-          <div class="files-group-head" id="slicer-projects"><span>03</span><h3 data-zh-html="切片工程">Slicer projects</h3></div>
-          <p class="machine-warning" data-zh-html="P2S · 打印前查看 &lt;a href=&quot;#motor-check&quot;&gt;AMS 退料警告和电机试装要求&lt;/a&gt;。打开与本机匹配的一个工程，在本机切片。"><b>P2S</b> · Review the <a href="#motor-check">AMS unload warning and motor fit check</a> before printing. Open a single matching project and slice locally.</p>
+          <div class="files-group-head"><span>03</span><h3 data-zh-html="电机座离线包">Motor mount kit</h3></div>
+
           <div class="files-grid files-grid--two">
-            <a class="file-card" href="assets/files/Falcon_V2_P1S_base.3mf" download="Falcon_V2_D_P1S.3mf">
-              <span class="file-icon file-icon--orange"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
-              <span class="file-info" data-zh-html="&lt;b&gt;D 版完整工程 · P1S&lt;/b&gt;&lt;small&gt;3MF · 共 20 盘。第 15 盘为检具和舱盖，第 16 盘为新版电机座，第 17 盘为云台固定座&lt;/small&gt;"><b>Full Revision D · P1S</b><small>3MF · 20 plates · gauge and covers on 15, revised mounts on 16, receiver on 17</small></span>
-              <span class="file-size">21.2 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-            </a>
-            <a class="file-card" href="assets/files/Falcon_V2_P2S_base.3mf" download="Falcon_V2_D_P2S.3mf">
-              <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
-              <span class="file-info" data-zh-html="&lt;b&gt;D 版完整工程 · P2S&lt;/b&gt;&lt;small&gt;3MF · 共 20 盘。第 15 盘为检具和舱盖，第 16 盘为新版电机座，第 17 盘为云台固定座&lt;/small&gt;"><b>Full Revision D · P2S</b><small>3MF · 20 plates · gauge and covers on 15, revised mounts on 16, receiver on 17</small></span>
-              <span class="file-size">21.0 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-            </a>
-            <a class="file-card" href="assets/files/Falcon_mounts_P1S.3mf" download>
-              <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
-              <span class="file-info" data-zh-html="&lt;b&gt;电机座专用工程 · P1S&lt;/b&gt;&lt;small&gt;3MF · 第 1 盘为检具，第 2 盘为左右电机座&lt;/small&gt;"><b>Mounts only · P1S</b><small>3MF · gauge on plate 1, right and left mounts on plate 2</small></span>
-              <span class="file-size">696.5 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-            </a>
-            <a class="file-card" href="assets/files/Falcon_mounts_P2S.3mf" download>
-              <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg></span>
-              <span class="file-info" data-zh-html="&lt;b&gt;电机座专用工程 · P2S&lt;/b&gt;&lt;small&gt;3MF · 第 1 盘为检具，第 2 盘为左右电机座&lt;/small&gt;"><b>Mounts only · P2S</b><small>3MF · gauge on plate 1, right and left mounts on plate 2</small></span>
-              <span class="file-size">698.1 KB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
-            </a>
-            <a class="file-card" href="assets/files/Falcon_V2_mounts_13mm.zip" download>
+
+            <a class="file-card" href="assets/files/Falcon_mounts_all_printers.zip" download>
               <span class="file-icon file-icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-cube"></use></svg></span>
-              <span class="file-info" data-zh-html="&lt;b&gt;电机座源文件&lt;/b&gt;&lt;small&gt;ZIP · 检具、两个电机座的 STL 文件、两款打印机工程及试装表&lt;/small&gt;"><b>Motor mount source files</b><small>ZIP · gauge, both mount STLs, two printer projects and fit sheet</small></span>
-              <span class="file-size">2.6 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span class="file-info" data-zh-html="&lt;b&gt;电机座源文件&lt;/b&gt;&lt;small&gt;ZIP · 检具、两个电机座的 STL 文件、四款打印机工程及试装表&lt;/small&gt;"><b>Motor mount source files</b><small>ZIP · gauge, both mount STLs, four printer projects and fit sheet</small></span>
+              <span class="file-size">4.0 MB<svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
             </a>
             <a class="file-card" href="#motor-check">
               <span class="file-icon file-icon--ink"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>

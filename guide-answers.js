@@ -1,7 +1,7 @@
-import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m1';
-import {zh} from './locale.js?rev=m1';
-import {answerChinese} from './zh-answers.js?rev=m1';
-import { stages, tasks } from './stages.js?rev=m1';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m2';
+import {zh} from './locale.js?rev=m2';
+import {answerChinese} from './zh-answers.js?rev=m2';
+import { stages, tasks } from './stages.js?rev=m2';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -106,7 +106,7 @@ export function answer(question, stage, last=null) {
   if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
     return {text:materialAnswer(context),links:idsFor(context)};
   if ((['gear','tailwheel'].includes(context?.id) || /landing gear|wheel/.test(q)) && /infill|filament|petg|material|settings|wall loops/.test(q))
-    return {text:'E2 uses a separate P1S ABS project at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
+    return {text:'E2 uses a separate ABS project for your printer at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
   for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
   if(/mount (the )?gimbal|attach (the )?gimbal|gimbal (mount|dock|attach)|remove (the )?gimbal/.test(q)) return one('g1',task('g1').notes.join('\n\n'));
   if(/\b(gimbal|gimble)\b/.test(q) && !/screw|bolt|glue|power|rub|bind|volt|camera|wire|cable|dock|motor|pin|stop|clearance|imu|idler|yaw|pitch|heat|vibrat|usb|current|receiver|mount/.test(q))

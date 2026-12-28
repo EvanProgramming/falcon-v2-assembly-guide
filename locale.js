@@ -13,9 +13,42 @@ function currentLanguage() {
 export const language = currentLanguage();
 export const zh = language === 'zh-CN';
 export const pick = (en, cn) => zh ? cn : en;
-export const query = '?lang=' + language + '&rev=m1';
-export const homeUrl = './' + query;
-export const refUrl = 'reference.html' + query;
+export const printers = {
+  U1:'Snapmaker U1', S1:'Anycubic Kobra S1 / S1 Combo', P1S:'Bambu Lab P1S', P2S:'Bambu Lab P2S'
+};
+const printerKey = 'falcon-v2-printer';
+const validPrinter = id => Object.hasOwn(printers,id);
+function initialPrinter() {
+  const id = new URLSearchParams(globalThis.location?.search).get('printer')?.toUpperCase();
+  try {
+    if (validPrinter(id)) localStorage.setItem(printerKey,id);
+    const saved = localStorage.getItem(printerKey);
+    if (validPrinter(saved)) return saved;
+  } catch { /* Private browsing still supports shared links. */ }
+  return validPrinter(id) ? id : 'U1';
+}
+export let machine = initialPrinter(), query, homeUrl, refUrl;
+function updatePaths() {
+  query = '?lang=' + language + '&printer=' + machine + '&rev=m2';
+  homeUrl = './' + query;
+  refUrl = 'reference.html' + query;
+}
+updatePaths();
+export function setPrinter(id) {
+  if (!validPrinter(id)) return;
+  machine = id;
+  try { localStorage.setItem(printerKey,id); } catch {}
+  updatePaths();
+  const url = new URL(location.href);
+  url.search = query;
+  history.replaceState(history.state,'',url);
+  for (const a of document.querySelectorAll('a[href*="printer="]')) {
+    const target = new URL(a.href);
+    target.searchParams.set('printer',machine);
+    a.href = target.href;
+    if (a.textContent.includes('printer=')) a.textContent = a.host + a.pathname + a.search;
+  }
+}
 
 function translatePage() {
   document.documentElement.lang = language;
@@ -45,7 +78,8 @@ function configureLinks() {
   function refresh(link) {
     const url = new URL(location.href);
     url.searchParams.set('lang', other);
-    url.searchParams.set('rev','m1');
+    url.searchParams.set('printer',machine);
+    url.searchParams.set('rev','m2');
     if (document.querySelector('#topbar') && !location.hash.startsWith('#step-')) {
       const targets = document.querySelectorAll('main section[id],main article[id],#kit,#motor-check,#print-inventory,#slicer-projects,#adhesive,#petg-parts,#build-map');
       const target = document.getElementById(location.hash.slice(1));

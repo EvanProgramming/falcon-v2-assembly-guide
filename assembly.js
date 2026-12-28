@@ -1,7 +1,8 @@
-import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m1';
-import {pick, query, refUrl} from './locale.js?rev=m1';
-import { stages, tasks, referenceLink } from './stages.js?rev=m1';
-import { ask } from './ask.js?rev=m1';
+import {printerPanel} from './printers.js?rev=m2';
+import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m2';
+import {pick, query, refUrl} from './locale.js?rev=m2';
+import { stages, tasks, referenceLink } from './stages.js?rev=m2';
+import { ask } from './ask.js?rev=m2';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -26,14 +27,14 @@ const menu = $('#menu-dialog');
 const notice = $('#notice');
 const zoom = $('#image-view');
 const canonical = $('link[rel=canonical]').href;
-const reference = refUrl + '#';
+const projectScopes = {prepare:'all', motors:'mounts', wings:'base', airframe:'base', gear:'gear', tailwheel:'gear', gimbal:'base', cameras:'base'};
 const resources = [
   [[pick('Tools & hardware','工具和五金'),'kit'],[pick('E2 wheel guide','E2 机轮安装指南'),'#gear']],
-  [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf'],[pick('P1S gauge · plate 1','P1S 检具 · 第 1 盘'),'Falcon_mounts_P1S.3mf']],
+  [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf']],
   [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
-  [[pick('First set · E2 four plates','首次打印 · E2 四盘工程'),'Falcon_E2_fixed_P1S.3mf'],[pick('Earlier E · carrier only','已有旧 E 版 · 仅托架'),'Falcon_E2_carrier_P1S.3mf'],[pick('Offline kit','离线包'),'Falcon_E2_fixed_gear.zip']],
-  [[pick('Earlier E · carrier only','已有旧 E 版 · 仅托架'),'Falcon_E2_carrier_P1S.3mf'],[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_fixed_gear.zip']],
+  [[pick('Offline kit','离线包'),'Falcon_E2_all_printers.zip']],
+  [[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_all_printers.zip']],
   [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
   [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],
@@ -58,7 +59,7 @@ const navigation = () => stages.map((s,i) =>
   '<a href="#'+s.id+'" class="stage-link'+(current===i?' current" aria-current="page"':'"')+'><span class="bubble">'+pad(i+1)+'</span>'+s.label+'</a>').join('');
 function resource([label,file]){
   const download = file.includes('.');
-  const path = download ? 'assets/files/'+file : file.startsWith('#') ? file : reference+file;
+  const path = download ? 'assets/files/'+file : file.startsWith('#') ? file : refUrl+'#'+file;
   return '<a href="'+path+'"'+(download?' download':'')+'>'+label+icon(download?'download':'open')+'</a>';
 }
 function drawing(image,caption) {
@@ -97,7 +98,7 @@ function render(){
   $('.fit-alert').hidden=!['gear','tailwheel','checks'].includes(s.id);
   const extra = s.id==='electronics' ? '<p class="fit-alert">'+pick('Secure the airframe independently and remove both propellers. Disconnect E2 steering before separate electronics tests.','单独固定机体，拆下两副螺旋桨，断开 E2 转向舵机，再单独测试电子设备。')+'</p>' : '';
   $('#gather').innerHTML=extra+'<div class="opening"><div><h2 id="parts-heading">'+pick('What you’ll need','先准备这些物品')+'</h2>'+
-    sourceList(s)+'</div>'+drawing(s.image,s.caption)+'</div><div class="resources">'+resources[current].map(resource).join('')+'</div>'+(current===0?wholeBuild():'');
+    sourceList(s)+'</div>'+drawing(s.image,s.caption)+'</div>'+printerPanel(projectScopes[s.id])+'<div class="resources">'+resources[current].map(resource).join('')+'</div>'+(current===0?wholeBuild():'');
   $('#jump').innerHTML=s.tasks.map((t,i)=>'<a href="#'+t.id+'"><b>'+pad(i+1)+'</b>'+t.title+'</a>').join('');
   $('#method').innerHTML=s.tasks.map(formatStep).join('');
   $('#gate').textContent=s.check;
@@ -107,7 +108,7 @@ function render(){
 function route(){
   const id=location.hash.slice(1).toLowerCase().replace(/^step-/,'');
   if (['model','files','motor-check','kit','finish','print-inventory','slicer-projects','petg-parts','petg-print-note','adhesive'].includes(id)) {
-    location.replace(reference+id);return;
+    location.replace(refUrl+'#'+id);return;
   }
   const step=item(id);
   const index=stages.findIndex(s=>s.id===id||s.tasks.includes(step));

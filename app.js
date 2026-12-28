@@ -1,10 +1,12 @@
-import {stepKit, timeFor} from './manual.js?rev=m1';
-import {tasks} from './stages.js?rev=m1';
-import {zh, pick} from './locale.js?rev=m1';
-import './zh-reference.js?rev=m1';
-import {chinesePart, plateTitles} from './zh-parts.js?rev=m1';
-import { createViewer } from './viewer.js?rev=m1';
-import { PRINT_PARTS, PLATES } from './data.js?rev=m1';
+import {printerPanel} from './printers.js?rev=m2';
+import {estimates} from './times.js?rev=m2';
+import {stepKit, timeFor} from './manual.js?rev=m2';
+import {tasks} from './stages.js?rev=m2';
+import {zh, pick} from './locale.js?rev=m2';
+import './zh-reference.js?rev=m2';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=m2';
+import { createViewer } from './viewer.js?rev=m2';
+import { PRINT_PARTS, PLATES } from './data.js?rev=m2';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions
@@ -73,13 +75,17 @@ function renderPrintTable() {
   updateInventory();
 }
 
+for (const panel of document.querySelectorAll('[data-projects]')) {
+  panel.innerHTML = printerPanel(panel.dataset.projects);
+}
+
 function renderPlates() {
   function estimate(item) {
     const minutes = Math.round(item.seconds / 60);
-    return Math.floor(minutes / 60) + 'h ' + partId(minutes % 60) + 'm / ' + item.grams.toFixed(2) + ' g';
+    return Math.floor(minutes / 60) + pick('h ',' 小时 ') + partId(minutes % 60) + pick('m / ',' 分 / ') + item.grams.toFixed(2) + ' g';
   }
   $('#plate-body').innerHTML = PLATES.P1S.map((p, i) => {
-    const values = [partId(p.plate), pick(p.name,plateTitles[p.plate-1]), p.ids.map(partId).join(' · '), p.material, estimate(p), estimate(PLATES.P2S[i])];
+    const values = [partId(p.plate), pick(p.name,plateTitles[p.plate-1]), p.ids.map(partId).join(' · '), p.material, estimate(estimates.U1.base[i]), estimate(estimates.S1.base[i]), estimate(p), estimate(PLATES.P2S[i])];
     return '<tr>' + values.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
   }).join('');
 }

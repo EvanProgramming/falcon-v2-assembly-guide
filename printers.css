@@ -1,0 +1,21 @@
+.pr-panel{margin:22px 0;padding:clamp(14px,2vw,24px);border:1px solid #cfdfdf;border-radius:15px;background:#f2f8f7;color:#102737;text-align:left;min-width:0;line-height:1.5}
+.pr-head,.pr-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 14px}
+.pr-head{font-size:17px}
+.pr-head a{font-size:14px;color:#06655f;font-weight:750}
+.pr-options,.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin-top:12px}
+.pr-options button{border-radius:8px;border:1px solid #bfd1d3;background:#fff;color:#17394b;min-height:46px;font:inherit;font-size:14px;font-weight:700;padding:7px 9px;cursor:pointer;line-height:1.3}
+.pr-options button[aria-pressed=true]{color:white;background:#103548;border-color:#103548}
+.pr-options button:hover,.pr-card:hover{border-color:#04786e;box-shadow:0 1px 4px #10273718}
+.pr-panel p.pr-note,.pr-panel p.pr-caution{font-size:14px;color:#415764;line-height:1.55;margin:12px 0 0;max-width:none}
+.pr-panel p.pr-caution{font-weight:650;color:#943612;margin-top:6px}
+.pr-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px}
+.pr-panel a.pr-card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #cfdfdf;border-radius:11px;background:white;color:#425a68;text-decoration:none;font-size:14px;line-height:1.55}
+.pr-card strong{font-size:16px;color:#102737}
+.pr-card small{font-size:13px;margin-top:auto}
+.pr-action{font-size:13px;color:#096b62;font-weight:700}
+.pr-action b{font-size:14px;background:#087069;border-radius:7px;padding:9px 14px;color:#fff}
+.pr-panel a.pr-card:hover{border-color:#04786e}
+.pr-panel :focus-visible{outline:3px solid #de5a26;outline-offset:2px}
+#slicer-projects{scroll-margin-top:90px}
+@media(max-width:610px){.pr-options{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-options button{font-size:13px}.pr-head strong{font-size:16px}.pr-panel a.pr-card{padding:12px}}
+@media print{.pr-panel{break-inside:avoid}.pr-options button[aria-pressed=false],.pr-head a{display:none}.pr-grid{grid-template-columns:1fr 1fr}.pr-panel .pr-action b,.pr-options button[aria-pressed=true]{color:#102737}}

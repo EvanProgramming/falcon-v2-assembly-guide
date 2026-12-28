@@ -1,4 +1,4 @@
-import {pick} from './locale.js?rev=m1';
+import {pick} from './locale.js?rev=m2';
 
 // IDs on the physical B P1S 65C r2 parts come first. D numbers refer to the reference drawings.
 const t = pick;
@@ -22,8 +22,8 @@ export const materials = {
       '从 B 版第 15 盘取出右 B35、左 B36。将长圆孔与 D 版图中的圆孔对照。保留 B37–40 四块舱盖。'),
     t('Two propulsion motors and eight motor-approved M3 screws, four per side. Remove both propellers.',
       '两台推进电机、八颗电机厂商认可的 M3 螺钉，每侧四颗。拆下两副螺旋桨。'),
-    t('If you lack gauge 00, use plate 1 of the separate mount project. One PETG HF gauge checks both motors in about 9–10 min of print time. Stop at inspection if you have only the slotted B mounts.',
-      '若没有 00 号检具，用电机座专用工程第 1 盘打印一个 PETG HF 检具，约 9–10 分钟，两台电机共用。若只有 B 版长圆孔电机座，检查后暂停。'),
+    t('If you lack gauge 00, use plate 1 of the separate mount project. One PETG HF gauge checks both motors in about 3–10 min of print time. Stop at inspection if you have only the slotted B mounts.',
+      '若没有 00 号检具，用电机座专用工程第 1 盘打印一个 PETG HF 检具，约 3–10 分钟，两台电机共用。若只有 B 版长圆孔电机座，检查后暂停。'),
     t('Calipers, matching driver and the fit drawing.','卡尺、配套螺丝刀和试装图。')
   ],
   wings: [
@@ -45,8 +45,8 @@ export const materials = {
       '保留 B03 中机身、B07 后座舱罩和 B21 尾锥。B41 不装。已打印旧 E 版起落架时，只换尾轮托架。'),
     t('D list, rows 2–6 · two 80 mm wheels, two uncut Ø4 × 50 mm pins, four M4 washers and four collars with eight screws. Set out the 957 bracket for the gauge. Leave carbon intact.',
       'D 版采购表第 2–6 行 · 两个 80 mm 机轮、两根原长 Ø4 × 50 mm 钢销、四个 M4 垫圈和四个轴环（共八颗螺钉）。取出 957 支架试配检具。碳材保持原样。'),
-    t('First E2 set · start with plate 1 only, about 26 min. The full ABS project includes all 14 installed parts and three gauges, about 5 h 19 min. Earlier E set · print only the updated carrier, about 57 min.',
-      '首次打印 E2 · 先只打第 1 盘，约 26 分钟。四盘 ABS 工程包含全部 14 个装机件及三个检具，共约 5 小时 19 分钟。已有旧 E 版 · 仅打印新版托架，约 57 分钟。'),
+    t('First E2 set · start with plate 1 only. The full ABS project includes all 14 installed parts and three gauges. Earlier E set · print only the updated carrier.',
+      '首次打印 E2 · 先只打第 1 盘。四盘 ABS 工程包含全部 14 个装机件及三个检具。已有旧 E 版 · 仅打印新版托架。'),
     t('Independent supports, calipers, ruler, collar driver, ABS and 73 mm of plain Ø1.75 mm PETG HF for all seven trial pins.','独立支架、卡尺、直尺、轴环扳手、ABS 和 73 mm 长的普通 Ø1.75 mm PETG HF 线材，供七根试装销使用。')
   ],
   tailwheel: [
@@ -102,7 +102,7 @@ export const stepKit = {
   a9:[40,75,t('Battery, control and power modules, two speed controllers, GPS, receiver, video transmitter and leads.','电池、飞控和电源模块、两个电调、GPS、接收机、图传发射机及线束。')],
   a8:[20,35,t('B01, B05–09, B37–40, countersunk screws and 16 M3 screws for the four wing covers.','B01、B05–09、B37–40、沉头螺钉及四块翼舱盖用的 16 颗 M3 螺钉。')],
   d1:[10,15,t('E2 plate 1 · three gauges and one clip. Bring one Ø4 mm axle, the 957 bracket and Ø1.75 mm filament.','E2 第 1 盘 · 三个检具、一个滑扣。取一根 Ø4 mm 轮轴、957 支架和 Ø1.75 mm 线材。')],
-  d2:[10,20,t('Keep the first clip. Plates 2, 3 and 4 take about 1 h 19 min, 1 h 23 min and 2 h 12 min respectively.','保留首盘滑扣。第 2、3、4 盘的打印时间分别约为 1 小时 19 分钟、1 小时 23 分钟、2 小时 12 分钟。')],
+  d2:[10,20,t('Keep the first clip. After checking the fit, use plate 2 for the front frame, plate 3 for the rear frame and plate 4 for the caps, tail parts and remaining clips.','保留首盘滑扣。试配后，第 2 盘打印前架，第 3 盘打印后架，第 4 盘打印上箍、尾轮零件及其余滑扣。')],
   d3:[15,25,t('Two frames, front and rear caps, four clips and four 7 mm stops. Reserve two clips and two stops for the tail.','两个主架、前后上箍、四个滑扣和四根 7 mm 止销。另留两个滑扣及两根止销给尾轮。')],
   d4:[10,20,t('Per side · one 50 mm axle, two collars with four screws, two washers and one 80 mm wheel.','每侧用一根 50 mm 钢销、两个轴环及四颗螺钉、两片垫圈和一个 80 mm 主轮。')],
   d5:[10,20,t('B21, lower clamp, E2 carrier, key and 957 bracket with kit bolts and nuts.','B21、下箍、E2 托架、定位键、957 支架及套件配套螺钉和螺母。')],

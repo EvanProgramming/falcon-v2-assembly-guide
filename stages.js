@@ -1,5 +1,5 @@
-import {zh, refUrl} from './locale.js?rev=m1';
-import {stageText, taskText} from './zh-stages.js?rev=m1';
+import {zh, refUrl} from './locale.js?rev=m2';
+import {stageText, taskText} from './zh-stages.js?rev=m2';
 
 // Step IDs match the technical reference and shared links.
 const task = (id, title, action, drawing, question, words, ...notes) => ({
@@ -114,7 +114,7 @@ export const stages = [
         "The gear needs no structural adhesive. Leave the shells, clips, axles and steering joints dry. Do not use 416 as a threadlocker or to retain loose pins.",
         "A complete set includes two frames, two main caps, a tail cuff and cap, the E2 carrier, a transverse key and six C-clips. Reject warped, split or incomplete prints.",
         "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.",
-        "The P1S project uses ABS at 100%, a 0.4 mm nozzle, 0.20 mm layers, 3 walls and 28% gyroid. Check the 65 °C bed setting against your spool and plate."),
+        "Each E2 project uses ABS at 100%, a 0.4 mm nozzle, 0.20 mm layers, 3 walls and 28% gyroid. Check the 65 °C bed setting against your spool and plate."),
       task("d3",
         "Position the two main clamps",
         "Measure aft from the same fuse1 / fuse2 seam. The front clamp centre is 18.9 mm back and the rear is 94.7 mm back.",

@@ -1,4 +1,4 @@
-import {stages, tasks} from './stages.js?rev=m1';
+import {stages, tasks} from './stages.js?rev=m2';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
@@ -47,7 +47,7 @@ export function answerChinese(question, stage, last) {
       return {text:[find('d3').action,find('d3').notes[1],find('d5').action,find('f5').action].join('\n\n'),links:['d3','d5','d2']};
   }
   if ((['gear','tailwheel'].includes(current.id)||/起落架|尾轮|主轮/.test(q)) && /填充|线材|耗材|材料|参数|墙数|petg/.test(q))
-    return details('d2','E2 版使用独立 P1S ABS 工程，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，28% 螺旋体填充。请核对线材和热床参数。'+find('d2').notes[2]);
+    return details('d2','E2 版使用对应机型的独立 ABS 工程，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，28% 螺旋体填充。请核对线材和热床参数。'+find('d2').notes[2]);
   if (/^(下一步|然后呢|接下来|下一个|next|whatcomesnext)/.test(q)) {
     const next = last ? tasks[tasks.indexOf(find(last))+1] :
       stage.tasks[0];

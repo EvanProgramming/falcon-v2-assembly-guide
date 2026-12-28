@@ -6,7 +6,7 @@
 
 Use the language switch at the top of either page. The guide remembers your choice in this browser. A link with `?lang=zh-CN` or `?lang=en` opens in the specified language. Stage and part IDs stay the same across languages.
 
-Start with the [assembly manual](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m1). Each chapter opens with existing prints, supplies, new prints and tools. Each step gives the parts to use before the illustrated instructions. Hands-on times are estimates and exclude printing and curing. Print the current chapter with the Print button. Expand **Parts and tools for all 10 chapters** on the first page to print the full parts list.
+Start with the [assembly manual](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m2). Each chapter opens with existing prints, supplies, new prints and tools. Each step gives the parts to use before the illustrated instructions. Hands-on times are estimates and exclude printing and curing. Print the current chapter with the Print button. Expand **Parts and tools for all 10 chapters** on the first page to print the full parts list.
 
 **Ask the guide** searches the local assembly notes and links to relevant tasks. It supports typed questions, suggested questions and follow-ups such as “What comes next?” It uses preset answers and keyword matching. There is no server, shared chat room or external AI service. Questions are kept in page memory and cleared on reload.
 
@@ -14,19 +14,23 @@ The [technical reference](https://evanprogramming.github.io/falcon-v2-assembly-g
 
 For local use on macOS, open [start.command](start.command).
 
+## [Printer projects](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects)
+
+Choose Snapmaker U1 in Snapmaker Orca, Anycubic Kobra S1 or S1 Combo in Anycubic Slicer Next, or Bambu Lab P1S or P2S in Bambu Studio. Open the matching 0.4 mm 3MF as a project and re-slice. The U1 and S1 slicers reported bed exclusion area warnings and support calculation messages on the D build. Verify boundaries, material assignments and support previews before printing. These are slicer checks only.
+
 ## Fixed gear for the existing B P1S 65C r2 aircraft
 
-[English mounting guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m1#gear) · [简体中文安装指南](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN&rev=m1#gear)
+[English mounting guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m2#gear) · [简体中文安装指南](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN&rev=m2#gear)
 
 **Unpowered fit check only.** Support the aircraft independently, remove the propellers and disconnect the battery. The 1.75 mm pins can slip through their 2.14 mm clip holes. Keep weight off the wheels. No rolling, powered steering, taxiing or flight. The DU-BRO 957 set screw requires compatible threadlocker. Do not substitute 416.
 
-Keep the B shells and the existing D shopping list. Leave the carbon intact. For a new E2 set, open the [four-plate project](assets/files/Falcon_E2_fixed_P1S.3mf) and start with plate 1. For a previously printed E set, use the [carrier alone](assets/files/Falcon_E2_carrier_P1S.3mf). The [offline kit](assets/files/Falcon_E2_fixed_gear.zip) includes both projects, the gear CAD and the bilingual guide.
+Keep the B shells and the existing D shopping list. Leave the carbon intact. For a new E2 set, open the [four-plate project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects) and start with plate 1. For a previously printed E set, use the [carrier alone](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects). The [offline kit](assets/files/Falcon_E2_all_printers.zip) includes both projects for all four printers, the gear CAD and the bilingual guide.
 
 ## D airframe reference
 
-For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E2 gear project](assets/files/Falcon_E2_fixed_P1S.3mf) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E2_fixed_gear.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
+For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E2 gear project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E2_all_printers.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
 
-1. Open the mount kit for [P1S](assets/files/Falcon_mounts_P1S.3mf) or [P2S](assets/files/Falcon_mounts_P2S.3mf), or use the [STL bundle](assets/files/Falcon_V2_mounts_13mm.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
+1. Open the [mount kit for your printer](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects), or use the [STL bundle](assets/files/Falcon_mounts_all_printers.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
 2. Use plate 1 to print gauge 00 in PETG HF. Check both unpowered motors with props removed. Never put the screws through the thin gauge. Check four M3 holes spaced 19 mm across both opposite pairs, a rotating diameter up to 13 mm and maximum projection of 12.3 mm towards the wing.
 3. If both motors pass and the mounts are needed, use plate 2 for right 35 and left 36. Verify screw length, head clearance, load, heat and vibration on the actual assembly. The CAD contains the mounts but omits the motors. This is a prototype.
 
@@ -36,7 +40,7 @@ Individual STL files in millimetres · [00 gauge](assets/files/00_motor_fit_gaug
 
 ### Full projects
 
-Choose [P1S](assets/files/Falcon_V2_P1S_base.3mf) or [P2S](assets/files/Falcon_V2_P2S_base.3mf) for a new aircraft. Each project includes the same gauge and mounts as the standalone kit. The two routes overlap.
+Choose the [matching D project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=m2#slicer-projects) for a new aircraft. Each project includes the same gauge and mounts as the standalone kit. The two routes overlap.
 
 | Full D plate | Part IDs | Contents |
 | --- | --- | --- |
@@ -46,7 +50,7 @@ Choose [P1S](assets/files/Falcon_V2_P1S_base.3mf) or [P2S](assets/files/Falcon_V
 | 17 | 41 | Fixed gimbal receiver in place of fuse4 |
 | 18–20 | 42–51 | Ten gimbal head pieces |
 
-In older guided B projects, part 41 on plate 16 was the gear servo cradle. Omit that cradle. B parts 42–52 map to D parts 41–51. The [parts CSV](assets/files/Falcon_V2_D_print_list.csv) uses Revision D IDs. The [plate CSV](assets/files/Falcon_V2_D_plates.csv) contains full plate time and filament estimates for both printers.
+In older guided B projects, part 41 on plate 16 was the gear servo cradle. Omit that cradle. B parts 42–52 map to D parts 41–51. The [parts CSV](assets/files/Falcon_V2_D_print_list.csv) uses Revision D IDs. The [plate CSV](assets/files/Falcon_V2_D_plates_all.csv) contains full plate time and filament estimates for both printers.
 
 
 ## Share it
@@ -81,7 +85,7 @@ All guide assets are self-hosted. Leave the local server running while using the
 | Gimbal | 8 steps — dock, yaw fork, pitch drum, idler, RGB, thermal, IMU/loom, cowl and bench test |
 | Gear | 7 steps — printed cuffs and locks, hollow frames, axles/wheels, tailwheel, steering servo, final checks |
 | Finish | 5 steps — propulsion/wiring, controls, gimbal bench test, weigh-in calculator, supported fit check |
-| Files | CAD, manuals, BOM CSVs, print list, and full P1S and P2S projects and mount kits |
+| Files | CAD, manuals, BOM CSVs, print list, and full U1, S1, P1S and P2S projects and mount kits |
 
 The optional D print inventory is saved in this browser. Assembly chapters can be read in order or opened directly.
 
