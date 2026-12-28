@@ -1,5 +1,6 @@
-import {zh, refUrl} from './locale.js';
-import {stageText, taskText} from './zh-stages.js';
+import {savedSteps} from './locale.js?rev=e1';
+import {zh, refUrl} from './locale.js?rev=e1';
+import {stageText, taskText} from './zh-stages.js?rev=e1';
 
 // IDs stay aligned with the full reference so either view can update the same checklist.
 const task = (id, title, action, drawing, question, words, ...notes) => ({
@@ -9,17 +10,17 @@ const task = (id, title, action, drawing, question, words, ...notes) => ({
 export const stages = [
   {
     id: 'prepare', label: 'Bench setup', title: 'Set up the bench',
-    image: 'hero.png', caption: 'Falcon V2 · fixed wheels and dual-camera gimbal',
+    image: 'retrofit/installed.png', caption: 'Falcon V2 · fixed wheels and dual-camera gimbal',
     kit: 'Calipers, drivers, a flat board, clamps and labelled parts trays.',
     check: 'Both propellers are off, the battery is disconnected and every paired part is labelled.',
     tasks: [
-      task('p2', 'Disconnect power', 'Remove both propellers and unplug the flight battery. Lay out tools on a flat, clear bench.', 'stills/stance.png',
+      task('p2', 'Disconnect power', 'Remove both propellers and unplug the flight battery. Lay out tools on a flat, clear bench.', 'retrofit/profile.png',
         'Which tools do I need?', 'prepare start begin bench tool safety unplug disconnect propeller equipment',
         'Gather calipers, hex and Phillips drivers, an 8 mm wrench, files, tweezers, clamps, masking tape, a multimeter and a scale.',
-        'Separate carbon cutting from the electronics. Use appropriate dust extraction, eye protection and respiratory protection. Prepare adhesive samples before bonding any load-bearing parts.'),
+        'Keep the landing gear carbon stock intact. Wing and tail spars are separate airframe parts. Check finished lengths before assembly. Test shell adhesives on scrap.'),
       task('a1', 'Sort the parts by side', 'Face forward as the pilot would. Put source parts on the right and mirror parts on the left. Clear brims and supports.', 'stills/airframe-exploded.png',
         'Which side is the mirror part?', 'source mirror side pilot left right sort parts shells print pairing',
-        'Sort shells 01–34, mounts 35–36, covers 37–40 and fixed receiver 41. Set aside 42–51 for the detachable gimbal. Gauge 00 stays on the bench.',
+        'Use D numbering for the build list. On B P1S 65C r2, omit old B 41 and keep B 42 as D 41. B 42–52 correspond to D 41–51. Inspect B 35–36 separately. Gauge 00 stays on the bench.',
         'Pass a rod through every spar bore and hinge before closing any shell. Check both sets of bay covers, which are absent from the installed CAD model.'),
       task('a2', 'Fit the threaded inserts', 'Install the M3 inserts in the nose, tail, payload bay and hatches. Test every removable joint before using glue.', 'airframe/fig-a-spine.png',
         'Which joints stay removable?', 'insert bolt threaded removable hatch nose payload swappable screw M3',
@@ -88,45 +89,74 @@ export const stages = [
     ]
   },
   {
-    id: 'gear', label: 'Main wheels', title: 'Fit the main wheels',
-    image: 'gear/main.png', caption: 'Two carbon V-frames · fixed main landing gear',
-    kit: 'Carbon stock, tested structural epoxy, 80 mm wheels, uncut pins, washers and collars.',
-    check: 'Let the structural epoxy cure fully. Both wheels must turn freely and the pins and frame joints must stay fixed.',
+    id: 'gear', label: 'Main wheels', title: 'Fit the printed main gear',
+    image: 'retrofit/main.png', caption: 'E retrofit · 262 mm track · two 80 mm wheels',
+    kit: 'Use the B shells, ABS, plain PETG filament, wheels, two uncut 50 mm pins, four washers and four collars. Print plate 1 first.',
+    check: 'Dry fit only. Keep the aircraft supported and unplugged. Stop for loose locks, sliding cuffs, shell dents or wheels that bind.',
     tasks: [
-      task('d1', 'Check the pattern and cut carbon', 'Print page 6 on A4 at 100%. Verify the 100 mm scale and 128 mm pad spacing. Cut matched left and right parts.', 'gear/profile.png',
-        'What lengths do I cut?', 'cut lengths angle pattern print A4 paper carbon kit stock frame leg front rear blank size template',
-        'Only the carbon stock needs cutting. Use the cut list and allow for saw loss. Front legs are 251.62 mm at 3.42° off square. Rear legs are 284.22 mm at 27.90°. Both ends of each leg are parallel.',
-        'Measure along the tube axis between cut centres. Start with at least 252.11 mm front and 288.46 mm rear plus saw loss. Use dust extraction and protective equipment.'),
-      task('d2', 'Build the two V-frames', 'Test the epoxy on scrap first. Bond the pads, legs, webs and crosspieces on the pattern. Align the axle bores after curing.', 'gear/main.png',
-        'Can I use 416 instead of epoxy?', 'glue epoxy dp490 416 adhesive AB cyanoacrylate CA carbon gear bond frame pad crosspiece web',
-        'Keep 416 off structural gear joints. LOCTITE 416 is rated for 0.15 mm gaps. The main pad gaps in CAD are 0.25–1.64 mm. Evaluate toughened two-part epoxy such as DP490 on the actual materials and gaps.',
-        'Bond each leg to its inner upper pad. Fit a 36 mm web on each side at the foot, grain down the leg, and add the 24 mm crosspieces with grain fore and aft.',
-        'Cure per the adhesive maker. Hold the sides at 10.5° outward splay and bore the assembled carbon cheeks to Ø8.4 mm on the common axle axis.'),
-      task('d3', 'Bond to the fixed fuselage', 'Put the front pads on fuse2 and the rear pads on fuse3. Hold 128 mm centre spacing and 10.5° outward splay.', 'gear/mount.png',
-        'Where do the four pads attach?', 'fuse2 fuse3 gear pad spacing mount gap frame fuselage 128 splay',
-        'Place front pads at Y −25 mm on fuse2 and rear pads at Y +103 mm on fuse3. The 36 mm dimension runs fore and aft. Keep the payload bay and hatches clear. Do not drill the fuselage.',
-        'Measure actual gaps and test representative bonds and skin strength. Keep a fixture in place until full cure. Stop if the printed shell peels or flexes excessively.'),
-      task('d4', 'Install the axle and wheels', 'Bond the beam, liners and embedded pin ends. Keep the exposed axles dry. Fit washer → wheel → washer → collar.', 'gear/axle.png',
-        'How far do the steel pins go in?', 'axle steel pin dowel liner wheel washer collar grip length free play end float crossbeam 19 31',
-        'Centre the 264 mm beam through both frames and bond it to the carbon cheeks. Bond a 24 mm liner flush at each end. Bond 19 mm of each uncut Ø4 × 50 mm pin inside its liner. Leave 31 mm exposed and clean.',
-        'Fit an M4 washer, an 80 mm EVA wheel, a second washer and a 4.1 mm bore collar. Aim for about 0.4 mm total end float. Verify the actual hub width. Both grub screws must engage the full shaft.')
+      task("d1",
+        "Start with plate 1",
+        "Print the three fit gauges and one slide lock. Keep all carbon stock intact. Use the separate Falcon_E_P1S.3mf project.",
+        "retrofit/main.png",
+        "Do I have to cut carbon or reprint the fuselage?",
+        "carbon cut print p1s 65c retrofit gauge weight 957 material abs carbon fiber",
+        "On the B P1S 65C r2 build, keep 03 fuse2, 07 canopy2 and 21 tail2. Leave off the old retract assembly and B part 41. Keep B part 42 for the gimbal. Remove both props and unplug the battery.",
+        "Check your two 80 mm wheels, uncut Ø4 × 50 mm pins, four M4 washers and all four collars. Measure the actual hub width, collar widths, screw reach and kit before continuing.",
+        "Open as a project at 100% with a 0.4 mm nozzle. Check the ABS spool and plate limits against the saved B 65 °C profile. Try the two holes with the actual axle and plain 1.75 mm filament. Slide the C-lock onto the test ears. It must capture both lips. Check the DU-BRO bracket against the 40 mm pitch gauge. Stop if anything binds or rocks. Do not enlarge the holes or force the hardware.",
+        "Keep the lock. The three gauges stay on the bench. Check the actual servo with its ears and lead against the carrier before installation."),
+      task("d2",
+        "Print the frames and check the locks",
+        "Plate 2 is the front frame. Plate 3 has the rear frame with an integral tie. Plate 4 supplies the caps, tail parts and five remaining locks.",
+        "retrofit/lock.png",
+        "Does this gear need epoxy or 416 glue?",
+        "adhesive glue epoxy ab 416 dp490 lock clamp retaining pin material",
+        "No structural glue is specified. Printed cuffs, slide locks, pins and collars locate the gear. Never fill a loose joint with 416 or use it as threadlocker. Keep glue away from axles, steering, shell and sliding surfaces.",
+        "Use the saved flat orientations. Inspect all hollow legs, bridge roofs, bores, clasp lips and the thin lower tie. Reject warp, broken walls, layer splits or sag into a hole. The complete set uses 14 installed prints.",
+        "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."),
+      task("d3",
+        "Close the two main cuffs",
+        "Fit the smaller front hoop and the larger rear hoop around fuse2. The rear frame has the cross tie. Fit the matching upper arcs and four C-locks.",
+        "retrofit/mount.png",
+        "Where do the front and rear frames sit?",
+        "frame hoop saddle cuff shell fit cap front rear 03 canopy",
+        "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward.",
+        "Offer both frames from below. Set the matching arcs over the shell and slide each C-lock along both lips until the holes line up. Seat the 7 mm stops. Check canopy seams and wiring. No cutting or drilling of the shell.",
+        "The hoops are clearance models. Check both for sliding, rotation, lifting and local shell crushing. If the real fit needs a shim or extra force, stop for a corrected fit. Support the aircraft until both axles are installed and the assembly has been checked."),
+      task("d4",
+        "Trap each uncut pin between two collars",
+        "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free.",
+        "retrofit/axle.png",
+        "How do the 50 mm axles stay in?",
+        "axle pin steel washer collar stack hub tire wheel EVA float",
+        "Use both collars per wheel from the four-pack. Put the rear frame eye inboard of the front eye. The Ø4.34 mm printed holes are nominal. Pass each Ø4 × 50 pin through the aligned holes. Keep both ends full length.",
+        "The model allows two 5.5 mm collars, 12.5 mm between the inner collar and first washer, two 0.8 mm washers, a 22 mm hub and 0.4 mm total wheel float. This leaves 2.5 mm combined end margin. Check actual dimensions, including screw positions.",
+        "Secure both screws on each collar per its maker. Verify free rotation, constant toe and no axle migration, side play at the frame, binding or tire rub. Do not roll with two collars total.")
     ]
   },
   {
     id: 'tailwheel', label: 'Tailwheel', title: 'Connect the tailwheel',
-    image: 'gear/tail.png', caption: 'Tailwheel mount · under tail2',
-    kit: 'Carbon strips and posts, DU-BRO 957, ES08MA II servo, double horn, extension and two springs.',
-    check: 'With the propellers off, a right turn command steers the nose right. Steering returns to centre without binding.',
+    image: 'retrofit/tail.png', caption: 'E retrofit · printed carrier under tail2',
+    kit: 'Printed cuff, key, carrier, locks and pins. Reuse the DU-BRO 957, ES08MA II, double horn, extension and springs.',
+    check: 'The 957 arm screw requires threadlocker. With only 416, stop at an unpowered dry fit. Do not load or roll the aircraft.',
     tasks: [
-      task('d5', 'Build the tail support', 'Trial-fit the actual bracket and nuts first. Bond the lower strips together and both ends of all four posts. Bond the upper strip to tail2.', 'gear/tail.png',
-        'Where do the tail posts go?', 'tail post strip bracket hole 106 upper lower laminate gap mount tail2',
-        'Centre the 106 mm upper strip beneath tail2. Place pairs of 36 mm posts at 5 and 71 mm from the front, X ±5 mm. Align the fronts of both 76 mm lower strips with the top strip.',
-        'Use the real 957 bracket to mark holes in carbon only. Check captive hardware access before closing. The upper strip contacts the shell over the central 12 mm. Test the 0.32–1.71 mm modelled gap range against the real print.'),
-      task('d6', 'Fit the bracket, servo and springs', 'Bolt on the DU-BRO 957. Centre the steering servo and connect both springs with equal light tension. Check travel before fixing the servo.', 'gear/steering.png',
-        'How do I connect the steering springs?', 'tailwheel tail wheel steering spring horn rudder servo ES08MA DU-BRO dubro 957 bracket direction centre tension threadlocker',
-        'Follow the 957 kit sheet for the bracket, fork, wheel and steering arm set screw. Keep epoxy clear of all pivots and hardware.',
-        'Trial-fit the ES08MA II under the top strip with its output about 85 mm from the front. Connect the stock double horn to the steering arm with both kit springs. Use a factory extension sized to the route.',
-        'Direct servo steering is a prototype modification. Prove case adhesion, servo load, direction, current and full travel before bonding the fixed case surface. Keep seams and shaft free, then retest after cure.')
+      task("d5",
+        "Fit the tail cuff and carrier",
+        "Slide the carrier tongue forward through the lower cuff, seat its shoulder and insert the transverse key. Place the assembly under tail2.",
+        "retrofit/tailmount.png",
+        "Where does the printed tail support go?",
+        "tail cuff key carrier tongue tail2 clamp bracket 21",
+        "Bench-fit the kit bolts and nuts first. The carrier has two Ø3.64 mm holes at an assumed 40 mm pitch. Confirm the stock screws, nut seats, actual case and wiring all clear. A mismatch requires a revised print.",
+        "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops.",
+        "Check the key cannot back out and the carrier beds without rocking. The long tail arm must share load with the belly of tail2. Reject an unsupported lever, shell movement or a loose cuff."),
+      task("d6",
+        "Fit the 957 kit and steering servo",
+        "Use the stock kit hardware. Trial-fit the ES08MA II, double horn and springs with the propellers removed.",
+        "retrofit/steering.png",
+        "How do I retain the steering servo?",
+        "servo kit arm spring steer horn dubro 957 threadlocker",
+        "Follow the DU-BRO 957 sheet. It calls for threadlocker on the arm set screw. If you only have 416, leave the mechanism at an unpowered dry fit until the specified locking method is available. Do not substitute 416.",
+        "Offer the servo from the open side with its shaft down. The envelope is 11.5 × 23 × 24 mm before tabs and lead. Feed the 31 mm keeper through both guides from aft. Check that the cable, ears, lugs and shaft fit without force. Reject a loose keeper or an unrestrained case.",
+        "Only after retention is verified, centre the servo and fit the double horn. Attach both springs with equal light tension. Confirm a right command turns the nose right, then check centring, current and hook clearance. The ±20° model sweep is a check, not a radio setting.")
     ]
   },
   {
@@ -201,22 +231,31 @@ export const stages = [
   },
   {
     id: 'checks', label: 'Ground checks', title: 'Check the aircraft on the ground',
-    image: 'gear/profile.png', caption: 'Ground stance · loaded aircraft on level ground',
+    image: 'retrofit/profile.png', caption: 'Ground stance · loaded aircraft on level ground',
     kit: 'Scale, balance supports, a clear test area and a representative patch of short grass or firm dirt.',
     check: 'This is a prototype. Completing the checklist does not establish flight readiness. Resolve every failed check before proceeding.',
     tasks: [
-      task('f4', 'Weigh and balance the aircraft', 'Use the actual installed equipment. Check balance against the mark under the wing and record the measured mass.', 'stills/stance.png',
+      task('f4', 'Weigh and balance the aircraft', 'Use the actual installed equipment. Check balance against the mark under the wing and record the measured mass.', 'retrofit/profile.png',
         'Where should the aircraft balance?', 'centre center gravity CG mass balance limit weight scale battery',
         'Check the complete flight configuration against the 6,900 g project ceiling. Include all hardware, battery and propeller mass. Disconnect power before fitting or removing any hardware.',
         'The project calls for the measured centre of gravity within ±10 mm of the wing mark. Confirm the aircraft on the scale and remove both propellers for push tests.'),
-      task('d7', 'Check the stance and structure', 'Verify clearance under the gimbal and both camera views. Prove the gear, bonded pads and axle retention under representative loads.', 'gear/installed.png',
-        'How much ground clearance is there?', 'ground clearance stance pitch camera field obstruction pad landing gear load strength deflection tail',
-        'The model rests 9.79° nose-up. With 12 mm of tyre deflection it predicts 33.6 mm below the gimbal. Measure the real loaded clearance and check both camera views.',
-        'Use a restrained setup for the shell, pads, wheels and gear, including rearward and single-wheel loads. Stop for cracks, whitening, loose pins or any movement. A static stance alone cannot establish impact strength.'),
-      task('f5', 'Push-test on the runway', 'Remove both propellers. Push on a smooth surface first, then short grass or firm dirt. Stop for wheel drag, steering bind or nose-over.', 'gear/profile.png',
-        'What should I check before taxiing?', 'taxi roll push grass dirt runway takeoff flight safe ready test vibration thrust heat strength',
-        'Reinspect the pad bonds, legs, posts and wheel collars after each push test. Stop for tyre sink, snagging, a forward pitch or any shift in a mount.',
-        'Before powered trials, validate retention under expected thrust, torque, heat and vibration in a suitable restrained setup. Inspect for PETG creep, rubbing and loose screws. No flight approval follows from this guide.')
+      task("d7",
+        "Check the loaded stance",
+        "Measure the actual stance and verify retention before any push test. This retrofit is an unproven ground prototype.",
+        "retrofit/profile.png",
+        "What clearance and weight should I expect?",
+        "ground clearance stance camera weight load stress stability drag",
+        "The model has a 262 mm track and a 9.79° nose-up stance. With a 12 mm tire allowance it predicts 33.6 mm under the gimbal on flat ground. Confirm both camera views, propeller envelope, actual clearances and wheel alignment under load.",
+        "Estimated gear mass is 176.47 g, including 68.99 g of installed print paths. This saves 13.30 g against B but adds 0.76 g over D. Weigh the actual assembly. The narrower track reduces lateral stability.",
+        "Support the aircraft independently. Validate retention, buckling, side and rear loads, asymmetric wheel loading, fatigue and impact capacity before any powered operation. Check every lock, pin, tail key and shell for movement, whitening or cracking. The model does not establish strength."),
+      task("f5",
+        "Check rolling on the ground",
+        "Only after retention and load checks, remove both props and start with an assisted, low-speed push on smooth ground.",
+        "retrofit/profile.png",
+        "What should I check before taxiing?",
+        "push roll dirt grass taxi test",
+        "If secure, repeat on short dry grass or firm dirt. Stop for sinking, dragging, nose-over, steering bind, a moving cuff, rotating pin, loose key or any joint movement.",
+        "This is a fit and ground-test design. It has no flight clearance. Do not use a completed checklist to authorize powered taxi, takeoff or landing.")
     ]
   }
 ];
@@ -231,10 +270,10 @@ if (zh) {
 }
 
 export const tasks = stages.flatMap(s => s.tasks);
-export const progressKey = 'falcon-v2-rev-d-progress-v1';
+export const progressKey = 'falcon-v2-rev-e-progress-v1';
 export function readProgress() {
   try {
-    const ids = JSON.parse(localStorage.getItem(progressKey) || '[]');
+    const ids = JSON.parse(savedSteps() || '[]');
     return new Set(tasks.filter(t => Array.isArray(ids) && ids.includes(t.id)).map(t => t.id));
   } catch { return new Set(); }
 }

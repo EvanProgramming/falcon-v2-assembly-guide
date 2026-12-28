@@ -1,6 +1,6 @@
-import {pick, homeUrl} from './locale.js';
-import { stages, tasks } from './stages.js';
-import { answer } from './guide-answers.js';
+import {pick, homeUrl} from './locale.js?rev=e1';
+import { stages, tasks } from './stages.js?rev=e1';
+import { answer } from './guide-answers.js?rev=e1';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';
@@ -44,7 +44,7 @@ function begin() {
   message(pick('I can look up the Falcon V2 build notes and show the matching drawings. What are you working on?','我可以帮你查找 Falcon V2 的装配说明和对应图纸。你正在安装哪个零件？'));
   const questions=context.tasks.map(t=>t.question);
   if(focusTask) questions.sort((a,b)=>Number(b===focusTask.question)-Number(a===focusTask.question));
-  if(context.id==='prepare') questions.push(pick('How do I assemble the gimbal?','云台怎么组装？'), pick('Can I use 416 instead of epoxy?','416 胶能代替环氧胶吗？'));
+  if(context.id==='prepare') questions.push(pick('How do I assemble the gimbal?','云台怎么组装？'), pick('Can I use 416 on the gear?','起落架能用 416 胶吗？'));
   prompts(questions);
   body.scrollTop=0;
 }

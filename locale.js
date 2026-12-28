@@ -19,7 +19,7 @@ export const refUrl = 'reference.html' + query;
 
 function translatePage() {
   document.documentElement.lang = language;
-  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D 版装配技术手册' : 'Falcon V2 · 装配指南';
+  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D + E 版装配技术手册' : 'Falcon V2 · 装配指南';
   // Only fixed translations from the site's markup contain HTML.
   for (const el of document.querySelectorAll('[data-zh-html]')) el.innerHTML = el.dataset.zhHtml;
   for (const el of document.querySelectorAll('[data-zh-text]')) {
@@ -73,4 +73,12 @@ function configureLinks() {
 if (typeof document !== 'undefined') {
   if (zh) translatePage();
   configureLinks();
+}
+
+// Preserve unrelated work from the previous build. Recheck steering, mass and rolling.
+export function savedSteps() {
+  const saved = localStorage.getItem('falcon-v2-rev-e-progress-v1');
+  if (saved !== null) return saved;
+  const old = JSON.parse(localStorage.getItem('falcon-v2-rev-d-progress-v1') || '[]');
+  return JSON.stringify(Array.isArray(old) ? old.filter(id => !/^(d[1-7]|f[245])$/.test(id)) : []);
 }

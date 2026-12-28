@@ -1,6 +1,6 @@
-import {zh} from './locale.js';
-import {answerChinese} from './zh-answers.js';
-import { stages, tasks, readProgress } from './stages.js';
+import {zh} from './locale.js?rev=e1';
+import {answerChinese} from './zh-answers.js?rev=e1';
+import { stages, tasks, readProgress } from './stages.js?rev=e1';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -23,10 +23,12 @@ const idsFor = stage => stage.tasks.map(t=>t.id);
 const groupFor = id => stages.find(s=>idsFor(s).includes(id));
 const one = (id, text) => ({id, text, links:[id]});
 const rules = [
-  [/\b(416|dp490|epoxy|ab glue|structural adhesive)\b/, 'd2', 'Use tested two-part structural epoxy for the load-bearing gear joints. Keep 416 off those joints. The main pad gaps exceed the 0.15 mm gap fill listed for LOCTITE 416. Test DP490 or an equivalent on the actual materials and gaps.'],
+  [/\b(416|dp490|epoxy|threadlock\w*|ab glue|structural adhesive)\b/, 'd2', task('d2').notes[0]+' '+task('d6').notes[0]],
+  [/(gear.*(weigh|mass|lighter)|(weight|mass|heavy).*gear)/, 'd7', task('d7').notes[1]],
+  [/(carbon|cut|65c|retrofit|p1s).*(wheel|gear)|gear.*(cut|carbon|65c|p1s)|cut.*carbon|carbon.*cut/, 'd1', task('d1').action+' '+task('d1').notes[0]],
   [/\b(torque settings?|nm|n m|tightening torque|how tight|torque values?)\b/,'a3','The guide has no approved screw torque values. Identify the exact motor and fastener and use the manufacturer’s limits. Stop if the permitted thread depth or torque is uncertain.'],
   [/\b(t65535|ams|p2s warning)\b/,'p1','The P2S slicer flagged T65535 in the AMS unload sequence. Verify the official preset, firmware and end sequence. Resolve the warning before printing.'],
-  [/\b(gear|wheel|tailwheel)\b.*\b(print\w*|plastic|printed|stl)\b|\b(print\w*|stl)\b.*\b(gear|wheel|tailwheel)\b/,'d1','Revision D uses stock wheels, pins and collars with cut carbon. There are no 3D-printed gear parts. Print page 6 of the gear PDF on A4 at 100% and verify both scale marks.'],
+  [/\b(gear|wheel|tailwheel)\b.*\b(print\w*|plastic|printed|stl)\b|\b(print\w*|stl)\b.*\b(gear|wheel|tailwheel)\b/,'d1',task('d1').action+' '+task('d2').action],
   [/\b(plate|part|id)\s*41\b|servo cradle/,'a6','Keep part 41, the fixed gimbal receiver on plate 17 of the full D project. Omit the old B servo cradle, which used B part ID 41 on plate 16.'],
   [/\b(plate 1[56]|reprint|slicer|petg|print settings?|infill|wall loops?|mount kit|what do i (need to )?print)\b/,'p1','Use gauge 00 first. In the mount kit use plate 1 for the gauge and plate 2 for both mounts. In the full D project use plates 15 and 16. Print the gauge and mounts in dry PETG HF at 100%, 0.20 mm layers, 5 walls, 6 top and bottom layers and 50% Gyroid. Keep supports off.'],
   [/\b(yaw|pitch)\b.*\b(stop|pin)\b|\bstop pin\b/,'g3','The yaw stop is a Ø3 × 6 mm pin in the cartridge, projecting 3.4 mm below its face. The pitch stop is Ø2 × 6 mm in the fork, projecting 2.7 mm inboard. Verify engagement and clearance by hand before power.'],
@@ -51,7 +53,8 @@ export function answer(question, stage, last=null) {
   const context=last ? groupFor(last) : stage;
   const prior=last && task(last);
   const exact=tasks.find(t=>q===normal(t.question) || q===t.id || q==='step '+t.id);
-  if(exact) return one(exact.id,exact.notes.join('\n\n'));
+  if(exact?.id==='d2') return one('d2',exact.notes[0]+' '+task('d6').notes[0]);
+  if(exact) return one(exact.id,[exact.action,...exact.notes].join('\n\n'));
   if(/^(hi|hello|hey|help|start|how do i start|where do i start|what do i do|what should i do here)$/.test(q)) return overview(stage);
   if(/^(next|what next|what s next|what is next|what comes next|then what|what do i do next)$/.test(q)) {
     const next=last ? tasks[tasks.indexOf(prior)+1] : stage.tasks.find(t=>!readProgress().has(t.id)) || stages[stages.indexOf(stage)+1]?.tasks[0];
@@ -59,15 +62,17 @@ export function answer(question, stage, last=null) {
   }
   if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
     return {text:context.kit,links:idsFor(context)};
+  if ((['gear','tailwheel'].includes(context?.id) || /landing gear|wheel/.test(q)) && /infill|filament|petg|material|settings|wall loops/.test(q))
+    return {text:'E uses a separate P1S ABS project at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
   for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
   if(/mount (the )?gimbal|attach (the )?gimbal|gimbal (mount|dock|attach)|remove (the )?gimbal/.test(q)) return one('g1',task('g1').notes.join('\n\n'));
   if(/\b(gimbal|gimble)\b/.test(q) && !/screw|bolt|glue|power|rub|bind|volt|camera|wire|cable|dock|motor|pin|stop|clearance|imu|idler|yaw|pitch|heat|vibrat|usb|current|receiver|mount/.test(q))
     return {text:'Start with the receiver and cartridge, then install the yaw motor, pitch drum and idler. Fit the cameras and route the leads before closing the cowl. Check both axes unpowered before the bench test.',links:['g1','g2','g3','g4','g5','g6','g7','g8']};
   if(/(adhesive|bond|glue)/.test(q) && !/dowel|gimbal|wing|hinge|shell|spar|nose|motor|receiver|canopy|tail post/.test(q))
-    return {text:'Use tested structural epoxy on gear pads, carbon joints, axle cheeks, liners, embedded pin ends and the tail support. Keep moving parts and exposed pins dry. Use tested medium CA only on close-fitting shell seams. Test PETG joints separately.',links:['d2','d3','d4','d5','d6']};
+    return {text:task('d2').notes[0]+' '+task('d6').notes[0],links:['d2','d6']};
   if(/gimbal (motor|screw|bolt)|gimbal.*fastener/.test(q) && !/pitch|yaw/.test(q)) return {text:'Each GB2208 stator uses four M3×10 screws and 5 mm sleeves. The yaw bell takes four M2×10 and the pitch bell four M2×4. Verify permitted motor thread insertion before tightening.',links:['g2','g3']};
   if(/(how to|how do i|assemble|build|install|what is|^)( the)? landing gear|^gear$/.test(q) && !/print|screw|height|pad|attach|wheel|clearance/.test(q))
-    return {text:'Check the paper pattern, cut the carbon, build both V-frames and bond the four pads to the fixed fuselage. Fit the main axle and wheels, then the tail support and steering. Validate the bonds and load capacity before ground trials.',links:['d1','d2','d3','d4','d5','d6','d7']};
+    return {text:task('d1').action+' '+task('d3').action+' '+task('d6').notes[0],links:['d1','d2','d3','d4','d5','d6','d7']};
   if(/^(gimbal|gimble) camera|^camera(s)?$|camera assembly|install (both |the )?cameras/.test(q)) return overview(stages[7]);
   if(/^(gimbal )?(guide|parts|tools|materials|supplies|hardware)$/.test(q)) return {text:context.kit,links:idsFor(context)};
   const key=tokens(q);

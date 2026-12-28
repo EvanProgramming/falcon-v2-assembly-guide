@@ -1,6 +1,6 @@
-import {pick, query, refUrl} from './locale.js';
-import { stages, tasks, progressKey, readProgress, referenceLink } from './stages.js';
-import { ask } from './ask.js';
+import {pick, query, refUrl} from './locale.js?rev=e1';
+import { stages, tasks, progressKey, readProgress, referenceLink } from './stages.js?rev=e1';
+import { ask } from './ask.js?rev=e1';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -31,8 +31,8 @@ const resources = [
   [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf'],[pick('Mount files','电机座文件'),'slicer-projects']],
   [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
-  [[pick('A4 pattern · p. 6','A4 样板 · 第 6 页'),'Falcon_D_wheels.pdf#page=6'],[pick('Cut list','下料表'),'Falcon_D_gear_cuts.csv'],[pick('Bonding guide','粘接指南'),'adhesive']],
-  [[pick('Tailwheel detail','尾轮详图'),'step-d6'],[pick('Gear parts','起落架零件'),'Falcon_D_gear_BOM.csv']],
+  [[pick('P1S · 4 plates','P1S · 4 盘'),'Falcon_E_P1S.3mf'],[pick('STL + STEP kit','整套文件'),'Falcon_E_kit.zip'],[pick('Parts list','物料清单'),'Falcon_E_BOM.csv']],
+  [[pick('Tailwheel detail','尾轮详图'),'step-d6'],[pick('Gear parts','起落架零件'),'Falcon_E_BOM.csv']],
   [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
   [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],
@@ -172,7 +172,7 @@ function review() {
     '<p>' + pick('Completing this guide does not certify the aircraft for flight.','完成本指南并不代表飞机已获准飞行。') + '</p>');
 }
 function printList() {
-  $('#paper').innerHTML = '<h1>' + pick('Falcon V2 · Revision D assembly checklist','Falcon V2 · D 版装配清单') + '</h1>' + stages.map((s,i) =>
+  $('#paper').innerHTML = '<h1>' + pick('Falcon V2 · D + E assembly checklist','Falcon V2 · D + E 版装配清单') + '</h1>' + stages.map((s,i) =>
     '<article><h2>' + pad(i+1) + ' / ' + s.label + '</h2>' + s.tasks.map(t => '<p>' + (done.has(t.id)?'☑':'☐') +
       ' <b>' + t.title + pick('.','。') + '</b> ' + t.action + '</p>').join('') + '<p class="hold">' + pick('Check · ','检查 · ') + s.check + '</p></article>').join('');
 }

@@ -1,7 +1,8 @@
-import {zh, pick} from './locale.js';
-import './zh-reference.js';
-import {chinesePart, plateTitles} from './zh-parts.js';
-import { createViewer } from './viewer.js?rev=bi1';
+import {savedSteps} from './locale.js?rev=e1';
+import {zh, pick} from './locale.js?rev=e1';
+import './zh-reference.js?rev=e1';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=e1';
+import { createViewer } from './viewer.js?rev=e1';
 import { PRINT_PARTS, PLATES } from './data.js?rev=d13';
 
 /* ==========================================================================
@@ -19,7 +20,7 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
    Build progress (31 steps, saved locally)
    ========================================================================== */
 
-const STORAGE_KEY = 'falcon-v2-rev-d-progress-v1';
+const STORAGE_KEY = 'falcon-v2-rev-e-progress-v1';
 const TOTAL_STEPS = 31;
 const CHAPTER_STEPS = {
   prepare: ['p1', 'p2'],
@@ -34,7 +35,7 @@ const stepById = new Map(stepInputs.map(input => [input.dataset.step, input]));
 
 function readSavedSteps() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = savedSteps();
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -285,7 +286,7 @@ function initPrintTable() {
    Weigh-in calculator
    ========================================================================== */
 
-const MASS_DEFAULTS = { airframe: 6218.11, gear: 175.71 };
+const MASS_DEFAULTS = { airframe: 6218.11, gear: 176.47 };
 const MASS_CEILING = 6900; // grams, ready to fly
 const MASS_REFERENCE = MASS_DEFAULTS.airframe + MASS_DEFAULTS.gear;
 const massFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

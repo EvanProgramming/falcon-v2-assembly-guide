@@ -1,13 +1,13 @@
-import {pick, zh} from './locale.js';
-import {chinesePart} from './zh-parts.js';
+import {pick, zh} from './locale.js?rev=e1';
+import {chinesePart} from './zh-parts.js?rev=e1';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
 const GROUP_LABELS = [pick('Airframe','机体'), pick('Dual camera gimbal','双摄云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
 const GROUP_SHORT = [pick('Airframe','机体'), pick('Gimbal','云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
 const GROUP_COLORS = ['#9fb3c1', '#f2642a', '#0b8a86', '#e7a43a'];
-const GROUP_COUNTS = [37, 111, 31, 21];
-const MODEL_URL = './assets/models/Falcon_V2_D.glb?rev=d13';
+const GROUP_COUNTS = [37, 111, 26, 23];
+const MODEL_URL = './assets/models/Falcon_E.glb';
 
 const VIEWS = {
   all:        { label: pick('Complete','整机'),  eye: [1.22, 0.55, 1.0],  target: [0, 0.20, 0.055],  w: 1.95, h: 1.04, groups: [1, 1, 1, 1] },
@@ -30,14 +30,12 @@ const VIEWS = {
 };
 
 // ---------------------------------------------------------------------------
-// Human-friendly names for the 200 CAD parts
+// Human-friendly names for the 197 CAD parts
 // ---------------------------------------------------------------------------
 const PART_INFO = {
   // Airframe
   nose_blank: ['Nose blank', 'Swappable nose cone. Secured with M3 threaded inserts and countersunk bolts, or bonded if you do not need to swap it.'],
   fuse1: ['Fuse 1 — forward fuselage', 'Forward printed shell. Joins the nose and carries the front wing sleeves.'],
-  fuse2: ['Fuse 2 — centre fuselage', 'Centre shell under the wing. The main gear upper pads bond to this fixed section.'],
-  fuse3: ['Fuse 3 — aft fuselage', 'Aft main shell ahead of the gimbal receiver. The rear main-gear pads bond here.'],
   payload_bay_blank: ['Payload bay blank', 'Removable belly bay. Use it for the battery, flight controller and avionics.'],
   canopy1: ['Canopy 1 — front', 'Front half of the two-piece canopy.'],
   canopy2: ['Canopy 2 — rear', 'Rear half of the two-piece canopy.'],
@@ -67,7 +65,6 @@ const PART_INFO = {
   elevator_source: ['Elevator, right', 'Right elevator half. Hinges on a 3 mm rod.'],
   elevator_mirror: ['Elevator, left', 'Left elevator half. Hinges on a 3 mm rod.'],
   tail1: ['Tail 1 — rear boom', 'Aft fuselage between the gimbal receiver and the tail cone.'],
-  tail2: ['Tail 2 — tail cone', 'Final tail shell. The tailwheel upper strip mounts underneath it.'],
   motor_mount_source: ['Motor mount 35, right', 'PETG HF · Ø13.8 mm through-bore. Four fixed M3 holes, 19 mm across both opposite pairs. Check gauge 00 and actual motor clearance before bonding.'],
   motor_mount_mirror: ['Motor mount 36, left', 'PETG HF · Ø13.8 mm through-bore. Four fixed M3 holes, 19 mm across both opposite pairs. Check gauge 00 and actual motor clearance before bonding.'],
   high_resolution_receiver: ['Gimbal receiver — fuse4 station', 'Fixed PETG fuselage section that replaces fuse4. The gimbal head docks into it from below.'],
@@ -100,28 +97,41 @@ const PART_INFO = {
   receiver_dowel_D3x8_1: ['Docking dowel — Ø3×8 · 1', 'Locates the cartridge in the receiver. Bond only into the cartridge, never the receiver.'],
   receiver_dowel_D3x8_2: ['Docking dowel — Ø3×8 · 2', 'Second docking dowel. Bond only into the cartridge, never the receiver.'],
 
+  // E retrofit
+  front_cap: ["Front cap", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  front_lock_L: ["Front slide lock · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  front_lock_R: ["Front slide lock · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  front_stop_L: ["Front stop · 7 mm · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  front_stop_R: ["Front stop · 7 mm · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  rear_cap: ["Rear cap", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  rear_lock_L: ["Rear slide lock · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  rear_lock_R: ["Rear slide lock · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  rear_stop_L: ["Rear stop · 7 mm · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  rear_stop_R: ["Rear stop · 7 mm · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  tail_cap: ["Tail cap", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
+  tail_lock_L: ["Tail slide lock · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  tail_lock_R: ["Tail slide lock · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  tail_stop_L: ["Tail stop · 7 mm · L", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  tail_stop_R: ["Tail stop · 7 mm · R", "Prepare six 7 mm stops and one 31 mm keeper from ordinary unfilled 1.75 mm PETG filament. A stop passes through the gray lock into the upper lip. Push it in from outside. If it can walk out, stop. A tiny external tack of compatible 416 at the end of a snug stationary pin is optional only after a scrap test. Do not rely on glue for retention."],
+  front_frame: ["Front frame · plate 2", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  rear_frame: ["Rear frame and tie · plate 3", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  inside_collar_L: ["Inboard collar · L", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
+  inside_collar_R: ["Inboard collar · R", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
+  shaft_L: ["Steel axle · Ø4 × 50 mm · L", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
+  shaft_R: ["Steel axle · Ø4 × 50 mm · R", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
+  tail_key: ["Tail carrier key", "Slide the carrier tongue forward through the lower cuff, seat its shoulder and insert the transverse key. Place the assembly under tail2."],
+  tail_carrier: ["Tailwheel carrier", "Bench-fit the kit bolts and nuts first. The carrier has two Ø3.64 mm holes at an assumed 40 mm pitch. Confirm the stock screws, nut seats, actual case and wiring all clear. A mismatch requires a revised print."],
+  tail_cuff: ["Lower tail cuff", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
+  tail_keeper_L: ["Servo keeper · 31 mm", "Offer the servo from the open side with its shaft down. The envelope is 11.5 × 23 × 24 mm before tabs and lead. Feed the 31 mm keeper through both guides from aft. Check that the cable, ears, lugs and shaft fit without force. Reject a loose keeper or an unrestrained case."],
+  tail_957_bracket: ["DU-BRO 957 bracket", "Bench-fit the kit bolts and nuts first. The carrier has two Ø3.64 mm holes at an assumed 40 mm pitch. Confirm the stock screws, nut seats, actual case and wiring all clear. A mismatch requires a revised print."],
+  tail_ES08MA_II: ["Steering servo · ES08MA II", "Offer the servo from the open side with its shaft down. The envelope is 11.5 × 23 × 24 mm before tabs and lead. Feed the 31 mm keeper through both guides from aft. Check that the cable, ears, lugs and shaft fit without force. Reject a loose keeper or an unrestrained case."],
+  tail_output: ["Servo output", "Only after retention is verified, centre the servo and fit the double horn. Attach both springs with equal light tension. Confirm a right command turns the nose right, then check centring, current and hook clearance. The ±20° model sweep is a check, not a radio setting."],
+  tail_steer_arm: ["Steering arm", "Follow the DU-BRO 957 sheet. It calls for threadlocker on the arm set screw. If you only have 416, leave the mechanism at an unpowered dry fit until the specified locking method is available. Do not substitute 416."],
+  fuse2: ["Centre fuselage · fuse2", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  tail2: ["Tail cone · tail2", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
+  fuse3: ["Aft fuselage · fuse3", "Shell ahead of the gimbal receiver. Both main cuffs fit on fuse2."],
   // Main gear
-  cross_beam: ['Main crossbeam — 264 mm carbon tube', '8×6 mm round carbon tube. Runs across the aircraft between the two V-frames.'],
-  front_R: ['Front main leg, right', '8×8 mm square carbon leg; cut 251.62 mm with parallel ends.'],
-  front_L: ['Front main leg, left', '8×8 mm square carbon leg; cut 251.62 mm with parallel ends.'],
-  rear_R: ['Rear main leg, right', '8×8 mm square carbon leg; cut 284.22 mm with parallel ends.'],
-  rear_L: ['Rear main leg, left', '8×8 mm square carbon leg; cut 284.22 mm with parallel ends.'],
-  top_front_R: ['Front upper pad, right', '20×1 mm flat carbon strip, 36 mm long. Bonds to the fixed right fuse2 shell.'],
-  top_front_L: ['Front upper pad, left', '20×1 mm flat carbon strip, 36 mm long. Bonds to the fixed left fuse2 shell.'],
-  top_rear_R: ['Rear upper pad, right', '20×1 mm flat carbon strip, 36 mm long. Bonds to the fixed right fuse3 shell.'],
-  top_rear_L: ['Rear upper pad, left', '20×1 mm flat carbon strip, 36 mm long. Bonds to the fixed left fuse3 shell.'],
-  web_outer_R: ['Axle web, outer right', '36 mm carbon strip bonded outside the leg bottoms.'],
-  web_outer_L: ['Axle web, outer left', '36 mm carbon strip bonded outside the leg bottoms.'],
-  web_inner_R: ['Axle web, inner right', '36 mm carbon strip bonded inside the leg bottoms.'],
-  web_inner_L: ['Axle web, inner left', '36 mm carbon strip bonded inside the leg bottoms.'],
-  doubler_outer_R: ['Axle crosspiece, outer right', '24 mm carbon strip across the outside of the axle web.'],
-  doubler_outer_L: ['Axle crosspiece, outer left', '24 mm carbon strip across the outside of the axle web.'],
-  doubler_inner_R: ['Axle crosspiece, inner right', '24 mm carbon strip across the inside of the axle web.'],
-  doubler_inner_L: ['Axle crosspiece, inner left', '24 mm carbon strip across the inside of the axle web.'],
-  insert_R: ['Right pin liner — 24 mm carbon tube', '5.8×4.5 mm round tube bonded flush in the right end of the crossbeam. Takes 19 mm of the steel pin.'],
-  insert_L: ['Left pin liner — 24 mm carbon tube', '5.8×4.5 mm round tube bonded flush in the left end of the crossbeam. Takes 19 mm of the steel pin.'],
-  shaft_R: ['Right axle pin — Ø4×50 steel', 'Uncut hardened steel pin. 19 mm bonded in the liner, 31 mm exposed for the wheel stack.'],
-  shaft_L: ['Left axle pin — Ø4×50 steel', 'Uncut hardened steel pin. 19 mm bonded in the liner, 31 mm exposed for the wheel stack.'],
+
   inboard_washer_R: ['Right inboard axle washer', 'M4 steel washer (4.3×9×0.8 mm) between the frame and wheel hub.'],
   inboard_washer_L: ['Left inboard axle washer', 'M4 steel washer (4.3×9×0.8 mm) between the frame and wheel hub.'],
   outboard_washer_R: ['Right outboard axle washer', 'M4 steel washer between the wheel hub and collar.'],
@@ -134,26 +144,16 @@ const PART_INFO = {
   free_hub_L: ['Left wheel hub envelope', 'Free-spinning hub envelope shown inside the left EVA wheel.'],
 
   // Tailwheel
-  tail_seat_top: ['Tail upper strip — 106 mm carbon', '20×1 mm flat strip centred under tail2. Carries the posts and the steering servo.'],
-  tail_post_front_R: ['Tail post, front right', '36 mm of 8 mm square carbon tube, 5 mm from the strip front.'],
-  tail_post_front_L: ['Tail post, front left', '36 mm of 8 mm square carbon tube, 5 mm from the strip front.'],
-  tail_post_back_R: ['Tail post, rear right', '36 mm of 8 mm square carbon tube, 71 mm from the strip front.'],
-  tail_post_back_L: ['Tail post, rear left', '36 mm of 8 mm square carbon tube, 71 mm from the strip front.'],
-  tail_seat_lower_1: ['Tail lower strip 1 — 76 mm carbon', 'One half of the two-strip lower laminate. Align the front edge with the upper strip.'],
-  tail_seat_lower_2: ['Tail lower strip 2 — 76 mm carbon', 'Second half of the lower laminate. Bonds to strip 1.'],
+
   tail_kit_fastener_8: ['DU-BRO bracket fastener — front', 'Supplied 957 kit hardware at the front bracket station.'],
   tail_kit_fastener_48: ['DU-BRO bracket fastener — rear', 'Supplied 957 kit hardware at the rear bracket station.'],
-  tail_957_bracket: ['DU-BRO 957 tailwheel bracket', 'Stock steering bracket. Centre it on the lower strips and transfer its hole pattern to the carbon only.'],
   tail_kingpin: ['Tailwheel kingpin', 'Pivot for the stock DU-BRO steering head and fork.'],
-  tail_steer_arm: ['Tailwheel steering arm', 'Part of the stock DU-BRO 957 steering assembly.'],
   tail_spring_R: ['Steering spring, right', 'Supplied extension spring between the servo horn and steering arm.'],
   tail_spring_L: ['Steering spring, left', 'Supplied extension spring between the servo horn and steering arm.'],
   tail_fork: ['Tailwheel fork', 'Stock DU-BRO fork carrying the 41.3 mm tailwheel.'],
   tail_tire: ['Tailwheel tire — 41.3 mm', 'DU-BRO 957 semi-scale tailwheel.'],
   tail_hub: ['Tailwheel hub', 'Stock tailwheel hub.'],
   tail_wheel_pin: ['Tailwheel axle pin', 'Stock axle pin through the fork and hub.'],
-  tail_ES08MA_II: ['Steering servo — EMAX ES08MA II', 'Reused former gear servo, bonded under the upper tail strip. Commands the tailwheel through the double horn and springs.'],
-  tail_output: ['Servo output shaft', 'Drives the double horn. The provisional CAD output sits 85 mm from the strip front.'],
   tail_horn: ['Tailwheel double horn', 'Stock long double horn linked to the steering arm by the two extension springs.']
 };
 
