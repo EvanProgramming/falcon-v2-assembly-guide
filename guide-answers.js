@@ -1,6 +1,7 @@
-import {zh} from './locale.js?rev=e2';
-import {answerChinese} from './zh-answers.js?rev=e2';
-import { stages, tasks, readProgress } from './stages.js?rev=e2';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m1';
+import {zh} from './locale.js?rev=m1';
+import {answerChinese} from './zh-answers.js?rev=m1';
+import { stages, tasks } from './stages.js?rev=m1';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -35,7 +36,7 @@ const rules = [
   [/\b(12v|12 v|power|voltage|supply|usb)\b.*\b(gimbal|camera|basecam|controller|imu)\b|\b(gimbal|camera|basecam|imu)\b.*\b(12v|power|voltage|supply|usb)\b/,'f3',task('f3').notes[0]],
   [/\b(pin|dowel)\w*\b.*\b(axle|steel|wheel|liner)\b|\b(axle|steel|wheel|liner)\b.*\b(pin|dowel)/,'d4',task('d4').notes[0]],
   [/\b(pilot|left|right|mirror|source)\b.*\b(35|36|wing|mount|side|source|mirror)\b|\b(35|36|mirror|source)\b.*\b(left|right|side|mount)\b/,'a3','From the pilot’s seat, 35 is the right mount and 36 is the left. On the mount plate 35 sits on the left of the bed and 36 on the right. Label both as you lift them.'],
-  [/\b(fly|flight ready|safe to|takeoff|ready for flight)\b/,'f5','This prototype has no established flight clearance. The checklist cannot certify it. Validate the mounts under thrust, torque, heat and vibration, the gear under load, and actual balance and control function. Stop for any failed check.']
+  [/\b(fly|flight ready|safe to|takeoff|ready for flight)\b/,'f5','This prototype has no established flight clearance. Validate the mounts under thrust, torque, heat and vibration, the gear under load, and actual balance and control function. Stop for any failed check.']
 ];
 const routes = [
   [/idler|shoulder screw|locknut|shim/,'g4'],[/pitch.*(screw|bolt|motor|bell|stator)|(?:screw|bolt|motor).*pitch|626zz|retainer/,'g3'],
@@ -48,10 +49,35 @@ const routes = [
 ];
 const overview = s => ({text:s.tasks.map(t=>t.title).join(' → ')+'. '+s.check, links:idsFor(s)});
 export function answer(question, stage, last=null) {
-  if (zh) return answerChinese(question,stage,last);
+  if(zh && tasks.some(t=>t.question===question.trim())) return answerChinese(question,stage,last);
   const q=normal(question);
   const context=last ? groupFor(last) : stage;
   const prior=last && task(last);
+  const target = tasks.find(t=>new RegExp('(?:^|[^a-z0-9])'+t.id+'(?:$|[^0-9])','i').test(question));
+
+  const requested = [
+    [/gimbal|云台/i,'gimbal'],[/camera|相机/i,'cameras'],[/tailwheel|尾轮/i,'tailwheel'],
+    [/landing gear|main gear|main wheels|起落架|主轮/i,'gear'],[/motor mounts?|电机座/i,'motors'],
+    [/wings?|机翼/i,'wings'],[/fuselage|机身/i,'airframe'],[/electronics|电子设备/i,'electronics']
+  ].find(([pattern])=>pattern.test(question));
+  const chapter = target ? groupFor(target.id) : requested ? stages.find(s=>s.id===requested[1]) : context;
+  const focus = target || (!requested && prior);
+  const requestedKit = /what (parts|tools|do (i|we) need|should i gather)|哪些零件|哪些工具|需要什么|准备什么|用什么零件/i.test(question);
+  if (!target && requested && requestedKit && !/print|打印|胶|glue/i.test(question))
+    return {text:materialAnswer(chapter),links:idsFor(chapter)};
+  if (/^(what (do i|should i|do we|parts do i) (need to )?print|what needs printing|要打印什么|需要打印什么|哪些要打印|需要打印哪些零件)[？?]?$/i.test(question.trim()) || (requested && /what .*print|需要打印什么|打印哪些|要打印什么/i.test(question))) {
+    const chapters=chapter.id==='prepare' ? [stages[1],stages[4]] : [chapter];
+    return {text:chapters.map(s=>s.label+' · '+materials[s.id][2]).join('\n\n'), links:chapters.map(s=>s.tasks[0].id)};
+  }
+  if (/b\s*4[12]\b|d\s*41\b|41\s*号|42\s*号|part\s*4[12]\b/i.test(question))
+    return one('a6',task('a1').notes[0]);
+
+  if (/how long (will|does|to assemble|to build)|assembly time|hands.on time|用时|多久|装配时间|需要多长时间/i.test(question) && !/print|打印|pin|rod|cure|glue|固化/i.test(question))
+    return {text:(focus?focus.title:chapter.label)+' · '+timeFor(focus?[focus]:chapter.tasks)+'. '+timingNote,links:focus?[focus.id]:idsFor(chapter)};
+  if (/^(what (do i|do we|will i) need( for (this (step|chapter)|[a-z]\d))?|parts and tools|what should i get ready|what parts do i need)$/i.test(q) || /^(这一步|本章|这章|[a-z]\d)?(需要准备什么|需要哪些零件|要准备什么|需要什么|用什么零件)[？?]?$/i.test(question.trim())) {
+    return focus?one(focus.id,stepKit[focus.id][2]):{text:materialAnswer(chapter),links:idsFor(chapter)};
+  }
+  if (zh) return answerChinese(question,stage,last);
   const exact=tasks.find(t=>q===normal(t.question) || q===t.id || q==='step '+t.id);
   if(exact?.id==='d2') return one('d2',exact.notes[0]+' '+task('d6').notes[0]);
   if(exact) return one(exact.id,[exact.action,...exact.notes].join('\n\n'));
@@ -74,11 +100,11 @@ export function answer(question, stage, last=null) {
   }
   if(/^(hi|hello|hey|help|start|how do i start|where do i start|what do i do|what should i do here)$/.test(q)) return overview(stage);
   if(/^(next|what next|what s next|what is next|what comes next|then what|what do i do next)$/.test(q)) {
-    const next=last ? tasks[tasks.indexOf(prior)+1] : stage.tasks.find(t=>!readProgress().has(t.id)) || stages[stages.indexOf(stage)+1]?.tasks[0];
+    const next=last ? tasks[tasks.indexOf(prior)+1] : stage.tasks[0];
     return next ? one(next.id,next.title+'. '+next.action) : overview(stages.at(-1));
   }
   if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
-    return {text:context.kit,links:idsFor(context)};
+    return {text:materialAnswer(context),links:idsFor(context)};
   if ((['gear','tailwheel'].includes(context?.id) || /landing gear|wheel/.test(q)) && /infill|filament|petg|material|settings|wall loops/.test(q))
     return {text:'E2 uses a separate P1S ABS project at 100%, with a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers and 28% Gyroid. Verify the saved bed setting for your spool. '+task('d2').notes[2],links:['d1','d2']};
   for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
@@ -91,7 +117,7 @@ export function answer(question, stage, last=null) {
   if(/(how to|how do i|assemble|build|install|what is|^)( the)? landing gear|^gear$/.test(q) && !/print|screw|height|pad|attach|wheel|clearance/.test(q))
     return {text:task('d1').action+' '+task('d3').action+' '+task('d6').notes[0],links:['d1','d2','d3','d4','d5','d6','d7']};
   if(/^(gimbal|gimble) camera|^camera(s)?$|camera assembly|install (both |the )?cameras/.test(q)) return overview(stages[7]);
-  if(/^(gimbal )?(guide|parts|tools|materials|supplies|hardware)$/.test(q)) return {text:context.kit,links:idsFor(context)};
+  if(/^(gimbal )?(guide|parts|tools|materials|supplies|hardware)$/.test(q)) return {text:materialAnswer(context),links:idsFor(context)};
   const key=tokens(q);
   let pick=routes.find(([re])=>re.test(q))?.[1];
   if(!pick && prior && /^(tell me more|more|why|how|which screws|what screws|which bolts|what size|how many|what about the screws|and the screws|how long|where does it go|what order)$/.test(q)) pick=last;

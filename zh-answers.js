@@ -1,4 +1,4 @@
-import {stages, tasks, readProgress} from './stages.js?rev=e2';
+import {stages, tasks} from './stages.js?rev=m1';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
@@ -50,7 +50,7 @@ export function answerChinese(question, stage, last) {
     return details('d2','E2 版使用独立 P1S ABS 工程，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，28% 螺旋体填充。请核对线材和热床参数。'+find('d2').notes[2]);
   if (/^(下一步|然后呢|接下来|下一个|next|whatcomesnext)/.test(q)) {
     const next = last ? tasks[tasks.indexOf(find(last))+1] :
-      stage.tasks.find(t=>!readProgress().has(t.id)) || stages[stages.indexOf(stage)+1]?.tasks[0];
+      stage.tasks[0];
     return next ? details(next.id,next.title+'。'+next.action) : {text:stages.at(-1).check,links:ids(stages.at(-1))};
   }
   if (/^(你好|开始|怎么开始|帮助|这一步|怎么做|help)$/.test(q)) return overview(ids(current));

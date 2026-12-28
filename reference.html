@@ -23,12 +23,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Crect width='56' height='46' rx='10' fill='%2313283a'/%3E%3Cpath d='M6 12h44L38 21H18zM20 24h16l-8 8z' fill='%23f05a24'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?rev=e2">
+  <link rel="stylesheet" href="styles.css?rev=m1">
   <link rel="stylesheet" href="ask.css">
   <link rel="stylesheet" href="locale.css">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
-  <script type="module" src="app.js?rev=e2"></script>
-  <script type="module" src="reference-help.js?rev=e2"></script>
+  <script type="module" src="app.js?rev=m1"></script>
+  <script type="module" src="reference-help.js?rev=m1"></script>
 </head>
 <body>
   <a class="skip-link" href="#overview" data-zh-html="跳到指南正文">Skip to guide</a>
@@ -81,10 +81,6 @@
       </nav>
       <div class="topbar-actions">
         <a class="language" href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN">简体中文</a>
-        <a href="#build-map" class="progress-pill" id="progress-pill" aria-label="Build progress" data-zh-aria-label="装配进度">
-          <span class="progress-ring" id="progress-ring"><span id="progress-pct">0</span></span>
-          <span class="progress-text"><span data-zh-html="装配进度">Build progress</span><small id="progress-count" data-zh-html="0 / 31 步">0 / 31 steps</small></span>
-        </a>
         <button class="menu-btn" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-zh-aria-label="打开菜单">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
@@ -153,7 +149,7 @@
             <p class="kicker" data-zh-html="&lt;span&gt;00&lt;/span&gt; 装配总览"><span>00</span> The build map</p>
             <h2 data-zh-html="整机由三大系统组成">One aircraft. Three systems to get right.</h2>
           </div>
-          <p class="section-lead" data-zh-html="先分别组装机体、云台和起落架，再将它们装到机身上。按章节勾选已完成的步骤。">Each system stands on its own, then meets at the fuselage. Follow the chapters in order, tick steps off as you go, and the whole build stays on track.</p>
+          <p class="section-lead" data-zh-html="下方按系统查阅技术图纸。装配时请使用装配手册，按章节取出所需物料。">Use these drawings by system. Open the assembly manual for parts, tools and the order of work.</p>
         </div>
 
         <div class="system-grid">
@@ -169,7 +165,6 @@
               <li data-zh-html="&lt;b&gt;6 + 1&lt;/b&gt; 件 PETG 电机座、舱盖及固定座"><b>6 + 1</b> PETG mounts, covers &amp; receiver</li>
               <li data-zh-html="&lt;b&gt;9&lt;/b&gt; 个步骤"><b>9</b> build steps</li>
             </ul>
-            <div class="map-progress"><div class="map-bar"><i></i></div><span class="map-progress-text">0 / 9</span></div>
             <div class="system-links">
               <a href="#airframe" data-zh-text="查看本章">Open chapter<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <button type="button" class="text-link" data-inspect-part="high_resolution_receiver" data-zh-html="在三维模型中查看固定座">Inspect receiver in 3D</button>
@@ -188,7 +183,6 @@
               <li data-zh-html="&lt;b&gt;2&lt;/b&gt; 台相机共用俯仰轴"><b>2</b> cameras on one pitch axis</li>
               <li data-zh-html="&lt;b&gt;8&lt;/b&gt; 个步骤"><b>8</b> build steps</li>
             </ul>
-            <div class="map-progress"><div class="map-bar"><i></i></div><span class="map-progress-text">0 / 8</span></div>
             <div class="system-links">
               <a href="#gimbal" data-zh-text="查看本章">Open chapter<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <button type="button" class="text-link" data-inspect-part="rear_drum" data-zh-html="在三维模型中查看转筒">Inspect camera drum in 3D</button>
@@ -207,7 +201,6 @@
               <li data-zh-html="起落架预计重 &lt;b&gt;175.72 g&lt;/b&gt;"><b>175.72 g</b> estimated gear mass</li>
               <li data-zh-html="&lt;b&gt;7&lt;/b&gt; 个步骤"><b>7</b> build steps</li>
             </ul>
-            <div class="map-progress"><div class="map-bar"><i></i></div><span class="map-progress-text">0 / 7</span></div>
             <div class="system-links">
               <a href="#gear" data-zh-text="查看本章">Open chapter<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
               <button type="button" class="text-link" data-inspect-part="rear_frame" data-zh-html="在三维模型中查看后架">Inspect rear frame in 3D</button>
@@ -222,7 +215,7 @@
           </div>
           <div class="rev-copy">
             <h3 data-zh-html="已经打印了机体？">Already printed the airframe?</h3>
-            <p data-zh-html="先检查电机座。如果是旧款长圆孔电机座，先打印&lt;a href=&quot;#motor-check&quot;&gt;00 号检具&lt;/a&gt;。只有 &lt;b&gt;35 和 36 号&lt;/b&gt;的几何形状有变动。可继续使用符合要求的壳体、舱盖和云台零件。即使以前已勾选 P1、A3 和 F1，也请重新核对。">Check the motor mounts first. If you have the earlier slotted pair, start with <a href="#motor-check"><strong>fit gauge 00</strong></a>. Only parts <strong>35 and 36</strong> have new geometry. Reuse compatible shells, covers and gimbal parts. Revisit P1, A3 and F1 even if your saved checklist marks them complete.</p>
+            <p data-zh-html="B 版第 16 盘的 B41 是旧收放托架，请留在一旁。保留 B42 云台固定座（D41）。旧长圆孔电机座请先参照 P1 检查。">Leave out the old B41 cradle from B plate 16. Keep the B42 receiver (D41). Inspect slotted motor mounts at P1 before proceeding.</p>
           </div>
           <ul class="rev-list">
             <li data-zh-html="&lt;span class=&quot;tag tag-out&quot;&gt;取消&lt;/span&gt; 收放机构、滑橇和 B 版舵机托架"><span class="tag tag-out">Omit</span> Retracts, runners and B servo cradle</li>
@@ -388,10 +381,6 @@
             <h2 data-zh-html="先核对打印件，再准备工具和五金。">Print it right, gather it once.</h2>
             <p class="section-lead" data-zh-html="更换电机座可使用专用工程。制作整机请选完整工程。在&lt;a href=&quot;#print-inventory&quot;&gt;零件清单&lt;/a&gt;中勾选已有的零件。">Choose the mount kit for an upgrade or the full project for a new airframe. Use the <a href="#print-inventory">checklist</a> to track the parts you already have.</p>
           </div>
-          <div class="chapter-progress" data-chapter-progress="prepare">
-            <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
-            <div class="chapter-progress-row"><div class="map-bar"><i></i></div><b>0 / 2</b></div>
-          </div>
         </header>
 
         <div class="print-layout">
@@ -401,11 +390,7 @@
                 <p class="mini-kicker" data-zh-html="P1 · 打印计划">Step P1 · Print plan</p>
 <h3  data-zh-html="D 版机体和云台 · 51 个装机件和 1 个检具">D airframe and gimbal · 51 parts and one gauge</h3>
               </div>
-              <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成">
-                <input type="checkbox" class="step-input" data-step="p1">
-                <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-                <span class="check-text" data-zh-html="标为完成">Mark done</span>
-              </label>
+
             </div>
 <p class="body-copy" data-zh-html="D 版 P1S 和 P2S 机体工程各有 20 盘。00 号检具不装机。E2 版起落架另有独立的 &lt;a href=&quot;#gear&quot;&gt;P1S 工程&lt;/a&gt;，共 14 个装机件和三个检具。保留 B 版 P1S 65C r2 机身壳体。">The D airframe P1S and P2S projects contain 20 plates each. Keep gauge 00 off the aircraft. For the E2 landing gear, use the separate <a href="#gear">P1S project</a> with 14 installed prints and three gauges. Keep your B P1S 65C r2 shells.</p>
 
@@ -521,9 +506,9 @@
           </div>
         </div>
 
-        <div class="print-table-panel" id="print-inventory" aria-label="Print checklist" data-zh-aria-label="打印件清单">
+        <div class="print-table-panel" id="print-inventory" aria-label="D print inventory" data-zh-aria-label="打印件清单">
           <div class="inventory-bar">
-            <div><h3 data-zh-html="哪些零件已经备好？">What do you have on hand?</h3><p id="inventory-help" data-zh-html="核对实物后逐项打勾。零件清单和装配进度分别保存在本浏览器中。">Tick each verified part. Your print list is saved separately from assembly progress in this browser.</p></div>
+            <div><h3 data-zh-html="D 版打印件库存">D print inventory</h3><p id="inventory-help" data-zh-html="可选的库存记录仅保存在此浏览器中。B 版机体请按装配手册中的 B 编号取件。">Optional inventory saved on this device. For a B build, use the B numbers in the assembly manual.</p></div>
             <div class="inventory-count"><b id="inventory-status" aria-live="polite"></b><label data-zh-text="只看未勾选项"><input id="unchecked-only" type="checkbox"> Show unchecked only</label></div>
           </div>
           <div class="table-toolbar">
@@ -542,7 +527,7 @@
               <span class="table-count" id="print-summary" aria-live="polite" data-zh-html="已显示 52 / 52">Showing 52 of 52</span>
             </div>
           </div>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Print checklist, scrollable" data-zh-aria-label="可滚动的打印件清单">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="D print inventory, scrollable" data-zh-aria-label="可滚动的打印件清单">
             <table class="print-table">
               <thead>
                 <tr>
@@ -582,11 +567,7 @@
             <p class="mini-kicker" data-zh-html="P2 · 五金与工具">Step P2 · Hardware &amp; tools</p>
             <h3 data-zh-html="准备好装配用品">Everything within arm’s reach</h3>
           </div>
-          <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成">
-            <input type="checkbox" class="step-input" data-step="p2">
-            <span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <span class="check-text" data-zh-html="标为完成">Mark done</span>
-          </label>
+
         </div>
         <p class="body-copy kit-lead" data-zh-html="按三个组件分别准备托盘，逐项清点五金。云台使用的 M2 螺钉长度相近，务必按规格分开放置。">Three hardware groups feed three different assemblies. Open each box, count it out into a tray, and keep the gimbal screws separated by size — the M2 lengths are close enough to mix up.</p>
 
@@ -733,10 +714,6 @@
               <span class="chapter-meta" data-zh-html="9 步 · 34 件 ABS/ASA 壳体 · 6 件 PETG 电机座和舱盖、1 件固定座 · 12 根碳纤维杆">9 steps · 34 ABS/ASA shells · 6 PETG mounts &amp; covers + PETG receiver · 12 carbon rods</span>
             </div>
           </div>
-          <div class="chapter-progress" data-chapter-progress="airframe">
-            <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
-            <div class="chapter-progress-row"><div class="map-bar"><i></i></div><b>0 / 9</b></div>
-          </div>
         </header>
 
         <figure class="figure figure--wide airframe-figure">
@@ -799,7 +776,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A1</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a1"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Clean up &amp; dry-fit the printed set</h4>
               <ol class="step-numbers">
@@ -823,7 +800,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A2</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Set M3 inserts &amp; choose the swappable joints</h4>
               <ol class="step-numbers">
@@ -848,7 +825,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A3</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a3"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Prove motor clearance before bonding</h4>
               <ol class="step-numbers">
@@ -869,7 +846,7 @@
           <article class="step-row step-row--wide" id="step-a4">
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A4 · Wing spars</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <div class="step-wide-cols">
                 <h4 data-zh-html="用翼梁和支撑杆组装机翼">Build both wings around the five-rod spar set</h4>
@@ -902,7 +879,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A5</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Hang the ailerons &amp; flaps, fit the wingtip supports</h4>
               <ol class="step-numbers">
@@ -926,7 +903,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A6</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a6"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Join the fuselage spine &amp; fixed gimbal receiver</h4>
               <ol class="step-numbers">
@@ -943,7 +920,7 @@
           <article class="step-row step-row--wide" id="step-a7">
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A7 · Conventional tail</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a7"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <div class="step-wide-cols">
                 <h4 data-zh-html="安装尾翼并校正">Assemble the tail on four rods, then hang it straight</h4>
@@ -976,7 +953,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A8</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a8"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Close out the canopies, hatches &amp; payload bay</h4>
               <p data-zh-html="粘接座舱罩或盖好舱盖前，先按 &lt;a href=&quot;#step-a9&quot;&gt;A9&lt;/a&gt; 完成封闭后难以操作的布线并装好 GPS。">Complete the inaccessible wiring and GPS installation in <a href="#step-a9">A9</a> before bonding the canopy or closing the covers.</p>
@@ -994,7 +971,7 @@
           <article class="step-row step-row--wide" id="step-a9">
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step A9 · Components &amp; wiring</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="a9"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <div class="step-wide-cols">
                 <h4 data-zh-html="安装设备并布置线束">Place every component, then route the harness</h4>
@@ -1118,10 +1095,6 @@
               <span class="chapter-meta" data-zh-html="8 步 · 11 个 PETG 零件 · 2 台 GB2208 KV128">8 steps · 11 PETG parts · 2 × GB2208 KV128</span>
             </div>
           </div>
-          <div class="chapter-progress" data-chapter-progress="gimbal">
-            <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
-            <div class="chapter-progress-row"><div class="map-bar"><i></i></div><b>0 / 8</b></div>
-          </div>
         </header>
 
         <div class="gimbal-intro">
@@ -1163,7 +1136,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G1</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g1"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Receiver &amp; cartridge: make the dock</h4>
               <ol class="step-numbers">
@@ -1187,7 +1160,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G2</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Yaw motor, controller &amp; fork</h4>
               <ol class="step-numbers">
@@ -1211,7 +1184,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G3</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g3"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Pitch motor, bearing retainer &amp; drum</h4>
               <ol class="step-numbers">
@@ -1236,7 +1209,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G4</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Fit the pitch idler stack</h4>
               <ol class="step-numbers">
@@ -1260,7 +1233,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G5</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Mount the RGB camera — HBVCAM IMX678</h4>
               <ol class="step-numbers">
@@ -1284,7 +1257,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G6</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g6"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Mount the thermal camera — Raytron Tiny1-C</h4>
               <ol class="step-numbers">
@@ -1308,7 +1281,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G7</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g7"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Fit the moving IMU &amp; lay out the loom</h4>
               <ol class="step-numbers">
@@ -1332,7 +1305,7 @@
             </figure>
             <div class="step-content">
               <div class="step-top"><span class="step-label">Step G8</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="g8"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4>Front cowl, clearance &amp; powered bench test</h4>
               <ol class="step-numbers">
@@ -1375,10 +1348,6 @@
 <span class="chapter-meta" data-zh-html="7 步 · 14 件打印件 · 预计 175.72 g">7 steps · 14 printed parts · 175.72 g estimated</span>
             </div>
           </div>
-          <div class="chapter-progress" data-chapter-progress="gear">
-            <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
-            <div class="chapter-progress-row"><div class="map-bar"><i></i></div><b>0 / 7</b></div>
-          </div>
         </header>
 
         <div class="gear-overview">
@@ -1416,7 +1385,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/main.png" data-caption="D1 · Choose your E2 print file"><img src="assets/img/e2/main.png" alt="D1 · Choose your E2 print file" loading="lazy"></button><figcaption data-zh-html="D1 · 选择 E2 打印工程">D1 · Choose your E2 print file</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D1</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d1"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="选择 E2 打印工程">Choose your E2 print file</h4>
 <div class="note-chip" data-zh-html="先只打第 1 盘的三个检具和一个滑扣。起落架碳材保留原样。">Start with plate 1 only. It has three gauges and one clip. Keep all gear carbon intact.</div>
@@ -1432,7 +1401,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/lock.png" data-caption="D2 · Identify the 14 installed parts"><img src="assets/img/e2/lock.png" alt="D2 · Identify the 14 installed parts" loading="lazy"></button><figcaption data-zh-html="D2 · 核对 14 个装机打印件">D2 · Identify the 14 installed parts</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D2</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="核对 14 个装机打印件">Identify the 14 installed parts</h4>
 <div class="note-chip" data-zh-html="第 2 盘是前架，第 3 盘是带横拉杆的后架，第 4 盘是上箍、尾部零件及另外五个滑扣。">Plate 2 holds the front frame. Plate 3 holds the rear frame with its crossbar. Plate 4 holds the caps, tail parts and five more clips.</div>
@@ -1446,7 +1415,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/E2-clamps-en.png" data-caption="D3 · Position the two main clamps"><img src="assets/img/e2/E2-clamps-en.png" alt="D3 · Position the two main clamps" loading="lazy"></button><figcaption data-zh-html="D3 · 定位两个主抱箍">D3 · Position the two main clamps</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D3</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d3"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="定位两个主抱箍">Position the two main clamps</h4>
 <div class="note-chip" data-zh-html="从前机身与中机身的同一条接缝向后量。前箍中心距接缝 18.9 mm，后箍中心距接缝 94.7 mm。">Measure aft from the same fuse1 / fuse2 seam. The front clamp centre is 18.9 mm back and the rear is 94.7 mm back.</div>
@@ -1460,7 +1429,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/axle.png" data-caption="D4 · Trap each uncut pin between two collars"><img src="assets/img/e2/axle.png" alt="D4 · Trap each uncut pin between two collars" loading="lazy"></button><figcaption data-zh-html="D4 · 用两个轴环固定每根轮轴">D4 · Trap each uncut pin between two collars</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D4</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="用两个轴环固定每根轮轴">Trap each uncut pin between two collars</h4>
 <div class="note-chip" data-zh-html="从内向外依次为轴环 → 后架耳孔 → 前架耳孔 → 垫圈 → 主轮 → 垫圈 → 轴环。机轮应自由转动。">From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free.</div>
@@ -1473,7 +1442,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/tail.png" data-caption="D5 · Check the tail clamp and bracket"><img src="assets/img/e2/tail.png" alt="D5 · Check the tail clamp and bracket" loading="lazy"></button><figcaption data-zh-html="D5 · 核对尾箍与支架">D5 · Check the tail clamp and bracket</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D5</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="核对尾箍与支架">Check the tail clamp and bracket</h4>
 <div class="note-chip" data-zh-html="尾箍中心位于尾梁与尾锥接缝后方 16 mm，长臂朝后。先保持抱箍打开，方便试装舵机。">Mark the tail clamp centre 16 mm aft of the tail1 / tail2 seam. Point the long arm aft. Leave the clamp open for the servo.</div>
@@ -1488,7 +1457,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/installed_servo.png" data-caption="D6 · Slide in the existing steering servo"><img src="assets/img/e2/installed_servo.png" alt="D6 · Slide in the existing steering servo" loading="lazy"></button><figcaption data-zh-html="D6 · 装入现有转向舵机">D6 · Slide in the existing steering servo</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D6</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d6"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="装入现有转向舵机">Slide in the existing steering servo</h4>
 <div class="note-chip" data-zh-html="ES08MA II 仅用于转向。输出轴朝下并靠近机头，将两个安装耳横向滑入 E2 侧槽，保持断电。">The ES08MA II steers only. Slide both tabs into the E2 side slots with the shaft down and forward. Leave power off.</div>
@@ -1504,7 +1473,7 @@
 <figure class="figure step-media figure--gear"><button type="button" class="figure-btn figure-btn--grey" data-zoom="assets/img/e2/Falcon-E2-profile.png" data-caption="D7 · Review the E2 measurements"><img src="assets/img/e2/Falcon-E2-profile.png" alt="D7 · Review the E2 measurements" loading="lazy"></button><figcaption data-zh-html="D7 · 核对 E2 设计数据">D7 · Review the E2 measurements</figcaption></figure>
 <div class="step-content">
 <div class="step-top"><span class="step-label">Step D7</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="d7"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="核对 E2 设计数据">Review the E2 measurements</h4>
 <div class="note-chip" data-zh-html="另行支撑机身，核对估重和间隙。机轮始终放下，无收放机构。">Check the mass estimate and clearances with the body supported. The wheels stay down. There is no retraction mechanism.</div>
@@ -1531,17 +1500,13 @@
             <h2 data-zh-html="完成总装，逐项测试。">Bring it together, then check it on the bench.</h2>
 <p class="section-lead" data-zh-html="独立固定机体，拆下螺旋桨并断开 E2 转向舵机，再单独检查电子设备。接触起落架前断开电池。禁止机轮承重。">Run separate electronics checks with the aircraft secured, propellers off and E2 steering unplugged. Disconnect the battery before touching the gear. Keep all loads off the wheels.</p>
           </div>
-          <div class="chapter-progress" data-chapter-progress="finish">
-            <span class="chapter-progress-label" data-zh-html="本章进度">Chapter progress</span>
-            <div class="chapter-progress-row"><div class="map-bar"><i></i></div><b>0 / 5</b></div>
-          </div>
         </header>
 
         <div class="finish-layout">
           <div class="finish-steps">
             <article class="finish-step" id="step-f1">
               <div class="step-top"><span class="step-label">Step F1</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f1"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4 data-zh-html="供电、动力与布线">Power, propulsion &amp; wiring</h4>
               <ul class="step-points">
@@ -1553,7 +1518,7 @@
 
             <article class="finish-step" id="step-f2">
               <div class="step-top"><span class="step-label">Step F2</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f2"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4 data-zh-html="检查舵面">Check the flight controls</h4>
 <div class="note-chip" data-zh-html="尾轮转向舵机保持断电。拆下螺旋桨，单独检查各舵面。">Keep the tailwheel servo disconnected. Check the flight controls separately with propellers removed.</div>
@@ -1564,7 +1529,7 @@
 
             <article class="finish-step" id="step-f3">
               <div class="step-top"><span class="step-label">Step F3</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f3"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4 data-zh-html="云台通电测试">Gimbal live bench test</h4>
               <ul class="step-points">
@@ -1576,7 +1541,7 @@
 
             <article class="finish-step" id="step-f4">
               <div class="step-top"><span class="step-label">Step F4</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f4"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
               <h4 data-zh-html="架空称重并检查重心">Weigh the aircraft on supports</h4>
 <div class="note-chip" data-zh-html="支架去皮，保持机轮离地。记录实测重量，核对机翼重心标记。">Tare the supports and keep the wheels clear. Record the measured mass and check the wing balance mark.</div>
@@ -1587,14 +1552,14 @@
 
             <article class="finish-step" id="step-f5">
               <div class="step-top"><span class="step-label">Step F5</span>
-                <label class="step-check" title="Mark this step complete" data-zh-title="将此步骤标记为已完成"><input type="checkbox" class="step-input" data-step="f5"><span class="check-box"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span class="check-text" data-zh-html="标为完成">Mark done</span></label>
+
               </div>
 <h4 data-zh-html="架空试装后停止">Stop after the supported fit check</h4>
 <div class="note-chip" data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。1.75 mm 止销可能从 2.14 mm 滑扣孔中滑出。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The 1.75 mm pins can slip out of the 2.14 mm clip holes. Keep weight off the wheels. No rolling, taxiing or flight.</div>
 <ul class="step-points">
 <li>Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.</li>
 <li>The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.</li>
-<li>Pin retention and physical load, fatigue and impact tests are outstanding. Completing the checklist does not clear the gear for use.</li>
+<li>Pin retention and physical load, fatigue and impact tests are outstanding. Keep the gear unloaded.</li>
 </ul></article>
           </div>
 
@@ -1794,9 +1759,7 @@
         <a href="#build-map" data-zh-text="查看改动">See what changed<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
       <div class="footer-col">
-        <h4 data-zh-html="你的进度">Your progress</h4>
-        <p id="footer-progress" data-zh-html="已完成 0 / 31 步。进度仅保存在本浏览器中。">0 of 31 steps complete. Progress is saved in this browser only.</p>
-        <button type="button" class="footer-reset" id="reset-progress" data-zh-html="重置进度">Reset progress</button>
+        <h4 data-zh-html="装配手册">Assembly manual</h4><a href="./" data-zh-html="按章节查看所需零件和步骤">Find parts and instructions by chapter</a>
       </div>
     </div>
     <div class="container footer-bottom">

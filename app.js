@@ -1,9 +1,10 @@
-import {savedSteps} from './locale.js?rev=e2';
-import {zh, pick} from './locale.js?rev=e2';
-import './zh-reference.js?rev=e2';
-import {chinesePart, plateTitles} from './zh-parts.js?rev=e2';
-import { createViewer } from './viewer.js?rev=e2';
-import { PRINT_PARTS, PLATES } from './data.js?rev=e2';
+import {stepKit, timeFor} from './manual.js?rev=m1';
+import {tasks} from './stages.js?rev=m1';
+import {zh, pick} from './locale.js?rev=m1';
+import './zh-reference.js?rev=m1';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=m1';
+import { createViewer } from './viewer.js?rev=m1';
+import { PRINT_PARTS, PLATES } from './data.js?rev=m1';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions
@@ -15,144 +16,6 @@ const esc = value => String(value).replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[ch]));
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ==========================================================================
-   Build progress (31 steps, saved locally)
-   ========================================================================== */
-
-const STORAGE_KEY = 'falcon-v2-rev-e2-progress-v1';
-const TOTAL_STEPS = 31;
-const CHAPTER_STEPS = {
-  prepare: ['p1', 'p2'],
-  airframe: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9'],
-  gimbal: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8'],
-  gear: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'],
-  finish: ['f1', 'f2', 'f3', 'f4', 'f5']
-};
-
-const stepInputs = $$('.step-input[data-step]');
-const stepById = new Map(stepInputs.map(input => [input.dataset.step, input]));
-
-function readSavedSteps() {
-  try {
-    const raw = savedSteps();
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(id => stepById.has(id));
-  } catch (err) {
-    return [];
-  }
-}
-
-function saveProgress() {
-  const done = stepInputs.filter(input => input.checked).map(input => input.dataset.step);
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
-  } catch (err) {
-    /* Private browsing or blocked storage: progress still works for this visit. */
-  }
-}
-
-function syncStepVisual(input) {
-  const pill = input.closest('.step-check');
-  if (pill) {
-    pill.classList.toggle('is-done', input.checked);
-    const label = $('.check-text', pill);
-    if (zh && label) label.textContent = input.checked ? '已完成' : '标为完成';
-  }
-  const container = input.closest('.step-card, .finish-step, .step-row');
-  if (container) container.classList.toggle('is-complete', input.checked);
-}
-
-function updateProgressUI() {
-  const done = stepInputs.filter(input => input.checked).length;
-  const pct = Math.round((done / TOTAL_STEPS) * 100);
-
-  const pctEl = $('#progress-pct');
-  const ringEl = $('#progress-ring');
-  const countEl = $('#progress-count');
-  const pill = $('#progress-pill');
-  if (pctEl) pctEl.textContent = `${pct}%`;
-  if (ringEl) ringEl.style.setProperty('--p', String(pct));
-  if (countEl) countEl.textContent = `${done} / ${TOTAL_STEPS}${pick(' steps',' 步')}`;
-  if (pill) pill.setAttribute('aria-label', pick(`Build progress: ${done} of ${TOTAL_STEPS} steps complete`, `装配进度，已完成 ${done} / ${TOTAL_STEPS} 步`));
-
-  const footerProgress = $('#footer-progress');
-  if (footerProgress) {
-    footerProgress.textContent = zh ? `已完成 ${done} / ${TOTAL_STEPS} 步。进度仅保存在本浏览器中。` : done === TOTAL_STEPS
-      ? `All ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`
-      : `${done} of ${TOTAL_STEPS} steps complete. Progress is saved in this browser only.`;
-  }
-
-  // Chapter headers
-  for (const [chapter, ids] of Object.entries(CHAPTER_STEPS)) {
-    const doneHere = ids.filter(id => stepById.get(id)?.checked).length;
-    const share = Math.round((doneHere / ids.length) * 100);
-    const panel = document.querySelector(`[data-chapter-progress="${chapter}"]`);
-    if (panel) {
-      const fill = $('.map-bar i', panel);
-      const label = $('b', panel);
-      if (fill) fill.style.width = `${share}%`;
-      if (label) label.textContent = `${doneHere} / ${ids.length}`;
-    }
-  }
-
-  // System cards on the build map
-  for (const chapter of ['airframe', 'gimbal', 'gear']) {
-    const card = document.querySelector(`[data-map-chapter="${chapter}"]`);
-    if (!card) continue;
-    const ids = CHAPTER_STEPS[chapter];
-    const doneHere = ids.filter(id => stepById.get(id)?.checked).length;
-    const fill = $('.map-bar i', card);
-    const label = $('.map-progress-text', card);
-    if (fill) fill.style.width = `${Math.round((doneHere / ids.length) * 100)}%`;
-    if (label) label.textContent = `${doneHere} / ${ids.length}`;
-  }
-}
-
-function initProgress() {
-  const saved = new Set(readSavedSteps());
-  stepInputs.forEach(input => {
-    input.checked = saved.has(input.dataset.step);
-    syncStepVisual(input);
-    input.addEventListener('change', () => {
-      syncStepVisual(input);
-      saveProgress();
-      updateProgressUI();
-    });
-  });
-  updateProgressUI();
-
-  function restoreChecks() {
-    const saved = new Set(readSavedSteps());
-    stepInputs.forEach(input => {
-      input.checked = saved.has(input.dataset.step);
-      syncStepVisual(input);
-    });
-    updateProgressUI();
-  }
-  window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEY) restoreChecks();
-  });
-  window.addEventListener('pageshow', event => { if (event.persisted) restoreChecks(); });
-
-  const resetBtn = $('#reset-progress');
-  if (resetBtn) {
-    let resetTimer = 0;
-    resetBtn.addEventListener('click', () => {
-      stepInputs.forEach(input => {
-        input.checked = false;
-        syncStepVisual(input);
-      });
-      saveProgress();
-      updateProgressUI();
-      resetBtn.textContent = pick('Progress cleared','已清空进度');
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => { resetBtn.textContent = pick('Reset progress','重置进度'); }, 1800);
-    });
-  }
-}
 
 /* ==========================================================================
    Print plan table
@@ -550,7 +413,15 @@ function initNavigation() {
    Boot
    ========================================================================== */
 
-initProgress();
+// Keep the reference drawings tied to the same parts and time estimates as the manual.
+for (const step of tasks) {
+  const row = document.getElementById('step-'+step.id);
+  if (!row) continue;
+  const materials = document.createElement('p');
+  materials.className='note-chip';
+  materials.textContent=pick('Estimated hands-on time · ','预计动手时间 · ')+timeFor([step])+'  /  '+stepKit[step.id][2];
+  row.querySelector('h4').after(materials);
+}
 initPrintTable();
 initMassCalculator();
 initLightbox();
@@ -560,7 +431,6 @@ initNavigation();
 // Small public handle for debugging and automated checks.
 window.falconGuide = {
   getViewer: () => viewer,
-  updateProgressUI,
   renderPrintTable,
   updateMass
 };

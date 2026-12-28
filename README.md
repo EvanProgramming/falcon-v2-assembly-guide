@@ -2,21 +2,21 @@
 
 [English](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en) · [简体中文](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN)
 
-在页面顶部切换语言。装配进度和零件库存保存在当前浏览器中，两种语言共用同一份记录。[云台装配](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN#gimbal)和[技术手册](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=zh-CN)均提供中文问答。下载文件和原图内的英文标注保留原样。
+在页面顶部切换语言。零件库存保存在当前浏览器中，两种语言共用同一份记录。[云台装配](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN#gimbal)和[技术手册](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=zh-CN)均提供中文问答。下载文件和原图内的英文标注保留原样。
 
 Use the language switch at the top of either page. The guide remembers your choice in this browser. A link with `?lang=zh-CN` or `?lang=en` opens in the specified language. Stage and part IDs stay the same across languages.
 
-Start with the [ten-stage assembly guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/). Select a task to see its drawing and instructions. The checkbox records completion. Use **Copy link** to send a stage to a teammate. To link directly to the gimbal, use [stage 7](https://evanprogramming.github.io/falcon-v2-assembly-guide/#gimbal). [Stage 8](https://evanprogramming.github.io/falcon-v2-assembly-guide/#cameras) covers the cameras and sensor.
+Start with the [assembly manual](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m1). Each chapter opens with existing prints, supplies, new prints and tools. Each step gives the parts to use before the illustrated instructions. Hands-on times are estimates and exclude printing and curing. Print the current chapter with the Print button. Expand **Parts and tools for all 10 chapters** on the first page to print the full parts list.
 
 **Ask the guide** searches the local assembly notes and links to relevant tasks. It supports typed questions, suggested questions and follow-ups such as “What comes next?” It uses preset answers and keyword matching. There is no server, shared chat room or external AI service. Questions are kept in page memory and cleared on reload.
 
-The [technical reference](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html) contains the interactive 3D model, drawings, downloads, individual print settings and part inventory. Both views save the same checks in the current browser. Each teammate has their own progress.
+The [technical reference](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html) includes the interactive model, print inventory, drawings and downloads.
 
 For local use on macOS, open [start.command](start.command).
 
 ## Fixed gear for the existing B P1S 65C r2 aircraft
 
-[English mounting guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=e2#gear) · [简体中文安装指南](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN&rev=e2#gear)
+[English mounting guide](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=m1#gear) · [简体中文安装指南](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=zh-CN&rev=m1#gear)
 
 **Unpowered fit check only.** Support the aircraft independently, remove the propellers and disconnect the battery. The 1.75 mm pins can slip through their 2.14 mm clip holes. Keep weight off the wheels. No rolling, powered steering, taxiing or flight. The DU-BRO 957 set screw requires compatible threadlocker. Do not substitute 416.
 
@@ -83,18 +83,18 @@ All guide assets are self-hosted. Leave the local server running while using the
 | Finish | 5 steps — propulsion/wiring, controls, gimbal bench test, weigh-in calculator, supported fit check |
 | Files | CAD, manuals, BOM CSVs, print list, and full P1S and P2S projects and mount kits |
 
-The browser saves the 31 assembly steps separately from the print inventory. **Reset progress** in the footer clears assembly steps. Tick or untick individual parts in Prepare to change the inventory. If you checked steps in the earlier version, revisit P1, A3 and F1.
+The optional D print inventory is saved in this browser. Assembly chapters can be read in order or opened directly.
 
 ## Files
 
-- `index.html`, `assembly.css` and `assembly.js` — the ten-stage guide, drawings, step links and printable checklist
+- `index.html`, `assembly.css`, `assembly.js` and `manual.js` — illustrated chapters, material sources, bench time estimates and printable directions
 - `locale.js` and `locale.css` handle the language choice, links and typography. The HTML files pair static copy with Chinese translations in `data-zh-*` attributes.
 - `zh-stages.js`, `zh-reference.js`, `zh-answers.js` and `zh-parts.js` supply the Chinese instructions, reference steps, chat responses and part names.
 - `stages.js` — the stage order, task IDs, short instructions, questions and drawing paths
 - `ask.js`, `ask.css`, `guide-answers.js` and `reference-help.js` — in-browser question matching and the chat on both views
 - `reference.html` — the detailed technical reference
 - `styles.css` — styles
-- `app.js` — progress tracking, print table, mass calculator, lightbox, navigation, 3D viewer hooks
+- `app.js` — print table, mass calculator, lightbox, navigation, 3D viewer hooks
 - `viewer.js` — WebGL 3D explorer
 - `data.js` — part rows (`PRINT_PARTS`) and full-project plate estimates (`PLATES`)
 - `assets/` — images, stills, fonts, `Falcon_E2.glb`, and downloadable reference files

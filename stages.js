@@ -1,15 +1,14 @@
-import {savedSteps} from './locale.js?rev=e2';
-import {zh, refUrl} from './locale.js?rev=e2';
-import {stageText, taskText} from './zh-stages.js?rev=e2';
+import {zh, refUrl} from './locale.js?rev=m1';
+import {stageText, taskText} from './zh-stages.js?rev=m1';
 
-// IDs stay aligned with the full reference so either view can update the same checklist.
+// Step IDs match the technical reference and shared links.
 const task = (id, title, action, drawing, question, words, ...notes) => ({
   id, title, action, drawing, question, words, notes
 });
 
 export const stages = [
   {
-    id: 'prepare', label: 'Bench setup', title: 'Set up the bench',
+    id: 'prepare', label: 'Getting started', title: 'Prepare the parts and tools',
     image: 'e2/Falcon-E2-installed.png', caption: 'Falcon V2 · fixed wheels and dual-camera gimbal',
     kit: 'Calipers, drivers, a flat board, clamps and labelled parts trays.',
     check: 'Both propellers are off, the battery is disconnected and every paired part is labelled.',
@@ -20,7 +19,7 @@ export const stages = [
         'Keep the landing gear carbon stock intact. Wing and tail spars are separate airframe parts. Check finished lengths before assembly. Test shell adhesives on scrap.'),
       task('a1', 'Sort the parts by side', 'Face forward as the pilot would. Put source parts on the right and mirror parts on the left. Clear brims and supports.', 'stills/airframe-exploded.png',
         'Which side is the mirror part?', 'source mirror side pilot left right sort parts shells print pairing',
-        'Use D numbering for the build list. On B P1S 65C r2, omit old B 41 and keep B 42 as D 41. B 42–52 correspond to D 41–51. Inspect B 35–36 separately. Gauge 00 stays on the bench.',
+        'Read the B numbers printed in your P1S 65C r2 project. Keep B01–34 and B37–40 together. Put B35–36 in the motor tray for inspection. Leave the old retract cradle B41 out. B42–52 match D41–51 in the reference.',
         'Pass a rod through every spar bore and hinge before closing any shell. Check both sets of bay covers, which are absent from the installed CAD model.'),
       task('a2', 'Fit the threaded inserts', 'Install the M3 inserts in the nose, tail, payload bay and hatches. Test every removable joint before using glue.', 'airframe/fig-a-spine.png',
         'Which joints stay removable?', 'insert bolt threaded removable hatch nose payload swappable screw M3',
@@ -39,7 +38,7 @@ export const stages = [
         'Check for four M3 holes spaced 19 mm across both opposite pairs. A 16 mm pair fails. Measure the widest rotating part, including clips or protruding screws, around the Ø5 mm shaft.',
         'The design assumes up to Ø13 mm rotating diameter and 12.3 mm maximum projection from the seating face toward the wing. Stop if either limit is exceeded or the gap is uncertain.',
         'The 1.6 mm gauge is plate 1 of the mount kit. In the full Revision D project it shares plate 15 with the bay covers. Use dry PETG HF at 100% scale.'),
-      task('a3', 'Dry-fit right 35 and left 36', 'Check screw length, head clearance and the two lugs in each wing root. Only bond the mounts after both assemblies pass.', 'airframe/petg-d.svg',
+      task('a3', 'Identify the mount before fitting', 'If your original B mounts have slots, pause here. The gauge alone cannot validate them. For the round-hole D mounts, dry-fit D35 on the right and D36 on the left.', 'airframe/petg-d.svg',
         'Which motor screws fit?', 'motor mount screw head pocket grip thread web winding nacelle 35 36 fastener lug 8.39',
         'Use four motor-approved M3 screws per motor. Grip is 8.39 mm and the rear pockets are Ø6.4 × 4.36 mm. Verify engagement and torque with the motor maker. Keep tips clear of windings.',
         'If a Ø13 mm ring reaches the screw heads, a Ø6 mm head touches it. Check for a maker-approved head up to Ø5 mm with adequate seating area. Check actual clearance under play and flex.',
@@ -66,10 +65,10 @@ export const stages = [
   {
     id: 'airframe', label: 'Fuselage & tail', title: 'Join the airframe',
     image: 'airframe/fig-a-spine.png', caption: 'Fuselage spine · the receiver replaces fuse4',
-    kit: 'Fuselage shells, fixed receiver 41, tail surfaces, support rods, hinges, harness and covers.',
+    kit: 'Fuselage shells, fixed receiver B42 (D41), tail surfaces, support rods, hinges, harness and covers.',
     check: 'The fin stands upright, the tail is square and the dock face, spar bores and hinges are clear.',
     tasks: [
-      task('a6', 'Join the fuselage and receiver', 'Line up fuse1 → fuse2 → fuse3 → receiver 41 → tail1. Face the dock down and check nut access before bonding.', 'airframe/fig-a-dock.png',
+      task('a6', 'Join the fuselage and receiver', 'Line up fuse1 → fuse2 → fuse3 → B42 (D41) → tail1. Face the dock down and check nut access before bonding.', 'airframe/fig-a-dock.png',
         'Where does the receiver go?', 'receiver 41 17 fuse4 fuselage spine aft dock glue fuse3 tail1 fuse2',
         'The fixed PETG gimbal receiver replaces fuse4 between fuse3 and tail1. Dry-fit the head, four nut pockets, two dowel holes and cables before closing the spine.',
         'Use a proven adhesive for both PETG interfaces and tested medium CA for tight shell seams. Keep adhesive off the dock face. Hold the spine straight until cured.'),
@@ -132,7 +131,7 @@ export const stages = [
         "e2/axle.png",
         "How do the 50 mm axles stay in?",
         "axle pin steel washer collar stack hub tire wheel EVA float",
-        "Use both collars per wheel from the four-pack. Put the rear frame eye inboard of the front eye. The Ø4.34 mm printed holes are nominal. Pass each Ø4 × 50 pin through the aligned holes. Keep both ends full length.",
+        "Use two collars per wheel from the four-pack. Put the rear frame eye inboard of the front eye. The Ø4.34 mm printed holes are nominal. Pass each Ø4 × 50 pin through the aligned holes. Keep both ends full length.",
         "The model allows two 5.5 mm collars, 12.5 mm between the inner collar and first washer, two 0.8 mm washers, a 22 mm hub and 0.4 mm total wheel float. This leaves 2.5 mm combined end margin. Check actual dimensions, including screw positions.",
         "Check that both screws of each collar land on solid shaft. Spin each wheel by hand with the plane supported. Stop for binding, rubbing, axle movement or missing collars.")
     ]
@@ -176,7 +175,7 @@ export const stages = [
     tasks: [
       task('g1', 'Fit the removable cartridge', 'Seat the square nuts in the receiver. Bond the dowels into the cartridge only. Test the dock from below, then remove the head to work on it.', 'gimbal/03_receiver_and_dock.png',
         'How does the gimbal dock?', 'gimbal dock dowel receiver cartridge cassette removable square nut screws alignment release',
-        'Seat four thin M2 square nuts flat in receiver 41. Bond the two Ø3 × 8 mm registration dowels only into the cartridge. Leave the receiver holes dry.',
+        'Seat four thin M2 square nuts flat in receiver B42 (D41). Bond the two Ø3 × 8 mm registration dowels only into the cartridge. Leave the receiver holes dry.',
         'Insert the cartridge from below, dowels first. Fit four M2×10 screws with metal washers. Check it sits flat without play and can be removed without forcing the plastic.'),
       task('g2', 'Install the yaw motor and fork', 'Mount the controller and yaw motor on the cartridge. Bolt the fork to the motor bell. Fit the yaw stop pin.', 'gimbal/04_yaw_drive.png',
         'Which screws hold the yaw motor?', 'gimbal yaw GB2208 screws fastener motor bell rotor stator fork cartridge controller BaseCam stop pin',
@@ -273,7 +272,7 @@ export const stages = [
         "push roll dirt grass taxi test",
         "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them.",
         "The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected.",
-        "Pin retention and physical load, fatigue and impact tests are outstanding. Completing the checklist does not clear the gear for use.")
+        "Pin retention and physical load, fatigue and impact tests are outstanding. Keep the gear unloaded.")
     ]
   }
 ];
@@ -288,13 +287,6 @@ if (zh) {
 }
 
 export const tasks = stages.flatMap(s => s.tasks);
-export const progressKey = 'falcon-v2-rev-e2-progress-v1';
-export function readProgress() {
-  try {
-    const ids = JSON.parse(savedSteps() || '[]');
-    return new Set(tasks.filter(t => Array.isArray(ids) && ids.includes(t.id)).map(t => t.id));
-  } catch { return new Set(); }
-}
 export function referenceLink(id) {
   return refUrl + '#' + (id === 'p1' ? 'motor-check' : id === 'p2' ? 'kit' : 'step-' + id);
 }

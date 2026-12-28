@@ -1,6 +1,6 @@
-import {pick, homeUrl} from './locale.js?rev=e2';
-import { stages, tasks } from './stages.js?rev=e2';
-import { answer } from './guide-answers.js?rev=e2';
+import {pick, homeUrl} from './locale.js?rev=m1';
+import { stages, tasks } from './stages.js?rev=m1';
+import { answer } from './guide-answers.js?rev=m1';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';
@@ -45,6 +45,7 @@ function begin() {
   const questions=context.tasks.map(t=>t.question);
   if(focusTask) questions.sort((a,b)=>Number(b===focusTask.question)-Number(a===focusTask.question));
   if(context.id==='prepare') questions.push(pick('How do I assemble the gimbal?','云台怎么组装？'), pick('Can I use 416 on the gear?','起落架能用 416 胶吗？'));
+  questions.unshift(pick('What do I need?','需要准备什么？'),pick('Assembly time?','装配时间？'));
   prompts(questions);
   body.scrollTop=0;
 }

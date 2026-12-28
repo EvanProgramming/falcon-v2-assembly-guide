@@ -1,6 +1,6 @@
-import {pick} from './locale.js?rev=e2';
-import {ask} from './ask.js?rev=e2';
-import {stages} from './stages.js?rev=e2';
+import {pick} from './locale.js?rev=m1';
+import {ask} from './ask.js?rev=m1';
+import {stages} from './stages.js?rev=m1';
 
 const launch=document.createElement('button');
 launch.className='reference-chat';
