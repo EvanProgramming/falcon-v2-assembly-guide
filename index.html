@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Falcon V2 · Assembly guide</title>
   <meta name="theme-color" content="#102737">
-  <meta name="description" content="Assemble the Falcon V2 with E2 fixed gear in ten stages. Follow the illustrated instructions or ask a question about a part.">
+  <meta name="description" content="Assemble the Falcon V2 with E4 fixed gear in ten stages. Follow the illustrated instructions or ask a question about a part.">
   <link rel="canonical" href="https://evanprogramming.github.io/falcon-v2-assembly-guide/">
   <meta property="og:title" content="Falcon V2 · Assembly guide">
   <meta property="og:description" content="Ten illustrated stages from bench setup to supported bench checks, with a searchable guide for every part.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/assets/img/og-card.png">
+  <meta property="og:image" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/assets/img/e4/plane.png">
   <meta property="og:url" content="https://evanprogramming.github.io/falcon-v2-assembly-guide/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M1 7h54L41 18H14zM17 21h20L26 30z' fill='%23ff672b'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assembly.css?rev=e4a">
+  <link rel="stylesheet" href="assembly.css?rev=e4b">
   <link rel="stylesheet" href="ask.css">
   <link rel="stylesheet" href="locale.css">
-  <script type="module" src="assembly.js?rev=e4a"></script>
-  <link rel="stylesheet" href="printers.css?rev=e4a">
+  <script type="module" src="assembly.js?rev=e4b"></script>
+  <link rel="stylesheet" href="printers.css?rev=e4b">
 </head>
 <body>
   <a class="skip" href="#work" data-zh-html="跳到装配说明">Skip to instructions</a>
@@ -27,18 +27,18 @@
     <aside id="rail">
       <a class="identity" href="#prepare" aria-label="Falcon V2, first stage" data-zh-aria-label="Falcon V2，第一阶段">
         <svg width="41" viewBox="0 0 56 46" aria-hidden="true"><path d="M1 7h54L41 18H14z" fill="#ff723f"/><path d="M17 21h20L26 30z" fill="#f8f8f4"/><path d="M26 30l14-9H26z" fill="#96aebe"/></svg>
-        <b>Falcon V2</b><span>D + E2</span>
+        <b>Falcon V2</b><span>D + E4</span>
       </a>
       <div class="rail-inner">
         <h2 class="mini" data-zh-html="目录">Chapters</h2>
         <nav id="stations" aria-label="Assembly stages" data-zh-aria-label="装配阶段"></nav>
-        <div class="rail-foot"><b>Falcon V2 B · P1S 65C r2</b><p data-zh-html="沿用 B 版打印件和 D 版采购表。起落架采用 E2 版。">B prints · D shopping list · E2 fixed wheels</p></div>
+        <div class="rail-foot"><b>Falcon V2 B · P1S 65C r2</b><p data-zh-html="沿用 B 版打印件和 D 版采购表。起落架采用 E4 版。">B prints · D shopping list · E4 fixed wheels</p></div>
       </div>
     </aside>
     <div class="workspace">
       <header class="bar">
         <button class="mobile-menu" id="mobile-menu" aria-label="All stages" data-symbol="menu" data-zh-aria-label="所有阶段"></button>
-        <span class="bar-title" data-zh-html="装配手册">Assembly manual</span><span class="mobile-brand">Falcon V2 <small>D + E2</small></span>
+        <span class="bar-title" data-zh-html="装配手册">Assembly manual</span><span class="mobile-brand">Falcon V2 <small>D + E4</small></span>
         <nav aria-label="Resources" data-zh-aria-label="参考资料">
           <a class="language" href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN">简体中文</a>
           <a href="reference.html#model" data-symbol="cube" aria-label="3D model" data-zh-aria-label="三维模型"><span data-zh-html="三维模型">3D model</span></a>
@@ -56,7 +56,7 @@
         </div>
         <h1 id="heading"></h1>
         <div id="time-line"></div>
-        <aside class="fit-alert" hidden><strong data-zh-html="E2 · 禁止滑行、起飞和降落">E2 · No taxiing, takeoff or landing</strong> <span data-zh-html="另行支撑机身，断开电池，拆下两副螺旋桨。六根 1.75 mm 止销和一根舵机挡销均无防脱结构，振动时可能滑出。尚未验证承重和着陆冲击。禁止机轮承重、推行、滑行或飞行。">Support the fuselage separately. Unplug the battery and remove both propellers. The six clamp pins and the servo keeper can back out under vibration. Load and landing impact tests are still outstanding. Keep weight off the wheels. No rolling, taxiing or flight.</span></aside>
+        <aside class="fit-alert" hidden><strong data-zh-html="E4 · 台架装配">E4 · Bench assembly</strong> <span data-zh-html="架空机身，拔下电池，拆下两副螺旋桨。机轮保持悬空。">Support the fuselage, unplug the battery and remove both propellers. Leave the wheels unloaded.</span></aside>
         <section id="gather" aria-labelledby="parts-heading"></section>
         <nav id="jump" aria-label="In this chapter" data-zh-aria-label="本章步骤"></nav>
         <div id="method"></div>
@@ -65,7 +65,7 @@
           <button id="previous" data-symbol="back" data-zh-html="上一步">Back</button>
           <button id="next" data-symbol="forward"></button>
         </footer>
-        <div class="bottom"><span data-zh-html="D + E2 版 · 原型机装配">D + E2 · Prototype assembly</span><a href="reference.html#files" data-zh-html="图纸与下载">Drawings &amp; downloads</a></div>
+        <div class="bottom"><span data-zh-html="D + E4 版 · 原型机装配">D + E4 · Prototype assembly</span><a href="reference.html#files" data-zh-html="图纸与下载">Drawings &amp; downloads</a></div>
       </main>
       <noscript><p>Enable JavaScript for the illustrated manual or <a href="reference.html">open the full reference</a>.</p></noscript>
     </div>

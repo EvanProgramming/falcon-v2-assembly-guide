@@ -30,7 +30,7 @@ function initialPrinter() {
 }
 export let machine = initialPrinter(), query, homeUrl, refUrl;
 function updatePaths() {
-  query = '?lang=' + language + '&printer=' + machine + '&rev=e4a';
+  query = '?lang=' + language + '&printer=' + machine + '&rev=e4b';
   homeUrl = './' + query;
   refUrl = 'reference.html' + query;
 }
@@ -53,7 +53,7 @@ export function setPrinter(id) {
 
 function translatePage() {
   document.documentElement.lang = language;
-  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D + E2 版装配技术手册' : 'Falcon V2 · 装配指南';
+  document.title = document.querySelector('#topbar') ? 'Falcon V2 · D + E4 版装配技术手册' : 'Falcon V2 · 装配指南';
   // Only fixed translations from the site's markup contain HTML.
   for (const el of document.querySelectorAll('[data-zh-html]')) el.innerHTML = el.dataset.zhHtml;
   for (const el of document.querySelectorAll('[data-zh-text]')) {
@@ -80,7 +80,7 @@ function configureLinks() {
     const url = new URL(location.href);
     url.searchParams.set('lang', other);
     url.searchParams.set('printer',machine);
-    url.searchParams.set('rev','e4a');
+    url.searchParams.set('rev','e4b');
     if (document.querySelector('#topbar') && !location.hash.startsWith('#step-')) {
       const targets = document.querySelectorAll('main section[id],main article[id],#kit,#motor-check,#print-inventory,#slicer-projects,#adhesive,#petg-parts,#build-map');
       const target = document.getElementById(location.hash.slice(1));

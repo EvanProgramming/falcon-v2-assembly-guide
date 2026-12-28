@@ -1,13 +1,13 @@
-import {pick, zh} from './locale.js?rev=e4a';
-import {chinesePart} from './zh-parts.js?rev=e4a';
+import {pick, zh} from './locale.js?rev=e4b';
+import {chinesePart} from './zh-parts.js?rev=e4b';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
 const GROUP_LABELS = [pick('Airframe','机体'), pick('Dual camera gimbal','双摄云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
 const GROUP_SHORT = [pick('Airframe','机体'), pick('Gimbal','云台'), pick('Main gear','主起落架'), pick('Tailwheel','尾轮')];
 const GROUP_COLORS = ['#9fb3c1', '#f2642a', '#0b8a86', '#e7a43a'];
-const GROUP_COUNTS = [37, 111, 26, 23];
-const MODEL_URL = './assets/models/Falcon_E2.glb';
+const GROUP_COUNTS = [37, 111, 26, 20];
+const MODEL_URL = './assets/models/Falcon_E4.glb';
 
 const VIEWS = {
   all:        { label: pick('Complete','整机'),  eye: [1.22, 0.55, 1.0],  target: [0, 0.20, 0.055],  w: 1.95, h: 1.04, groups: [1, 1, 1, 1] },
@@ -30,7 +30,7 @@ const VIEWS = {
 };
 
 // ---------------------------------------------------------------------------
-// Human-friendly names for the 197 CAD parts
+// Human-friendly names for the 194 CAD parts
 // ---------------------------------------------------------------------------
 const PART_INFO = {
   // Airframe
@@ -97,41 +97,12 @@ const PART_INFO = {
   receiver_dowel_D3x8_1: ['Docking dowel — Ø3×8 · 1', 'Locates the cartridge in the receiver. Bond only into the cartridge, never the receiver.'],
   receiver_dowel_D3x8_2: ['Docking dowel — Ø3×8 · 2', 'Second docking dowel. Bond only into the cartridge, never the receiver.'],
 
-  // E2 retrofit
-  front_cap: ["Front cap", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
-  front_lock_L: ["Front slide lock · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  front_lock_R: ["Front slide lock · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  front_stop_L: ["Front stop · 7 mm · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  front_stop_R: ["Front stop · 7 mm · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  rear_cap: ["Rear cap", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
-  rear_lock_L: ["Rear slide lock · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  rear_lock_R: ["Rear slide lock · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  rear_stop_L: ["Rear stop · 7 mm · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  rear_stop_R: ["Rear stop · 7 mm · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  tail_cap: ["Tail cap", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
-  tail_lock_L: ["Tail slide lock · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  tail_lock_R: ["Tail slide lock · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  tail_stop_L: ["Tail stop · 7 mm · L", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  tail_stop_R: ["Tail stop · 7 mm · R", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  front_frame: ["Front frame · plate 2", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
-  rear_frame: ["Rear frame and tie · plate 3", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
+  // E4 retrofit
   inside_collar_L: ["Inboard collar · L", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
   inside_collar_R: ["Inboard collar · R", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
   shaft_L: ["Steel axle · Ø4 × 50 mm · L", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
   shaft_R: ["Steel axle · Ø4 × 50 mm · R", "From the centre out, fit collar → rear eye → front eye → washer → wheel → washer → collar. Leave the wheel free."],
-  tail_key: ["Tail carrier key", "Slide the carrier tongue forward through the lower cuff, seat its shoulder and insert the transverse key. Place the assembly under tail2."],
-  tail_carrier: ["Tailwheel carrier", "With the horn and long keeper off, point the output shaft down and toward the nose. Slide the servo inward from the open side. Seat both tabs in the side slots. Guide the wire through the open space above the front stop without pinching."],
-  tail_cuff: ["Lower tail cuff", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
-  tail_keeper_L: ["Servo keeper · 31 mm", "Use six 7 mm stops and one 31 mm servo keeper from existing 1.75 mm PETG HF filament. The clip holes are Ø2.14 mm and the keeper guides are Ø2.12 mm. The straight pins can slide out. Do not rely on friction, glue or shims to hold them."],
-  tail_957_bracket: ["DU-BRO 957 bracket", "Bench-fit the kit bolts and nuts first. The carrier has two Ø3.64 mm holes at an assumed 40 mm pitch. Confirm the stock screws, nut seats, actual case and wiring all clear. A mismatch requires a revised print."],
-  tail_ES08MA_II: ["Steering servo · ES08MA II", "With the horn and long keeper off, point the output shaft down and toward the nose. Slide the servo inward from the open side. Seat both tabs in the side slots. Guide the wire through the open space above the front stop without pinching."],
-  tail_output: ["Servo output", "The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected."],
-  tail_steer_arm: ["Steering arm", "The DU-BRO 957 arm set screw requires compatible threadlocker (D shopping list, row 14). With only 416, leave it at a dry fit. Keep the steering servo disconnected."],
-  fuse2: ["Centre fuselage · fuse2", "Support the unpowered aircraft. At the side splits about 10 mm below the aircraft datum, measure aft from the fuse1 / fuse2 seam. Front is 18.9 mm back and rear is 94.7 mm back. The front legs sweep 14° aft going down. The rear legs sweep 5° forward."],
-  tail2: ["Tail cone · tail2", "Centre the tail cuff 16 mm aft of the tail1 / tail2 seam, ahead of the fin. The long arm runs aft along the underside. Position the top arc and install the last two locks and 7 mm stops."],
   fuse3: ["Aft fuselage · fuse3", "Shell ahead of the gimbal receiver. Both main cuffs fit on fuse2."],
-  // Main gear
-
   inboard_washer_R: ['Right inboard axle washer', 'M4 steel washer (4.3×9×0.8 mm) between the frame and wheel hub.'],
   inboard_washer_L: ['Left inboard axle washer', 'M4 steel washer (4.3×9×0.8 mm) between the frame and wheel hub.'],
   outboard_washer_R: ['Right outboard axle washer', 'M4 steel washer between the wheel hub and collar.'],
@@ -142,19 +113,40 @@ const PART_INFO = {
   EVA_80_L: ['Left main wheel — 80 mm EVA', '80×22 mm sponge wheel with a 4.3 mm bore. Rotates independently on its pin.'],
   free_hub_R: ['Right wheel hub envelope', 'Free-spinning hub envelope shown inside the right EVA wheel.'],
   free_hub_L: ['Left wheel hub envelope', 'Free-spinning hub envelope shown inside the left EVA wheel.'],
-
-  // Tailwheel
-
-  tail_kit_fastener_8: ['DU-BRO bracket fastener — front', 'Supplied 957 kit hardware at the front bracket station.'],
-  tail_kit_fastener_48: ['DU-BRO bracket fastener — rear', 'Supplied 957 kit hardware at the rear bracket station.'],
-  tail_kingpin: ['Tailwheel kingpin', 'Pivot for the stock DU-BRO steering head and fork.'],
-  tail_spring_R: ['Steering spring, right', 'Supplied extension spring between the servo horn and steering arm.'],
-  tail_spring_L: ['Steering spring, left', 'Supplied extension spring between the servo horn and steering arm.'],
-  tail_fork: ['Tailwheel fork', 'Stock DU-BRO fork carrying the 41.3 mm tailwheel.'],
-  tail_tire: ['Tailwheel tire — 41.3 mm', 'DU-BRO 957 semi-scale tailwheel.'],
-  tail_hub: ['Tailwheel hub', 'Stock tailwheel hub.'],
-  tail_wheel_pin: ['Tailwheel axle pin', 'Stock axle pin through the fork and hub.'],
-  tail_horn: ['Tailwheel double horn', 'Stock long double horn linked to the steering arm by the two extension springs.']
+  front_cap: ["Front cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  front_lock_L: ["Front sleeve · L", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  front_stop_L: ["Front short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  front_lock_R: ["Front sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  front_stop_R: ["Front short clip · R", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  rear_cap: ["Rear cap", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  rear_lock_L: ["Rear sleeve · L", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  rear_stop_L: ["Rear short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  rear_lock_R: ["Rear sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  rear_stop_R: ["Rear short clip · R", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  tail_cap: ["Tail cap", "Centre the cuff 16 mm behind the tail1 / tail2 seam. The carrier follows the belly aft. Add the cap, two sleeves and two fresh short clips. Stop for gaps, rocking or shell distortion. Leave the lead disconnected."],
+  tail_lock_L: ["Tail sleeve · L", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  tail_stop_L: ["Tail short clip · L", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  tail_lock_R: ["Tail sleeve · R", "Slide the gold C-sleeve lengthwise over both lips. Centre the slot. Never pry its arms open."],
+  tail_stop_R: ["Tail short clip · R", "Pass the short orange fork through the top, both jaws and the bottom. The two legs flex inward. Do not hammer, drill, glue or trim the hooks."],
+  front_frame: ["Front frame · plate 4", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  rear_frame: ["Rear frame and crossbar · plate 5", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
+  tail_key: ["Cuff clip · 24.13 mm", "Slide the carrier tongue forward into the lower cuff until its shoulder seats. From the right, pass the 24.13 mm fork across the cuff, tongue and opposite wall. Confirm both hooks open on the left."],
+  tail_carrier: ["Tail carrier", "Slide the carrier tongue forward into the lower cuff until its shoulder seats. From the right, pass the 24.13 mm fork across the cuff, tongue and opposite wall. Confirm both hooks open on the left."],
+  tail_cuff: ["Tail cuff", "Centre the cuff 16 mm behind the tail1 / tail2 seam. The carrier follows the belly aft. Add the cap, two sleeves and two fresh short clips. Stop for gaps, rocking or shell distortion. Leave the lead disconnected."],
+  tail_keeper_L: ["Servo clip · 34.46 mm", "Slide the longest clip forward through both side guides. Both hooks must open beyond the front guide. Stop if the case moves or a wire is trapped."],
+  tail_ES08MA_II: ["Steering servo · ES08MA II", "Leave the horn off. Slide the case in from the left, output down and toward the nose. Seat both tabs and keep the lead clear of the front guide."],
+  tail_output: ["Servo output", "Leave the horn off. Slide the case in from the left, output down and toward the nose. Seat both tabs and keep the lead clear of the front guide."],
+  tail_horn: ["Double horn", "At known neutral, fit the original double horn crosswise with its own screw. Match each spring to the horn and fork on the same side. Orange lines show spans only. Check hook seating, equal tension and free movement. Do not force the servo or stretch springs to fit."],
+  tail_spring_R: ["Steering spring · R", "At known neutral, fit the original double horn crosswise with its own screw. Match each spring to the horn and fork on the same side. Orange lines show spans only. Check hook seating, equal tension and free movement. Do not force the servo or stretch springs to fit."],
+  tail_spring_L: ["Steering spring · L", "At known neutral, fit the original double horn crosswise with its own screw. Match each spring to the horn and fork on the same side. Orange lines show spans only. Check hook seating, equal tension and free movement. Do not force the servo or stretch springs to fit."],
+  tail_yoke: ["Steering fork", "Do this before fitting the servo. Hold the steering fork under the carrier. Its legs slope toward the tail. Align both round holes. Slide a round pin upright into the gap from the rear, head up, then lower it through both holes."],
+  tail_pivot: ["Steering pivot pin", "Do this before fitting the servo. Hold the steering fork under the carrier. Its legs slope toward the tail. Align both round holes. Slide a round pin upright into the gap from the rear, head up, then lower it through both holes."],
+  tail_pivot_stop: ["Pivot clip", "Turn the pin until its window faces aft. Between the legs, push one short clip from the rear toward the nose. Inspect both hooks on the forward side. The fork must turn freely without catching the clip."],
+  tail_axle: ["Tailwheel axle", "Bring the printed wheel up between the legs. Align the hub with both eyes. Slide the other round pin through from the aircraft right. Leave the metal main axles with the main gear."],
+  tail_axle_stop: ["Axle clip", "On the left, turn the window aft and push the other short clip forward. Check both hooks, then gently pull each pin head and spin the unloaded wheel. Stop for drag, spreading, whitening or a pin that backs out."],
+  tail_roller: ["Printed tailwheel · 41.3 mm", "Bring the printed wheel up between the legs. Align the hub with both eyes. Slide the other round pin through from the aircraft right. Leave the metal main axles with the main gear."],
+  tail2: ["Tail cone · tail2", "Centre the cuff 16 mm behind the tail1 / tail2 seam. The carrier follows the belly aft. Add the cap, two sleeves and two fresh short clips. Stop for gaps, rocking or shell distortion. Leave the lead disconnected."],
+  fuse2: ["Centre fuselage · fuse2", "From the fuse1 / fuse2 seam measure aft along the side to each joint centre, 18.9 mm front and 94.7 mm rear. Bring each frame from below and cap from above. Align the shell contour without forcing it. Fit four sleeves and four short forks as shown in D2. Stop for any twist, sliding, shell dent or trapped wire."],
 };
 
 const SCREW_LABELS = {

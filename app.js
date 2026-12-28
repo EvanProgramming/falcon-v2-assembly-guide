@@ -1,12 +1,12 @@
-import {printerPanel} from './printers.js?rev=e4a';
-import {estimates} from './times.js?rev=e4a';
-import {stepKit, timeFor} from './manual.js?rev=e4a';
-import {tasks} from './stages.js?rev=e4a';
-import {zh, pick} from './locale.js?rev=e4a';
-import './zh-reference.js?rev=e4a';
-import {chinesePart, plateTitles} from './zh-parts.js?rev=e4a';
-import { createViewer } from './viewer.js?rev=e4a';
-import { PRINT_PARTS, PLATES } from './data.js?rev=e4a';
+import {printerPanel} from './printers.js?rev=e4b';
+import {estimates} from './times.js?rev=e4b';
+import {stepKit, timeFor} from './manual.js?rev=e4b';
+import {tasks} from './stages.js?rev=e4b';
+import {zh, pick} from './locale.js?rev=e4b';
+import './zh-reference.js?rev=e4b';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=e4b';
+import { createViewer } from './viewer.js?rev=e4b';
+import { PRINT_PARTS, PLATES } from './data.js?rev=e4b';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions
@@ -155,7 +155,7 @@ function initPrintTable() {
    Weigh-in calculator
    ========================================================================== */
 
-const MASS_DEFAULTS = { airframe: 6216.75, gear: 175.72 };
+const MASS_DEFAULTS = { airframe: 6216.75, gear: 173.90 };
 const MASS_CEILING = 6900; // grams, ready to fly
 const MASS_REFERENCE = MASS_DEFAULTS.airframe + MASS_DEFAULTS.gear;
 const massFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

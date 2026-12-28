@@ -1,8 +1,8 @@
-import {printerPanel} from './printers.js?rev=e4a';
-import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4a';
-import {pick, query, refUrl} from './locale.js?rev=e4a';
-import { stages, tasks, referenceLink } from './stages.js?rev=e4a';
-import { ask } from './ask.js?rev=e4a';
+import {printerPanel} from './printers.js?rev=e4b';
+import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4b';
+import {pick, query, refUrl} from './locale.js?rev=e4b';
+import { stages, tasks, referenceLink } from './stages.js?rev=e4b';
+import { ask } from './ask.js?rev=e4b';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -29,12 +29,12 @@ const zoom = $('#image-view');
 const canonical = $('link[rel=canonical]').href;
 const projectScopes = {prepare:'all', motors:'mounts', wings:'base', airframe:'base', gear:'gear', tailwheel:'gear', gimbal:'base', cameras:'base'};
 const resources = [
-  [[pick('Tools & hardware','工具和五金'),'kit'],[pick('E2 wheel guide','E2 机轮安装指南'),'#gear']],
+  [[pick('Tools & hardware','工具和五金'),'kit'],[pick('E4 wheel guide','E4 机轮安装指南'),'#gear']],
   [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf']],
   [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
-  [[pick('Offline kit','离线包'),'Falcon_E2_six_printers.zip']],
-  [[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_six_printers.zip']],
+  [[pick('Offline kit','离线包'),'Falcon_E4_kit.zip']],
+  [[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E4_kit.zip']],
   [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
   [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],
@@ -59,7 +59,7 @@ const navigation = () => stages.map((s,i) =>
   '<a href="#'+s.id+'" class="stage-link'+(current===i?' current" aria-current="page"':'"')+'><span class="bubble">'+pad(i+1)+'</span>'+s.label+'</a>').join('');
 function resource([label,file]){
   const download = file.includes('.');
-  const path = download ? 'assets/files/'+file : file.startsWith('#') ? file : refUrl+'#'+file;
+  const path = download ? 'assets/files/'+file+(file.startsWith('Falcon_E4')?'?rev=e4b':'') : file.startsWith('#') ? file : refUrl+'#'+file;
   return '<a href="'+path+'"'+(download?' download':'')+'>'+label+icon(download?'download':'open')+'</a>';
 }
 function drawing(image,caption) {
@@ -68,7 +68,7 @@ function drawing(image,caption) {
 function formatStep(t,i) {
   const s = chapter();
   const id=t.id.toUpperCase();
-  const caution = ['d1','d3','d5','d6','d7'].includes(t.id) ? '<p class="step-caution">'+pick('Unplug the battery, remove props and support the body. Keep weight off the wheels.','断开电池，拆下螺旋桨，架空机身，机轮禁止承重。')+'</p>' : '';
+  const caution = '';
   const notes = t.notes.filter(n=>n!==item('f5').action);
   return '<article id="'+t.id+'" tabindex="-1">'+
     '<header><div class="mini">'+pick('Step ','步骤 ')+pad(i+1)+' &nbsp; / &nbsp; '+id+'</div><span>'+pick('About ','约 ')+timeFor([t])+'</span></header>'+
@@ -96,10 +96,12 @@ function render(){
   $('#heading').textContent=s.title;
   $('#time-line').innerHTML='<b>'+pick('Hands-on · ','动手时间 · ')+timeFor(s.tasks)+'</b><span>'+timingNote+'</span>';
   $('.fit-alert').hidden=!['gear','tailwheel','checks'].includes(s.id);
-  const extra = s.id==='electronics' ? '<p class="fit-alert">'+pick('Secure the airframe independently and remove both propellers. Disconnect E2 steering before separate electronics tests.','单独固定机体，拆下两副螺旋桨，断开 E2 转向舵机，再单独测试电子设备。')+'</p>' : '';
-  const newest = ['gear','tailwheel','checks','prepare'].includes(s.id) ? '<a class="pr-e3 pr-e4" href="e4.html'+query+'"><strong>'+pick('E4 · Steerable PETG HF gear ↗','E4 · PETG HF 可转向起落架 ↗')+'</strong><span>'+pick('Printed tailwheel with locking clips. No tail threadlocker. Bench prototype only. The steps and ABS files below are E2.','打印尾轮采用叉销固定，无需尾轮螺纹锁固剂。仅供台架试验。下方步骤及 ABS 文件属于 E2。')+'</span></a><a href="e3.html'+query+'">'+pick('Earlier E3 with 957 · threadlocker required ↗','旧版 E3 配 957 · 需螺纹锁固剂 ↗')+'</a>' : '';
+  const extra = s.id==='electronics' ? '<p class="fit-alert">'+pick('Secure the airframe independently and remove both propellers. Disconnect E4 steering before separate electronics tests.','单独固定机体，拆下两副螺旋桨，断开 E4 转向舵机，再单独测试电子设备。')+'</p>' : '';
+  const newest = ['gear','tailwheel','checks','prepare'].includes(s.id) ? '<a class="pr-e3 pr-e4" href="e4.html'+query+(s.id==='tailwheel'?'#tail':s.id==='checks'?'#checks':'#plates')+'"><strong>'+pick('E4 · Illustrated assembly ↗','E4 · 图解装配 ↗')+'</strong><span>'+pick('Plate 1 for practice, 2 for clamps, 3 for steering, 4 and 5 for the frames.','第 1 盘练习，第 2 盘抱箍，第 3 盘尾轮转向组件，第 4、5 盘主架。')+'</span></a>' : '';
+  const panel=printerPanel(projectScopes[s.id]);
+  const downloads=panel?'<details class="printer-projects"'+(['gear','tailwheel'].includes(s.id)?' open':'')+'><summary>'+pick('Printer projects and spare parts','打印工程和备件')+'</summary>'+panel+'</details>':'';
   $('#gather').innerHTML=newest+extra+'<div class="opening"><div><h2 id="parts-heading">'+pick('What you’ll need','先准备这些物品')+'</h2>'+
-    sourceList(s)+'</div>'+drawing(s.image,s.caption)+'</div>'+printerPanel(projectScopes[s.id])+'<div class="resources">'+resources[current].map(resource).join('')+'</div>'+(current===0?wholeBuild():'');
+    sourceList(s)+'</div>'+drawing(s.image,s.caption)+'</div>'+downloads+'<div class="resources">'+resources[current].map(resource).join('')+'</div>'+(current===0?wholeBuild():'');
   $('#jump').innerHTML=s.tasks.map((t,i)=>'<a href="#'+t.id+'"><b>'+pad(i+1)+'</b>'+t.title+'</a>').join('');
   $('#method').innerHTML=s.tasks.map(formatStep).join('');
   $('#gate').textContent=s.check;

@@ -1,10 +1,10 @@
-import {pick} from './locale.js?rev=e4a';
+import {pick} from './locale.js?rev=e4b';
 
 // IDs on the physical B P1S 65C r2 parts come first. D numbers refer to the reference drawings.
 const t = pick;
 const none = t('No new prints.','无需新打印。');
 export const categories = [
-  t('From your prints','取出已打印件'), t('Purchased parts','取出已购物料'),
+  t('Parts to gather','准备零件'), t('Purchased parts','取出已购物料'),
   t('What to print','需要打印'), t('Tools','工具')
 ];
 export const materials = {
@@ -13,8 +13,8 @@ export const materials = {
       'B 版 P1S 65C r2 · 按编号整理第 1–15 盘。第 16 盘的 B41 旧托架不用。保留第 17–20 盘的 B42–52 云台件。'),
     t('Set out M3 heat-set inserts (up to 6 mm tall) and countersunk screws. Sort airframe, wheel and gimbal hardware into three trays. Group M2 screws by length.',
       '取出高度不超过 6 mm 的 M3 热熔螺母和沉头螺钉。用三个托盘分装机体、机轮和云台五金。M2 螺钉按长度分开。'),
-    t('Nothing for setup. Reuse the B shells. Chapter 2 covers the motor gauge. Chapter 5 covers the E2 gear prints for both wheel assemblies.',
-      '准备阶段无需打印。沿用 B 版机身。第 2 章说明电机检具，第 5 章说明主轮和尾轮的 E2 打印件。'),
+    t('Use your B shells. See chapter 2 for the motor gauge. Start E4 with plate 1 in PETG HF, then print the missing plates from 2–5.',
+      '沿用 B 版机身。电机检具见第 2 章。用 PETG HF 先打 E4 第 1 盘，再补打第 2–5 盘中缺少的部分。'),
     t('Flat board, labelled trays, calipers, drivers, clamps and a temperature-controlled iron.','平板、带标签的托盘、卡尺、螺丝刀、夹具和控温烙铁。')
   ],
   motors: [
@@ -41,21 +41,16 @@ export const materials = {
     none, t('Flat board, square, clamps, drivers and multimeter.','平板、直角尺、夹具、螺丝刀和万用表。')
   ],
   gear: [
-    t('Keep B03 centre shell, B07 canopy and B21 tail cone. Leave B41 off. If you printed the previous E gear, keep everything except its tailwheel carrier.',
-      '保留 B03 中机身、B07 后座舱罩和 B21 尾锥。B41 不装。已打印旧 E 版起落架时，只换尾轮托架。'),
-    t('D list, rows 2–6 · two 80 mm wheels, two uncut Ø4 × 50 mm pins, four M4 washers and four collars with eight screws. Set out the 957 bracket for the gauge. Leave carbon intact.',
-      'D 版采购表第 2–6 行 · 两个 80 mm 机轮、两根原长 Ø4 × 50 mm 钢销、四个 M4 垫圈和四个轴环（共八颗螺钉）。取出 957 支架试配检具。碳材保持原样。'),
-    t('First E2 set · start with plate 1 only. The full ABS project includes all 14 installed parts and three gauges. Earlier E set · print only the updated carrier.',
-      '首次打印 E2 · 先只打第 1 盘。四盘 ABS 工程包含全部 14 个装机件及三个检具。已有旧 E 版 · 仅打印新版托架。'),
-    t('Independent supports, calipers, ruler, collar driver, ABS and 73 mm of plain Ø1.75 mm PETG HF for all seven trial pins.','独立支架、卡尺、直尺、轴环扳手、ABS 和 73 mm 长的普通 Ø1.75 mm PETG HF 线材，供七根试装销使用。')
+    t("E4 plates 2, 4 and 5. Reserve two sleeves and two short clips for the tail.","取 E4 第 2、4、5 盘。另留两个滑套和两根短叉销给尾轮。"),
+    t("Two 80 mm wheels, two uncut 4 × 50 mm steel pins, four M4 washers and four collars with eight set screws.","两个 80 mm 主轮、两根原长 4 × 50 mm 钢轴、四片 M4 垫圈和四个轴环（共八颗紧定螺钉）。"),
+    t("Start with plate 1 for practice. For the main gear print plate 2 and both frames on 4 and 5. Plate 3 is for the tail. Print only missing E4 parts.","先打印第 1 盘练习件。主轮用第 2 盘和第 4、5 盘主架。第 3 盘为尾轮。只补打缺少的 E4 零件。"),
+    t("Ruler, calipers, matching driver and fuselage supports.","直尺、卡尺、配套螺丝刀和机身支架。")
   ],
   tailwheel: [
-    t('From E2 plate 4 take the lower tail clamp, cap, carrier, transverse key and two remaining clips. Locate B21 at the tail.',
-      '从 E2 第 4 盘取出尾部下箍、上箍、托架、横向定位键和剩下两个滑扣。找到 B21 尾锥。'),
-    t('D rows 3, 11, 15–16 · DU-BRO 957 kit with springs and hardware, extension, ES08MA II and double horn. Use the two remaining 7 mm stops and the 31 mm keeper. Only 416 available? Leave the arm screw at dry fit.',
-      'D 版第 3、11、15–16 行 · DU-BRO 957 套件及弹簧和五金、延长线、ES08MA II 和双臂舵盘。取出剩余两根 7 mm 止销及一根 31 mm 挡销。若只有 416 胶，转向臂螺钉只试装。'),
-    t('Nothing if you used E2 plate 4. For the previous E set, use the carrier-only file once.','已打印 E2 第 4 盘则无需再打。旧 E 版只需补打一次新版托架。'),
-    t('Supports, ruler, calipers and the drivers that match your 957 kit.','支架、直尺、卡尺和适合 957 套件的螺丝刀。')
+    t("All 11 pieces from plate 3 plus the two sleeves and two short clips saved from plate 2.","取第 3 盘全部 11 件和第 2 盘预留的两个滑套、两根短叉销。"),
+    t("ES08MA II, double horn with original screw, extension and the pair of loose 957 springs. Leave the 957 wheel assembly intact.","ES08MA II、双臂舵盘及原装螺钉、延长线、两根 957 独立弹簧。保留 957 原轮组。"),
+    t("Plate 3 contains the complete printed tail module. Skip parts you already have from E4.","第 3 盘为尾轮模块。已打印的 E4 零件无需重复打印。"),
+    t("Ruler, calipers, horn driver and supports. Work with power disconnected.","直尺、卡尺、舵盘螺丝刀和支架。断电操作。")
   ],
   gimbal: [
     t('B42 receiver, B43 cartridge, B44 fork, B45 rear drum and B47 retainer. These are D41–44 and D46. Save B46 for the camera stage.',
@@ -72,15 +67,15 @@ export const materials = {
     none, t('Small drivers, tweezers and a clean surface for the lenses.','小螺丝刀、镊子和清洁的镜头工作面。')
   ],
   electronics: [
-    t('Use the assembled airframe and camera head on separate supports. Keep the E2 steering servo unplugged.',
-      '用独立支架固定机体和双摄组件。E2 转向舵机保持断电。'),
+    t('Use the assembled airframe and camera head on separate supports. Keep the E4 steering servo unplugged.',
+      '用独立支架固定机体和双摄组件。E4 转向舵机保持断电。'),
     t('Transmitter, receiver, motor controllers, seven flight servos, regulated 12 V gimbal supply, camera interfaces and USB host.',
       '遥控器、接收机、电调、七个飞控舵机、云台 12 V 稳压供电、相机接口及 USB 主机。'),
     none, t('Multimeter, current-limited bench supply, test leads and setup computer.','万用表、限流台式电源、测试线及调试电脑。')
   ],
   checks: [
-    t('Bring the assembled airframe, camera head and E2 parts. Keep the wheels clear of the bench.',
-      '备齐已组装的机体、双摄组件和 E2 零件。保持机轮离开台面。'),
+    t('Bring the assembled airframe, camera head and E4 parts. Keep the wheels clear of the bench.',
+      '备齐已组装的机体、双摄组件和 E4 零件。保持机轮离开台面。'),
     t('Include the unplugged battery, payload, hardware and detached propellers in your mass record.',
       '称重时计入已断电的电池、载荷、五金和已拆下的螺旋桨。'),
     none, t('Scale, independent balance supports, ruler and a record of measured weights.','秤、独立重心支架、直尺及实测重量记录。')
@@ -101,12 +96,12 @@ export const stepKit = {
   a7:[30,50,t('B20–28, B33–34, four rods, tail bolts and assembled wings.','B20–28、B33–34、四根杆、尾段螺钉和已装好的机翼。')],
   a9:[40,75,t('Battery, control and power modules, two speed controllers, GPS, receiver, video transmitter and leads.','电池、飞控和电源模块、两个电调、GPS、接收机、图传发射机及线束。')],
   a8:[20,35,t('B01, B05–09, B37–40, countersunk screws and 16 M3 screws for the four wing covers.','B01、B05–09、B37–40、沉头螺钉及四块翼舱盖用的 16 颗 M3 螺钉。')],
-  d1:[10,15,t('E2 plate 1 · three gauges and one clip. Bring one Ø4 mm axle, the 957 bracket and Ø1.75 mm filament.','E2 第 1 盘 · 三个检具、一个滑扣。取一根 Ø4 mm 轮轴、957 支架和 Ø1.75 mm 线材。')],
-  d2:[10,20,t('Keep the first clip. After checking the fit, use plate 2 for the front frame, plate 3 for the rear frame and plate 4 for the caps, tail parts and remaining clips.','保留首盘滑扣。试配后，第 2 盘打印前架，第 3 盘打印后架，第 4 盘打印上箍、尾轮零件及其余滑扣。')],
-  d3:[15,25,t('Two frames, front and rear caps, four clips and four 7 mm stops. Reserve two clips and two stops for the tail.','两个主架、前后上箍、四个滑扣和四根 7 mm 止销。另留两个滑扣及两根止销给尾轮。')],
-  d4:[10,20,t('Per side · one 50 mm axle, two collars with four screws, two washers and one 80 mm wheel.','每侧用一根 50 mm 钢销、两个轴环及四颗螺钉、两片垫圈和一个 80 mm 主轮。')],
-  d5:[10,20,t('B21, lower clamp, E2 carrier, key and 957 bracket with kit bolts and nuts.','B21、下箍、E2 托架、定位键、957 支架及套件配套螺钉和螺母。')],
-  d6:[15,30,t('ES08MA II, cable, double horn, two springs, 31 mm keeper, top cap, two clips and two 7 mm stops.','ES08MA II、线缆、双臂舵盘、两根弹簧、31 mm 挡销、上箍、两个滑扣和两根 7 mm 止销。')],
+  d1:[3,5,t("E4 plates 2–5 and the existing B shells.","E4 第 2–5 盘及原 B 版机身。")],
+  d2:[5,10,t("Plate 1 practice set and a 4 mm main axle.","第 1 盘练习件和一根 4 mm 主轮轴。")],
+  d3:[15,25,t("Two frames and caps, four sleeves, four short clips.","两个主架、两个上箍、四个滑套和四根短叉销。")],
+  d4:[10,20,t("Per side, one steel pin, two collars with screws, two washers and one wheel.","每侧一根钢轴、两个带螺钉的轴环、两片垫圈及一个主轮。")],
+  d5:[10,20,t("Carrier, steering fork, printed wheel, two identical pins and two short clips from plate 3.","第 3 盘托架、转向轮叉、打印轮、两根相同圆销和两根短叉销。")],
+  d6:[15,30,t("Cuff, cap, 24.13 mm cross clip, 34.46 mm servo clip, servo, horn, springs, extension and two reserved sleeve sets.","下箍、上箍、24.13 mm 横向叉销、34.46 mm 舵机叉销、舵机、舵盘、弹簧、延长线及两组预留滑套和短叉销。")],
   g1:[15,25,t('B42–43 (D41–42), four M2 square nuts, two Ø3 × 8 mm dowels, four M2×10 screws and four metal washers.','B42–43（D41–42）、四颗 M2 方螺母、两根 Ø3 × 8 mm 销、四颗 M2×10 和四片金属垫圈。')],
   g2:[20,35,t('B43–44, one GB2208, Tiny+, four M3×10 with 5 mm sleeves, four M2×10, two M2×5 with insulating washers and the Ø3 × 6 mm stop.','B43–44、一个 GB2208、Tiny+、四颗 M3×10 及 5 mm 套筒、四颗 M2×10、两颗 M2×5 及绝缘垫圈、Ø3 × 6 mm 限位销。')],
   g3:[25,40,t('B44–45 and B47, second GB2208, 626ZZ, two M2×5, four M2×4, four M3×10 with 5 mm sleeves and Ø2 × 6 mm stop.','B44–45、B47、第二个 GB2208、626ZZ、两颗 M2×5、四颗 M2×4、四颗 M3×10 及 5 mm 套筒、Ø2 × 6 mm 限位销。')],
@@ -119,8 +114,8 @@ export const stepKit = {
   f2:[10,20,t('Transmitter, receiver and seven flight servos. Leave steering disconnected.','遥控器、接收机和七个飞控舵机。保持转向舵机断电。')],
   f3:[15,30,t('Current-limited 12 V rail, USB host, camera cables, controller and IMU.','12 V 限流电源、USB 主机、相机线缆、控制器和 IMU。')],
   f4:[10,20,t('Scale, supports, battery and detached equipment.','秤、支架、电池和已拆下的设备。')],
-  d7:[5,10,t('Measured masses, E2 dimension drawing and ruler.','实测重量、E2 尺寸图和直尺。')],
-  f5:[5,10,t('Independent supports and good light to inspect all six clips and the servo keeper.','独立支架和充足照明，用于检查六个滑扣及舵机挡销。')]
+  d7:[5,10,t("Scale, measurements and assembled gear.","秤、测量记录和装好的起落架。")],
+  f5:[5,10,t("Supports, good light and the complete E4 assembly.","支架、充足照明和 E4 总成。")],
 };
 export const timeFor = steps => {
   const totals = [0,1].map(i=>steps.reduce((sum,s)=>sum+stepKit[s.id][i],0));
