@@ -1,6 +1,6 @@
-import {pick, homeUrl, refUrl} from './locale.js?rev=m2';
-import { stages, tasks } from './stages.js?rev=m2';
-import { answer } from './guide-answers.js?rev=m2';
+import {pick, homeUrl, refUrl} from './locale.js?rev=m3';
+import { stages, tasks } from './stages.js?rev=m3';
+import { answer } from './guide-answers.js?rev=m3';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';
@@ -52,10 +52,10 @@ function begin() {
 function reply(q) {
   if(!q.trim()) return;
   const prompt=message(q,true);
-  const findProject = /snapmaker|anycubic|kobra|快造|纵维立方|打印机型号|下载工程|printer project|download.*3mf|\b(?:u1|s1|p1s|p2s)\b/i.test(q) && !/t65535|ams|warning|警告|65c|r2/i.test(q);
+  const findProject = /snapmaker|anycubic|kobra|ender.?3|v3 ?se|creality|创想三维|快造|纵维立方|打印机型号|下载工程|printer project|download.*3mf|\b(?:u1|s1|p1s|p2s|a1(?=.*print|.*3mf|.*打印))\b/i.test(q) && !/t65535|ams|warning|警告|65c|r2/i.test(q);
   const result = findProject ? {text:pick(
-    'Choose your 0.4 mm printer under All projects. Use Snapmaker Orca for U1, Anycubic Slicer Next for Kobra S1 or S1 Combo, and Bambu Studio for P1S or P2S. Open the 3MF as a project, re-slice and review all warnings.',
-    '在“全部工程”中选择 0.4 mm 喷嘴机型。U1 用 Snapmaker Orca，Kobra S1 或 S1 Combo 用 Anycubic Slicer Next，P1S 或 P2S 用 Bambu Studio。将 3MF 作为工程打开，重新切片并检查所有警告。'
+    'Choose your 0.4 mm printer under All projects. Use Snapmaker Orca for U1 or Ender-3 V3 SE, Anycubic Slicer Next for Kobra S1 or S1 Combo, and Bambu Studio for A1, P1S or P2S. A1 and V3 SE ABS layouts are references only. Both main frames exceed the V3 SE bed. Open the 3MF as a project, re-slice and review all warnings.',
+    '在“全部工程”中选择 0.4 mm 喷嘴机型。U1 或 Ender-3 V3 SE 用 Snapmaker Orca，Kobra S1 或 S1 Combo 用 Anycubic Slicer Next，A1、P1S 或 P2S 用 Bambu Studio。A1 和 V3 SE 的 ABS 排版仅供参考。两个主架均超出 V3 SE 打印范围。将 3MF 作为工程打开，重新切片并检查所有警告。'
   ), links:[]} : answer(q,context,last);
   last=result.id || null;
   const bubble=message(result.text);

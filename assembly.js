@@ -1,8 +1,8 @@
-import {printerPanel} from './printers.js?rev=m2';
-import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m2';
-import {pick, query, refUrl} from './locale.js?rev=m2';
-import { stages, tasks, referenceLink } from './stages.js?rev=m2';
-import { ask } from './ask.js?rev=m2';
+import {printerPanel} from './printers.js?rev=m3';
+import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m3';
+import {pick, query, refUrl} from './locale.js?rev=m3';
+import { stages, tasks, referenceLink } from './stages.js?rev=m3';
+import { ask } from './ask.js?rev=m3';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -33,8 +33,8 @@ const resources = [
   [[pick('Motor fit sheet','电机试装表'),'Fit_check.pdf']],
   [[pick('Spar diagram','翼梁图'),'step-a4'],[pick('Base manual','原厂手册'),'Falcon_V2_User_Manual.pdf']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Receiver detail','固定座详图'),'step-a6']],
-  [[pick('Offline kit','离线包'),'Falcon_E2_all_printers.zip']],
-  [[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_all_printers.zip']],
+  [[pick('Offline kit','离线包'),'Falcon_E2_six_printers.zip']],
+  [[pick('Servo detail','舵机详图'),'step-d6'],[pick('Offline kit','离线包'),'Falcon_E2_six_printers.zip']],
   [[pick('Gimbal hardware','云台五金'),'Falcon_light_frame_BOM.csv'],[pick('Gimbal reference','云台手册'),'gimbal']],
   [[pick('Camera hardware','相机五金'),'Falcon_light_frame_BOM.csv'],[pick('Cowl check','前罩检查'),'step-g8']],
   [[pick('Wiring diagram','布线图'),'step-a9'],[pick('Power checks','电源检查'),'step-f1']],

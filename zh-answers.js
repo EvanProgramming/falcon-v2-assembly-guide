@@ -1,4 +1,4 @@
-import {stages, tasks} from './stages.js?rev=m2';
+import {stages, tasks} from './stages.js?rev=m3';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
@@ -31,6 +31,8 @@ export function answerChinese(question, stage, last) {
   if (exact?.id==='d2') return details('d2',find('d2').notes[0]+find('d6').notes[0]);
   if (exact) return details(exact.id);
   const gear = /起落架|主轮|尾轮|抱箍|托架|e2|957|挡销|止销/.test(q) || ['gear','tailwheel'].includes(current.id);
+  if (gear && /能用|可以用|实用|正常工作|能工作|试装|能降落|安全吗/.test(q))
+    return details('f5','E2 禁止推行、滑行、起飞和降落。六根止销和舵机挡销均无机械防脱结构，可能导致抱箍或转向舵机松脱。'+find('f5').notes[1]+find('f5').notes[2]);
   if (/推行|滑行|试飞|能飞|起飞|可以飞|草地|土路|承重/.test(q)) return details('f5',find('f5').action+find('f5').notes.at(-1));
   if (gear && !/云台|机翼|电机|相机/.test(q)) {
     if (/416|胶|锁固剂|环氧/.test(q)) return {text:find('d2').notes[0]+find('d6').notes[0],links:['d2','d6']};

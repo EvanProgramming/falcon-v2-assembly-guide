@@ -1,12 +1,12 @@
-import {printerPanel} from './printers.js?rev=m2';
-import {estimates} from './times.js?rev=m2';
-import {stepKit, timeFor} from './manual.js?rev=m2';
-import {tasks} from './stages.js?rev=m2';
-import {zh, pick} from './locale.js?rev=m2';
-import './zh-reference.js?rev=m2';
-import {chinesePart, plateTitles} from './zh-parts.js?rev=m2';
-import { createViewer } from './viewer.js?rev=m2';
-import { PRINT_PARTS, PLATES } from './data.js?rev=m2';
+import {printerPanel} from './printers.js?rev=m3';
+import {estimates} from './times.js?rev=m3';
+import {stepKit, timeFor} from './manual.js?rev=m3';
+import {tasks} from './stages.js?rev=m3';
+import {zh, pick} from './locale.js?rev=m3';
+import './zh-reference.js?rev=m3';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=m3';
+import { createViewer } from './viewer.js?rev=m3';
+import { PRINT_PARTS, PLATES } from './data.js?rev=m3';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions
@@ -85,7 +85,7 @@ function renderPlates() {
     return Math.floor(minutes / 60) + pick('h ',' 小时 ') + partId(minutes % 60) + pick('m / ',' 分 / ') + item.grams.toFixed(2) + ' g';
   }
   $('#plate-body').innerHTML = PLATES.P1S.map((p, i) => {
-    const values = [partId(p.plate), pick(p.name,plateTitles[p.plate-1]), p.ids.map(partId).join(' · '), p.material, estimate(estimates.U1.base[i]), estimate(estimates.S1.base[i]), estimate(p), estimate(PLATES.P2S[i])];
+    const values = [partId(p.plate), pick(p.name,plateTitles[p.plate-1]), p.ids.map(partId).join(' · '), p.material, estimate(estimates.U1.base[i]), estimate(estimates.S1.base[i]), estimate(p), estimate(PLATES.P2S[i]), estimate(estimates.A1.base[i]), estimate(estimates.V3SE.base[i])];
     return '<tr>' + values.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>';
   }).join('');
 }

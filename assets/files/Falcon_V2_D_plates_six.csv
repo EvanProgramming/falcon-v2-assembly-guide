@@ -1,0 +1,121 @@
+printer,plate,parts,part_ids,material,plate_g,seconds,print_time_hh_mm_ss
+P1S,1,Nose and fuse 1,01 / 02,ABS/ASA,61.12,7448,02:04:08
+P1S,2,Fuse 2,03,ABS/ASA,97.96,11379,03:09:39
+P1S,3,Fuse 3 - gear mounts,04,ABS/ASA,103.54,14518,04:01:58
+P1S,4,Payload bay,05,ABS/ASA,88.11,12161,03:22:41
+P1S,5,Canopies and hatches,06 / 07 / 08 / 09,ABS/ASA,74.52,9178,02:32:58
+P1S,6,Wing root - source,10,ABS/ASA,104.77,13581,03:46:21
+P1S,7,Wing root - mirror,11,ABS/ASA,104.43,13353,03:42:33
+P1S,8,Wing 2 pair,12 / 13,ABS/ASA,167.51,21764,06:02:44
+P1S,9,Wing 3 pair,14 / 15,ABS/ASA,127.4,15999,04:26:39
+P1S,10,Wing 4 pair,16 / 17,ABS/ASA,72.05,9497,02:38:17
+P1S,11,Wing 5 pair,18 / 19,ABS/ASA,56.53,7107,01:58:27
+P1S,12,Tail booms,20 / 21,ABS/ASA,116.83,14239,03:57:19
+P1S,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS/ASA,86.56,12798,03:33:18
+P1S,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS/ASA,92.43,16127,04:28:47
+P1S,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,PETG HF,58.6,5578,01:32:58
+P1S,16,Revised mounts 35 right and 36 left,35 / 36,PETG HF,27.62,4216,01:10:16
+P1S,17,M2 - fixed receiver,41,PETG HF,159.46,17017,04:43:37
+P1S,18,M2 - fork and cowl,43 / 45,PETG HF,47.17,7720,02:08:40
+P1S,19,M2 - rear drum,44,PETG HF,54.88,9889,02:44:49
+P1S,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,PETG HF,51.91,12974,03:36:14
+P2S,1,Nose and fuse 1,01 / 02,ABS/ASA,61.04,7885,02:11:25
+P2S,2,Fuse 2,03,ABS/ASA,97.89,12013,03:20:13
+P2S,3,Fuse 3 - gear mounts,04,ABS/ASA,103.47,14972,04:09:32
+P2S,4,Payload bay,05,ABS/ASA,88.04,12909,03:35:09
+P2S,5,Canopies and hatches,06 / 07 / 08 / 09,ABS/ASA,74.44,9438,02:37:18
+P2S,6,Wing root - source,10,ABS/ASA,104.69,13855,03:50:55
+P2S,7,Wing root - mirror,11,ABS/ASA,104.36,13926,03:52:06
+P2S,8,Wing 2 pair,12 / 13,ABS/ASA,167.44,22502,06:15:02
+P2S,9,Wing 3 pair,14 / 15,ABS/ASA,127.32,16474,04:34:34
+P2S,10,Wing 4 pair,16 / 17,ABS/ASA,71.97,9731,02:42:11
+P2S,11,Wing 5 pair,18 / 19,ABS/ASA,56.45,7309,02:01:49
+P2S,12,Tail booms,20 / 21,ABS/ASA,116.75,14890,04:08:10
+P2S,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS/ASA,86.48,13605,03:46:45
+P2S,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS/ASA,92.35,17559,04:52:39
+P2S,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,PETG HF,58.5,5690,01:34:50
+P2S,16,Revised mounts 35 right and 36 left,35 / 36,PETG HF,27.53,5004,01:23:24
+P2S,17,M2 - fixed receiver,41,PETG HF,159.39,18116,05:01:56
+P2S,18,M2 - fork and cowl,43 / 45,PETG HF,47.07,7831,02:10:31
+P2S,19,M2 - rear drum,44,PETG HF,54.7,10077,02:47:57
+P2S,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,PETG HF,51.82,13946,03:52:26
+U1,1,Nose and fuse 1,01 / 02,ABS/ASA,62.44,8085,02:14:45
+U1,2,Fuse 2,03,ABS/ASA,100.09,11998,03:19:58
+U1,3,Fuse 3 - gear mounts,04,ABS/ASA,104.97,16248,04:30:48
+U1,4,Payload bay,05,ABS/ASA,88.83,13549,03:45:49
+U1,5,Canopies and hatches,06 / 07 / 08 / 09,ABS/ASA,74.43,9624,02:40:24
+U1,6,Wing root - source,10,ABS/ASA,104.98,13980,03:53:00
+U1,7,Wing root - mirror,11,ABS/ASA,104.64,13752,03:49:12
+U1,8,Wing 2 pair,12 / 13,ABS/ASA,167.88,23288,06:28:08
+U1,9,Wing 3 pair,14 / 15,ABS/ASA,127.68,16769,04:39:29
+U1,10,Wing 4 pair,16 / 17,ABS/ASA,72.18,9279,02:34:39
+U1,11,Wing 5 pair,18 / 19,ABS/ASA,56.55,6738,01:52:18
+U1,12,Tail booms,20 / 21,ABS/ASA,117.73,15208,04:13:28
+U1,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS/ASA,88.06,14516,04:01:56
+U1,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS/ASA,93.17,18267,05:04:27
+U1,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,PETG HF,58.27,5549,01:32:29
+U1,16,Revised mounts 35 right and 36 left,35 / 36,PETG HF,27.41,4397,01:13:17
+U1,17,M2 - fixed receiver,41,PETG HF,161.52,19833,05:30:33
+U1,18,M2 - fork and cowl,43 / 45,PETG HF,50.40,9747,02:42:27
+U1,19,M2 - rear drum,44,PETG HF,61.54,13343,03:42:23
+U1,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,PETG HF,53.19,15679,04:21:19
+S1,1,Nose and fuse 1,01 / 02,ABS/ASA,62.11,10177,02:49:37
+S1,2,Fuse 2,03,ABS/ASA,99.69,12024,03:20:24
+S1,3,Fuse 3 - gear mounts,04,ABS/ASA,110.65,19413,05:23:33
+S1,4,Payload bay,05,ABS/ASA,88.35,11924,03:18:44
+S1,5,Canopies and hatches,06 / 07 / 08 / 09,ABS/ASA,74.30,10306,02:51:46
+S1,6,Wing root - source,10,ABS/ASA,104.56,15179,04:12:59
+S1,7,Wing root - mirror,11,ABS/ASA,104.22,15097,04:11:37
+S1,8,Wing 2 pair,12 / 13,ABS/ASA,166.93,21468,05:57:48
+S1,9,Wing 3 pair,14 / 15,ABS/ASA,126.87,17159,04:45:59
+S1,10,Wing 4 pair,16 / 17,ABS/ASA,71.61,9318,02:35:18
+S1,11,Wing 5 pair,18 / 19,ABS/ASA,56.51,8888,02:28:08
+S1,12,Tail booms,20 / 21,ABS/ASA,116.82,16688,04:38:08
+S1,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS/ASA,87.12,15457,04:17:37
+S1,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS/ASA,92.95,17506,04:51:46
+S1,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,PETG HF,58.26,5726,01:35:26
+S1,16,Revised mounts 35 right and 36 left,35 / 36,PETG HF,26.88,4166,01:09:26
+S1,17,M2 - fixed receiver,41,PETG HF,160.86,18042,05:00:42
+S1,18,M2 - fork and cowl,43 / 45,PETG HF,50.65,8251,02:17:31
+S1,19,M2 - rear drum,44,PETG HF,61.47,10812,03:00:12
+S1,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,PETG HF,53.20,14203,03:56:43
+A1,1,Nose and fuse 1,01 / 02,ABS (reference only),61.11,9760,02:42:40
+A1,2,Fuse 2,03,ABS (reference only),97.96,13799,03:49:59
+A1,3,Fuse 3 - gear mounts,04,ABS (reference only),103.53,18408,05:06:48
+A1,4,Payload bay,05,ABS (reference only),88.10,14953,04:09:13
+A1,5,Canopies and hatches,06 / 07 / 08 / 09,ABS (reference only),74.51,11657,03:14:17
+A1,6,Wing root - source,10,ABS (reference only),104.75,16874,04:41:14
+A1,7,Wing root - mirror,11,ABS (reference only),104.42,16734,04:38:54
+A1,8,Wing 2 pair,12 / 13,ABS (reference only),167.50,26126,07:15:26
+A1,9,Wing 3 pair,14 / 15,ABS (reference only),127.38,19976,05:32:56
+A1,10,Wing 4 pair,16 / 17,ABS (reference only),72.04,11218,03:06:58
+A1,11,Wing 5 pair,18 / 19,ABS (reference only),56.52,9420,02:37:00
+A1,12,Tail booms,20 / 21,ABS (reference only),116.83,18151,05:02:31
+A1,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS (reference only),86.57,16024,04:27:04
+A1,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS (reference only),92.42,19889,05:31:29
+A1,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,PETG HF,58.01,6160,01:42:40
+A1,16,Revised mounts 35 right and 36 left,35 / 36,PETG HF,27.30,4913,01:21:53
+A1,17,M2 - fixed receiver,41,PETG HF,157.76,20676,05:44:36
+A1,18,M2 - fork and cowl,43 / 45,PETG HF,46.66,8931,02:28:51
+A1,19,M2 - rear drum,44,PETG HF,54.20,11405,03:10:05
+A1,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,PETG HF,51.37,14971,04:09:31
+V3SE,1,Nose and fuse 1,01 / 02,ABS (reference only),60.86,16970,04:42:50
+V3SE,2,Fuse 2,03,ABS (reference only),97.61,26343,07:19:03
+V3SE,3,Fuse 3 - gear mounts,04,ABS (reference only),102.14,34062,09:27:42
+V3SE,4,Payload bay,05,ABS (reference only),87.57,30880,08:34:40
+V3SE,5,Canopies and hatches,06 / 07 / 08 / 09,ABS (reference only),73.18,21993,06:06:33
+V3SE,6,Wing root - source,10,ABS (reference only),102.15,30895,08:34:55
+V3SE,7,Wing root - mirror,11,ABS (reference only),101.85,30721,08:32:01
+V3SE,8,Wing 2 pair,12 / 13,ABS (reference only),163.28,51305,14:15:05
+V3SE,9,Wing 3 pair,14 / 15,ABS (reference only),124.16,36785,10:13:05
+V3SE,10,Wing 4 pair,16 / 17,ABS (reference only),70.08,20869,05:47:49
+V3SE,11,Wing 5 pair,18 / 19,ABS (reference only),54.99,15571,04:19:31
+V3SE,12,Tail booms,20 / 21,ABS (reference only),114.79,33137,09:12:17
+V3SE,13,Stabilizers,22 / 23 / 24 / 25 / 26 / 27,ABS (reference only),85.26,30837,08:33:57
+V3SE,14,Control surfaces,28 / 29 / 30 / 31 / 32 / 33 / 34,ABS (reference only),90.49,40830,11:20:30
+V3SE,15,Motor gauge 00 and four bay covers,00 / 37 / 38 / 39 / 40,Generic PETG,57.63,10019,02:46:59
+V3SE,16,Revised mounts 35 right and 36 left,35 / 36,Generic PETG,26.64,7153,01:59:13
+V3SE,17,M2 - fixed receiver,41,Generic PETG,158.67,37548,10:25:48
+V3SE,18,M2 - fork and cowl,43 / 45,Generic PETG,47.32,17180,04:46:20
+V3SE,19,M2 - rear drum,44,Generic PETG,57.93,23458,06:30:58
+V3SE,20,M2 - cartridge and cameras,42 / 46 / 47 / 48 / 49 / 50 / 51,Generic PETG,51.59,26416,07:20:16

@@ -1,7 +1,7 @@
-import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m2';
-import {zh} from './locale.js?rev=m2';
-import {answerChinese} from './zh-answers.js?rev=m2';
-import { stages, tasks } from './stages.js?rev=m2';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=m3';
+import {zh} from './locale.js?rev=m3';
+import {answerChinese} from './zh-answers.js?rev=m3';
+import { stages, tasks } from './stages.js?rev=m3';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -82,6 +82,8 @@ export function answer(question, stage, last=null) {
   if(exact?.id==='d2') return one('d2',exact.notes[0]+' '+task('d6').notes[0]);
   if(exact) return one(exact.id,[exact.action,...exact.notes].join('\n\n'));
   const gear = /gear|wheel|e2|cuff|clamp|keeper|957|carrier/.test(q) || ['gear','tailwheel'].includes(context?.id);
+  if (gear && /function|does it work|fit check|can i use|will it work|safe to|ready to|land(ing)? safely/.test(q))
+    return one('f5','Do not use E2 for ground runs or flight. Its six clamp pins and servo keeper have no mechanical capture. A clamp or the steering servo could come loose. '+task('f5').notes[1]+' '+task('f5').notes[2]);
   if (/\b(taxi|takeoff|fly|push test|ground roll|roll|grass|dirt|flight ready)\b/.test(q))
     return one('f5',task('f5').action+' '+task('f5').notes.at(-1));
   if (gear && !/gimbal|wing|motor|camera/.test(q)) {

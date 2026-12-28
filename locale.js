@@ -14,7 +14,8 @@ export const language = currentLanguage();
 export const zh = language === 'zh-CN';
 export const pick = (en, cn) => zh ? cn : en;
 export const printers = {
-  U1:'Snapmaker U1', S1:'Anycubic Kobra S1 / S1 Combo', P1S:'Bambu Lab P1S', P2S:'Bambu Lab P2S'
+  U1:'Snapmaker U1', S1:'Anycubic Kobra S1 / S1 Combo', P1S:'Bambu Lab P1S', P2S:'Bambu Lab P2S',
+  A1:'Bambu Lab A1', V3SE:'Creality Ender-3 V3 SE'
 };
 const printerKey = 'falcon-v2-printer';
 const validPrinter = id => Object.hasOwn(printers,id);
@@ -29,7 +30,7 @@ function initialPrinter() {
 }
 export let machine = initialPrinter(), query, homeUrl, refUrl;
 function updatePaths() {
-  query = '?lang=' + language + '&printer=' + machine + '&rev=m2';
+  query = '?lang=' + language + '&printer=' + machine + '&rev=m3';
   homeUrl = './' + query;
   refUrl = 'reference.html' + query;
 }
@@ -79,7 +80,7 @@ function configureLinks() {
     const url = new URL(location.href);
     url.searchParams.set('lang', other);
     url.searchParams.set('printer',machine);
-    url.searchParams.set('rev','m2');
+    url.searchParams.set('rev','m3');
     if (document.querySelector('#topbar') && !location.hash.startsWith('#step-')) {
       const targets = document.querySelectorAll('main section[id],main article[id],#kit,#motor-check,#print-inventory,#slicer-projects,#adhesive,#petg-parts,#build-map');
       const target = document.getElementById(location.hash.slice(1));

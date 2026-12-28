@@ -20,4 +20,16 @@ export const estimates = {
     gear: [{"seconds": 1618, "grams": 5.03}, {"seconds": 4734, "grams": 19.35}, {"seconds": 5014, "grams": 21.48}, {"seconds": 8130, "grams": 29.48}],
     carrier: [{"seconds": 3530, "grams": 12.79}],
   },
+  A1: {
+    gear: [{"seconds": 1496, "grams": 5.09}, {"seconds": 3300, "grams": 19.42}, {"seconds": 3424, "grams": 21.57}, {"seconds": 5587, "grams": 29.58}],
+    carrier: [{"seconds": 2627, "grams": 12.86}],
+    base: [{"seconds": 9760, "grams": 61.11}, {"seconds": 13799, "grams": 97.96}, {"seconds": 18408, "grams": 103.53}, {"seconds": 14953, "grams": 88.1}, {"seconds": 11657, "grams": 74.51}, {"seconds": 16874, "grams": 104.75}, {"seconds": 16734, "grams": 104.42}, {"seconds": 26126, "grams": 167.5}, {"seconds": 19976, "grams": 127.38}, {"seconds": 11218, "grams": 72.04}, {"seconds": 9420, "grams": 56.52}, {"seconds": 18151, "grams": 116.83}, {"seconds": 16024, "grams": 86.57}, {"seconds": 19889, "grams": 92.42}, {"seconds": 6160, "grams": 58.01}, {"seconds": 4913, "grams": 27.3}, {"seconds": 20676, "grams": 157.76}, {"seconds": 8931, "grams": 46.66}, {"seconds": 11405, "grams": 54.2}, {"seconds": 14971, "grams": 51.37}],
+    mounts: [{"seconds": 557, "grams": 0.81}, {"seconds": 4914, "grams": 27.3}],
+  },
+  V3SE: {
+    gear: [{"seconds": 1773, "grams": 4.92}, {"seconds": 4161, "grams": 10.04}, {"seconds": 6664, "grams": 18.07}],
+    carrier: [{"seconds": 4586, "grams": 12.28}],
+    base: [{"seconds": 16970, "grams": 60.86}, {"seconds": 26343, "grams": 97.61}, {"seconds": 34062, "grams": 102.14}, {"seconds": 30880, "grams": 87.57}, {"seconds": 21993, "grams": 73.18}, {"seconds": 30895, "grams": 102.15}, {"seconds": 30721, "grams": 101.85}, {"seconds": 51305, "grams": 163.28}, {"seconds": 36785, "grams": 124.16}, {"seconds": 20869, "grams": 70.08}, {"seconds": 15571, "grams": 54.99}, {"seconds": 33137, "grams": 114.79}, {"seconds": 30837, "grams": 85.26}, {"seconds": 40830, "grams": 90.49}, {"seconds": 10019, "grams": 57.63}, {"seconds": 7153, "grams": 26.64}, {"seconds": 37548, "grams": 158.67}, {"seconds": 17180, "grams": 47.32}, {"seconds": 23458, "grams": 57.93}, {"seconds": 26416, "grams": 51.59}],
+    mounts: [{"seconds": 257, "grams": 0.82}, {"seconds": 7142, "grams": 26.66}],
+  },
 };

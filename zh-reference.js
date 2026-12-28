@@ -1,5 +1,5 @@
-import { tasks } from './stages.js?rev=m2';
-import { zh } from './locale.js?rev=m2';
+import { tasks } from './stages.js?rev=m3';
+import { zh } from './locale.js?rev=m3';
 
 if (zh) {
   const clamp = document.querySelector('#step-d3 .figure-btn');
