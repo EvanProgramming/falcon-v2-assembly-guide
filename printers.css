@@ -21,3 +21,18 @@
 @media print{.pr-panel{break-inside:avoid}.pr-options button[aria-pressed=false],.pr-head a{display:none}.pr-grid{grid-template-columns:1fr 1fr}.pr-panel .pr-action b,.pr-options button[aria-pressed=true]{color:#102737}}
 a.pr-e3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 15px;margin:16px 0;padding:14px 18px;border-radius:10px;background:#0d4b52;color:white;text-decoration:none;line-height:1.5}
 .pr-e3 strong{font-size:16px}.pr-e3 span{font-size:14px;flex:1 1 275px}.pr-e3:hover strong{text-decoration:underline}
+#gather>.pr-e4:has(+ #gear-start){margin:0;border-radius:12px 12px 0 0}
+#gear-start{padding:14px 18px 16px;background:#f2f8f7;border:1px solid #cfdfdf;border-top:0;border-radius:0 0 12px 12px;margin-bottom:24px;color:#163b42;font-size:15px;line-height:1.5}
+.grip-row,.grip-actions,.grip-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.grip-row{justify-content:space-between;font-weight:700}
+#gear-machine{background:#fff;color:#163b42;border:1px solid #8caeb0;border-radius:7px;padding:8px;max-width:100%;min-width:0;font:inherit;font-size:16px;min-height:44px}
+.grip-actions{margin-top:10px}
+#grip-download,.grip-frames{font-weight:750;text-align:center;padding:11px 16px;border-radius:8px;text-decoration:none;flex:1 1 auto}
+#grip-download{background:#087069;color:#fff}
+.grip-frames{background:white;color:#075a54;border:1px solid #8caeb0}
+.grip-actions a:hover{text-decoration:underline}
+#gear-info p{font-size:14px;color:#334f5c;margin:10px 0 12px;max-width:none}
+.grip-settings{border-top:1px solid #c5dad8;padding-top:10px;font-size:14px;gap:4px 16px}
+.grip-settings span{white-space:nowrap}
+@media(max-width:610px){#gear-start{padding:12px}#gear-machine,.grip-settings b{width:100%}.grip-settings{gap:4px 12px}}
+@media print{.grip-actions{display:none}#gear-start{break-inside:avoid}}

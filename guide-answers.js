@@ -1,7 +1,7 @@
-import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4d';
-import {zh} from './locale.js?rev=e4d';
-import {answerChinese} from './zh-answers.js?rev=e4d';
-import { stages, tasks } from './stages.js?rev=e4d';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4e';
+import {zh} from './locale.js?rev=e4e';
+import {answerChinese} from './zh-answers.js?rev=e4e';
+import { stages, tasks } from './stages.js?rev=e4e';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);

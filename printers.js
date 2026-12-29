@@ -1,6 +1,6 @@
-import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4d';
-import {estimates} from './times.js?rev=e4d';
-import {PLATES} from './data.js?rev=e4d';
+import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4e';
+import {estimates} from './times.js?rev=e4e';
+import {PLATES} from './data.js?rev=e4e';
 
 const scopes = {all:['gear','mounts','base'], gear:['gear'], mounts:['mounts'], base:['base']};
 const labels = {
@@ -14,6 +14,35 @@ const steps = {
   base:t('For new builds. Keep existing B shells. Includes mounts on plate 16. Get E4 separately.','用于新机。保留已打印的 B 版机身。第 16 盘已含电机座，E4 起落架需单独下载。')
 };
 const prefixes = {gear:'Falcon_E4_PETG_HF_',mounts:'Falcon_mounts_',base:'Falcon_V2_D_'};
+const gearFile = id => 'Falcon_E4_Grip15_PETG_HF_'+id+'.3mf';
+const gearPath = id => 'assets/files/'+prefixes.gear+id+'.3mf?rev=e4e';
+function slicerName() {
+  return machine==='U1' || machine==='V3SE' ? 'Snapmaker Orca' : machine==='S1' ? 'Anycubic Slicer Next' : 'Bambu Studio';
+}
+function gearInfo() {
+  const small = machine==='V3SE';
+  const brim = machine==='S1' ? 4 : 5;
+  const warning = {
+    S1:t('Use filament 2 on every plate.','所有盘均选用第 2 种耗材。'),
+    P2S:t('Resolve the T65535 AMS unload warning before printing.','打印前请解决 AMS 退料警告 T65535。'),
+    A1:t('Confirm the embedded A1 preset.','核对内嵌的 A1 机型预设。'),
+    V3SE:t('Use the U1 for both frames at 100% scale.','前后架均用 U1 按原尺寸打印。')
+  }[machine] || '';
+  const limits = ['U1','V3SE','S1'].includes(machine) ? t('Check bed exclusion zones in preview.','请在预览中核对热床禁打区。') : '';
+  const frames = small ? '<a class="grip-frames" href="'+gearPath('U1')+'" download="'+gearFile('U1')+'">↓ U1 · '+t('Plates 3–4','第 3–4 盘')+'</a>' : '';
+  return '<div class="grip-actions"><a id="grip-download" href="'+gearPath(machine)+'" download="'+gearFile(machine)+'">↓ '+machine+' · 3MF · '+
+    (small?t('Plates 1–2 only','仅第 1–2 盘'):t('All 4 plates','全 4 盘'))+'</a>'+frames+'</div>'+
+    '<p>'+t('Open the new 3MF as a project in ','用 ')+slicerName()+t('. Keep Grip 15, then slice and preview.',' 打开新版 3MF 工程，保留 Grip 15 工艺，重新切片并预览。')+' '+warning+' '+limits+'</p>'+
+    '<div class="grip-settings"><b>'+t('Textured PEI · First layer','纹理 PEI 板 · 首层')+'</b>'+
+    '<span>'+t('Nozzle','喷嘴')+' 245 °C</span><span>'+t('Bed','热床')+' 75 °C</span><span>'+t('Walls','墙速')+' 15 mm/s</span>'+
+    '<span>'+t('Fill','填充')+' 20 mm/s</span><span>'+t('Outer brim','外侧防翘边')+' '+brim+' mm</span></div>';
+}
+export function gearStart() {
+  return '<div id="gear-start"><div class="grip-row"><label for="gear-machine">'+t('Landing gear','起落架')+' · PETG HF · 0.4 mm</label>'+
+    '<select id="gear-machine" aria-label="'+t('Landing gear printer','起落架打印机')+'">'+
+    Object.entries(printers).map(([id,label])=>'<option value="'+id+'"'+(machine===id?' selected':'')+'>'+label+'</option>').join('')+
+    '</select></div><div id="gear-info" aria-live="polite">'+gearInfo()+'</div></div>';
+}
 function time(seconds) {
   const m = Math.round(seconds/60), h = Math.floor(m/60);
   return (h ? h+t(' h ',' 小时 ') : '') + m%60 + t(' min',' 分钟');
@@ -33,13 +62,13 @@ function card(kind) {
   const stats = rows ? ' · ≈ '+time(total('seconds'))+' · '+total('grams').toFixed(2)+' g' : '';
   const plates = (kind==='gear' || kind==='mounts') ? '<span class="pr-time">'+t('Plate 1','第 1 盘')+' ≈ '+
     (rows ? time(rows[0].seconds) : (machine==='P1S'?9:10)+t(' min',' 分钟'))+'</span>' : '';
-  return '<a class="pr-card" data-kit="'+kind+'" href="assets/files/'+file+(kind==='gear'?'?rev=e4d':'')+'" download="'+name+'">'+
+  return '<a class="pr-card" data-kit="'+kind+'" href="'+(kind==='gear'?gearPath(machine):'assets/files/'+file)+'" download="'+(kind==='gear'?gearFile(machine):name)+'">'+
     '<strong>'+title+'</strong><span>'+note+'</span><small>'+material+stats+'</small>'+
     '<span class="pr-action"><b>↓ '+machine+' · 3MF</b>'+plates+'</span></a>';
 }
 function content(scope) {
   const open = machine==='A1' || machine==='V3SE';
-  const slicer = machine==='U1' || machine==='V3SE' ? 'Snapmaker Orca' : machine==='S1' ? 'Anycubic Slicer Next' : 'Bambu Studio';
+  const slicer = slicerName();
   const message = machine==='A1' ? t('Confirm the A1 profile. The slicer could not locate separate system preset files and used the embedded settings.','请确认 A1 预设。切片软件未找到独立的系统预设文件，使用了工程内嵌设置。') : machine==='P2S' ? t('Resolve the T65535 AMS unload warning before printing.','打印前请解决 AMS 退料警告 T65535。') :
     machine==='P1S' ? '' : t('The slicer flagged bed exclusion zones. Verify printable boundaries.', '切片软件提示禁打区域异常，请核对打印范围。')+
       (scopes[scope].includes('base') ? t(' The D project also flagged support calculations. Inspect supports on each plate.','D 版工程还提示支撑计算异常，请逐盘检查支撑。') : '');
@@ -66,13 +95,25 @@ export function printerPanel(scope) {
     (scope==='all' ? '' : '<a href="'+refUrl+'#slicer-projects">'+t('All projects ↗','全部工程 ↗')+'</a>')+
     '</div><div class="pr-body">'+content(scope)+'</div></div>';
 }
+function choosePrinter(id) {
+  if (id===machine || !Object.hasOwn(printers,id)) return;
+  setPrinter(id);
+  const selector = document.getElementById('gear-machine');
+  if (selector) {
+    selector.value = machine;
+    document.getElementById('gear-info').innerHTML = gearInfo();
+  }
+  for (const box of document.querySelectorAll('.pr-panel')) {
+    box.querySelector('.pr-body').innerHTML = content(box.dataset.scope);
+  }
+}
+document.addEventListener('change', event => {
+  if (event.target.id==='gear-machine') choosePrinter(event.target.value);
+});
 document.addEventListener('click', event => {
   const button = event.target.closest('button[data-printer]');
   if (!button || button.dataset.printer===machine) return;
   const panel = button.closest('.pr-panel');
-  setPrinter(button.dataset.printer);
-  for (const box of document.querySelectorAll('.pr-panel')) {
-    box.querySelector('.pr-body').innerHTML = content(box.dataset.scope);
-  }
+  choosePrinter(button.dataset.printer);
   panel.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 });
