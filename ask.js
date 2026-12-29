@@ -1,6 +1,6 @@
-import {pick, homeUrl, refUrl, query} from './locale.js?rev=e4c';
-import { stages, tasks } from './stages.js?rev=e4c';
-import { answer } from './guide-answers.js?rev=e4c';
+import {pick, homeUrl, refUrl, query} from './locale.js?rev=e4d';
+import { stages, tasks } from './stages.js?rev=e4d';
+import { answer } from './guide-answers.js?rev=e4d';
 
 const panel = document.createElement('dialog');
 panel.id = 'guide-chat';
@@ -55,7 +55,8 @@ function reply(q) {
   const findProject = /snapmaker|anycubic|kobra|ender.?3|v3 ?se|creality|创想三维|快造|纵维立方|打印机型号|下载工程|printer project|download.*3mf|\b(?:u1|s1|p1s|p2s|a1(?=.*print|.*3mf|.*打印))\b/i.test(q) && !/t65535|ams|warning|警告|65c|r2/i.test(q);
   const e3 = /\be3\b|e3版/i.test(q);
   const e4 = !e3 && /\be4\b|e4版|petg.*(gear|起落架)|(gear|起落架).*petg|thread.?lock|螺纹锁固/i.test(q) && !/weight|mass|重量|多重|where|how|怎么|如何|安装|位置|settings|参数/i.test(q);
-  const result = e4 ? {text:pick('E4 uses 27 PETG HF parts. Keep the servo and two 957 springs. Each printed pin takes one short clip. Use plates 1–4 for clamps, tailwheel, front frame and rear frame respectively. The original 957 screw requires threadlocker. Do not use 416 there. E4 avoids that screw. Bench only, no taxiing or flight.','E4 有 27 个 PETG HF 装机件。沿用舵机和两根 957 弹簧，每根打印圆销配一根短叉销。第 1 盘抱箍，第 2 盘尾轮，第 3 盘前架，第 4 盘后架。原装 957 螺钉需要螺纹锁固剂，不可用 416 替代。E4 取消了这颗螺钉。仅供台架试验，禁止滑行或飞行。'),links:[]} : e3 ? {text:pick('E3 uses 21 PETG HF parts and eight headed forks. The hooks have only been checked in CAD. Keep the wheels unloaded and steering disconnected. No taxiing or flight.','E3 共 21 个 PETG HF 装机件，包含八根带头叉销。倒钩仅经过模型检查。禁止机轮承重、滑行或飞行，转向舵机保持断电。'),links:[]} : findProject ? {text:pick(
+  const adhesion = /brim|adhesion|stick to|sticking|first layer|起翘|翘边|粘板|首层|不粘|不黏/i.test(q) && !/gimbal|wing|motor|云台|机翼|电机/i.test(q);
+  const result = adhesion ? {text:pick('E4 · Grip 15. Clean and re-level the textured PEI plate. Check 245 °C nozzle, 75 °C bed and 15 mm/s walls on the first layer. Confirm an outer brim of 5 mm (4 mm on S1). Keep 416 off the bed.','E4 · Grip 15。清洁纹理 PEI 打印板并重新调平。核对首层喷嘴 245 °C、热床 75 °C、墙速 15 mm/s。外侧防翘边 5 mm（S1 为 4 mm）。禁止在打印板上使用 416 胶。'),links:[]} : e4 ? {text:pick('E4 uses 27 PETG HF parts. Keep the servo and two 957 springs. Each printed pin takes one short clip. Use plates 1–4 for clamps, tailwheel, front frame and rear frame respectively. The original 957 screw requires threadlocker. Do not use 416 there. E4 avoids that screw. Bench only, no taxiing or flight.','E4 有 27 个 PETG HF 装机件。沿用舵机和两根 957 弹簧，每根打印圆销配一根短叉销。第 1 盘抱箍，第 2 盘尾轮，第 3 盘前架，第 4 盘后架。原装 957 螺钉需要螺纹锁固剂，不可用 416 替代。E4 取消了这颗螺钉。仅供台架试验，禁止滑行或飞行。'),links:[]} : e3 ? {text:pick('E3 uses 21 PETG HF parts and eight headed forks. The hooks have only been checked in CAD. Keep the wheels unloaded and steering disconnected. No taxiing or flight.','E3 共 21 个 PETG HF 装机件，包含八根带头叉销。倒钩仅经过模型检查。禁止机轮承重、滑行或飞行，转向舵机保持断电。'),links:[]} : findProject ? {text:pick(
     'Choose your 0.4 mm printer under All projects. Use Snapmaker Orca for U1 or Ender-3 V3 SE, Anycubic Slicer Next for Kobra S1 or S1 Combo, and Bambu Studio for A1, P1S or P2S. E4 uses PETG HF. Both main frames exceed the V3 SE bed. Open the 3MF as a project, re-slice and review all warnings.',
     '在“全部工程”中选择 0.4 mm 喷嘴机型。U1 或 Ender-3 V3 SE 用 Snapmaker Orca，Kobra S1 或 S1 Combo 用 Anycubic Slicer Next，A1、P1S 或 P2S 用 Bambu Studio。E4 使用 PETG HF。两个主架均超出 V3 SE 打印范围。将 3MF 作为工程打开，重新切片并检查所有警告。'
   ), links:[]} : answer(q,context,last);
@@ -63,7 +64,7 @@ function reply(q) {
   const bubble=message(result.text);
   const refs=add('div',bubble,'');
   refs.className='chat-refs';
-  if (e4) {
+  if (e4 || adhesion) {
     const link=add('a',refs,pick('E4 manual ↗','E4 试装手册 ↗'));
     link.href='e4.html'+query;
   } else if (e3) {

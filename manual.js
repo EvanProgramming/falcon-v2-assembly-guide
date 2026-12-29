@@ -1,4 +1,4 @@
-import {pick} from './locale.js?rev=e4c';
+import {pick} from './locale.js?rev=e4d';
 
 // IDs on the physical B P1S 65C r2 parts come first. D numbers refer to the reference drawings.
 const t = pick;

@@ -1,8 +1,8 @@
-import {printerPanel} from './printers.js?rev=e4c';
-import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4c';
-import {pick, query, refUrl} from './locale.js?rev=e4c';
-import { stages, tasks, referenceLink } from './stages.js?rev=e4c';
-import { ask } from './ask.js?rev=e4c';
+import {printerPanel} from './printers.js?rev=e4d';
+import {categories, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4d';
+import {pick, query, refUrl} from './locale.js?rev=e4d';
+import { stages, tasks, referenceLink } from './stages.js?rev=e4d';
+import { ask } from './ask.js?rev=e4d';
 
 const $ = s => document.querySelector(s);
 const symbols = {
@@ -59,7 +59,7 @@ const navigation = () => stages.map((s,i) =>
   '<a href="#'+s.id+'" class="stage-link'+(current===i?' current" aria-current="page"':'"')+'><span class="bubble">'+pad(i+1)+'</span>'+s.label+'</a>').join('');
 function resource([label,file]){
   const download = file.includes('.');
-  const path = download ? 'assets/files/'+file+(file.startsWith('Falcon_E4')?'?rev=e4c':'') : file.startsWith('#') ? file : refUrl+'#'+file;
+  const path = download ? 'assets/files/'+file+(file.startsWith('Falcon_E4')?'?rev=e4d':'') : file.startsWith('#') ? file : refUrl+'#'+file;
   return '<a href="'+path+'"'+(download?' download':'')+'>'+label+icon(download?'download':'open')+'</a>';
 }
 function drawing(image,caption) {
@@ -97,7 +97,7 @@ function render(){
   $('#time-line').innerHTML='<b>'+pick('Hands-on · ','动手时间 · ')+timeFor(s.tasks)+'</b><span>'+timingNote+'</span>';
   $('.fit-alert').hidden=!['gear','tailwheel','checks'].includes(s.id);
   const extra = s.id==='electronics' ? '<p class="fit-alert">'+pick('Secure the airframe independently and remove both propellers. Disconnect E4 steering before separate electronics tests.','单独固定机体，拆下两副螺旋桨，断开 E4 转向舵机，再单独测试电子设备。')+'</p>' : '';
-  const newest = ['gear','tailwheel','checks','prepare'].includes(s.id) ? '<a class="pr-e3 pr-e4" href="e4.html'+query+(s.id==='tailwheel'?'#tail':s.id==='checks'?'#checks':'#plates')+'"><strong>'+pick('E4 · Illustrated assembly ↗','E4 · 图解装配 ↗')+'</strong><span>'+pick('1 clamps · 2 steerable tailwheel · 3 front frame · 4 rear frame.','第 1 盘抱箍，第 2 盘转向尾轮，第 3 盘前架，第 4 盘后架。')+'</span></a>' : '';
+  const newest = ['gear','tailwheel','checks','prepare'].includes(s.id) ? '<a class="pr-e3 pr-e4" href="e4.html'+query+(s.id==='tailwheel'?'#tail':s.id==='checks'?'#checks':'#plates')+'"><strong>'+pick('E4 · Grip 15 · Illustrated assembly ↗','E4 · Grip 15 · 图解装配 ↗')+'</strong><span>'+pick('1 clamps · 2 steerable tailwheel · 3 front frame · 4 rear frame.','第 1 盘抱箍，第 2 盘转向尾轮，第 3 盘前架，第 4 盘后架。')+'</span></a>' : '';
   const panel=printerPanel(projectScopes[s.id]);
   const downloads=panel?'<details class="printer-projects"'+(['gear','tailwheel'].includes(s.id)?' open':'')+'><summary>'+pick('Printer projects','打印工程')+'</summary>'+panel+'</details>':'';
   $('#gather').innerHTML=newest+extra+'<div class="opening"><div><h2 id="parts-heading">'+pick('What you’ll need','先准备这些物品')+'</h2>'+

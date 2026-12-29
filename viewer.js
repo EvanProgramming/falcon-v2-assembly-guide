@@ -1,5 +1,5 @@
-import {pick, zh} from './locale.js?rev=e4c';
-import {chinesePart} from './zh-parts.js?rev=e4c';
+import {pick, zh} from './locale.js?rev=e4d';
+import {chinesePart} from './zh-parts.js?rev=e4d';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 

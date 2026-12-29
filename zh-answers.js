@@ -1,4 +1,4 @@
-import {stages, tasks} from './stages.js?rev=e4c';
+import {stages, tasks} from './stages.js?rev=e4d';
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,!?，。！？、-]/g,'');
 const ids = stage => stage.tasks.map(t=>t.id);
@@ -49,7 +49,7 @@ export function answerChinese(question, stage, last) {
       return {text:[find('d2').action,find('d3').action,find('d5').action,find('f5').action].join('\n\n'),links:['d3','d5','d2']};
   }
   if ((['gear','tailwheel'].includes(current.id)||/起落架|尾轮|主轮/.test(q)) && /填充|线材|耗材|材料|参数|墙数|petg/.test(q))
-    return details('d2','E4 使用 PETG HF，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，25% 螺旋体填充。');
+    return details('d2','E4 使用 PETG HF，100% 比例，0.4 mm 喷嘴，0.20 mm 层高，3 层墙，顶底各 4 层，25% 螺旋体填充。保留 Grip 15 工艺，纹理 PEI 板首层喷嘴 245 °C、热床 75 °C、墙速 15 mm/s，使用外侧防翘边。');
   if (/^(下一步|然后呢|接下来|下一个|next|whatcomesnext)/.test(q)) {
     const next = last ? tasks[tasks.indexOf(find(last))+1] :
       stage.tasks[0];

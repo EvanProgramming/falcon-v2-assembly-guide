@@ -6,7 +6,7 @@
 
 Use the language switch at the top of either page. The guide remembers your choice in this browser. A link with `?lang=zh-CN` or `?lang=en` opens in the specified language. Stage and part IDs stay the same across languages.
 
-Start with the [assembly manual](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=e4c). Each chapter opens with existing prints, supplies, new prints and tools. Each step gives the parts to use before the illustrated instructions. Hands-on times are estimates and exclude printing and curing. Print the current chapter with the Print button. Expand **Parts and tools for all 10 chapters** on the first page to print the full parts list.
+Start with the [assembly manual](https://evanprogramming.github.io/falcon-v2-assembly-guide/?lang=en&rev=e4d). Each chapter opens with existing prints, supplies, new prints and tools. Each step gives the parts to use before the illustrated instructions. Hands-on times are estimates and exclude printing and curing. Print the current chapter with the Print button. Expand **Parts and tools for all 10 chapters** on the first page to print the full parts list.
 
 **Ask the guide** searches the local assembly notes and links to relevant tasks. It supports typed questions, suggested questions and follow-ups such as “What comes next?” It uses preset answers and keyword matching. There is no server, shared chat room or external AI service. Questions are kept in page memory and cleared on reload.
 
@@ -18,15 +18,17 @@ For local use on macOS, open [start.command](start.command).
 
 [Illustrated guide](e4.html?lang=en) · [简体中文图解](e4.html?lang=zh-CN) · [Six printer projects and parts](assets/files/Falcon_E4_kit.zip) · [Installed STEP](assets/files/Falcon_E4_installed.step.zip) · [3D assembly](reference.html#model)
 
+Open the Grip 15 project with its embedded PETG HF settings. On textured PEI the first layer uses a 245 °C nozzle, 75 °C bed and a 15 mm/s brim and wall speed. Allow the plate to cool, then remove the brim.
+
 Print 27 E4 parts in PETG HF at 100% with a 0.4 mm nozzle. Plate 1 holds 14 clamp parts, plate 2 has 11 tailwheel parts, and plates 3 and 4 hold the two frames. Use the U1 for the frames if printing the first two plates on V3 SE.
 
 Support the fuselage with propellers off and power disconnected. Check the assembly on a restrained test fixture before ground runs or flight.
 
 ## D airframe reference
 
-For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E4 gear project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4c#slicer-projects) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E4_six_printers.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
+For an existing D build, check the motor mounts. The earlier pair has slots. The updated pair has four round holes and a Ø13.8 mm bore. Reuse matching parts that pass inspection. The airframe shells, four bay covers, receiver and M2 gimbal carry over. Use the separate [E4 gear project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4d#slicer-projects) on B P1S 65C r2 shells, starting with the first plate. The [complete kit](assets/files/Falcon_E4_six_printers.zip) includes the illustrated bilingual procedure. Keep gear carbon intact. With only 416, stop at unpowered dry fit. The 957 steering arm screw needs its specified threadlocker. Physical strength and retention remain unverified.
 
-1. Open the [mount kit for your printer](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4c#slicer-projects), or use the [STL bundle](assets/files/Falcon_mounts_six_printers.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
+1. Open the [mount kit for your printer](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4d#slicer-projects), or use the [STL bundle](assets/files/Falcon_mounts_six_printers.zip). Read the [fit sheet](assets/files/Fit_check.pdf).
 2. Use plate 1 to print gauge 00 in PETG HF. Check both unpowered motors with props removed. Never put the screws through the thin gauge. Check four M3 holes spaced 19 mm across both opposite pairs, a rotating diameter up to 13 mm and maximum projection of 12.3 mm towards the wing.
 3. If both motors pass and the mounts are needed, use plate 2 for right 35 and left 36. Verify screw length, head clearance, load, heat and vibration on the actual assembly. The CAD contains the mounts but omits the motors. This is a prototype.
 
@@ -36,7 +38,7 @@ Individual STL files in millimetres · [00 gauge](assets/files/00_motor_fit_gaug
 
 ### Full projects
 
-Choose the [matching D project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4c#slicer-projects) for a new aircraft. Each project includes the same gauge and mounts as the standalone kit. The two routes overlap.
+Choose the [matching D project](https://evanprogramming.github.io/falcon-v2-assembly-guide/reference.html?lang=en&printer=U1&rev=e4d#slicer-projects) for a new aircraft. Each project includes the same gauge and mounts as the standalone kit. The two routes overlap.
 
 | Full D plate | Part IDs | Contents |
 | --- | --- | --- |

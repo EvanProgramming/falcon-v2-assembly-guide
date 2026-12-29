@@ -1,12 +1,12 @@
-import {printerPanel} from './printers.js?rev=e4c';
-import {estimates} from './times.js?rev=e4c';
-import {stepKit, timeFor} from './manual.js?rev=e4c';
-import {tasks} from './stages.js?rev=e4c';
-import {zh, pick} from './locale.js?rev=e4c';
-import './zh-reference.js?rev=e4c';
-import {chinesePart, plateTitles} from './zh-parts.js?rev=e4c';
-import { createViewer } from './viewer.js?rev=e4c';
-import { PRINT_PARTS, PLATES } from './data.js?rev=e4c';
+import {printerPanel} from './printers.js?rev=e4d';
+import {estimates} from './times.js?rev=e4d';
+import {stepKit, timeFor} from './manual.js?rev=e4d';
+import {tasks} from './stages.js?rev=e4d';
+import {zh, pick} from './locale.js?rev=e4d';
+import './zh-reference.js?rev=e4d';
+import {chinesePart, plateTitles} from './zh-parts.js?rev=e4d';
+import { createViewer } from './viewer.js?rev=e4d';
+import { PRINT_PARTS, PLATES } from './data.js?rev=e4d';
 
 /* ==========================================================================
    Falcon V2 · Revision D Assembly Guide — page interactions

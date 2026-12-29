@@ -1,7 +1,7 @@
-import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4c';
-import {zh} from './locale.js?rev=e4c';
-import {answerChinese} from './zh-answers.js?rev=e4c';
-import { stages, tasks } from './stages.js?rev=e4c';
+import {materialAnswer, materials, stepKit, timeFor, timingNote} from './manual.js?rev=e4d';
+import {zh} from './locale.js?rev=e4d';
+import {answerChinese} from './zh-answers.js?rev=e4d';
+import { stages, tasks } from './stages.js?rev=e4d';
 
 // Only return answers written for this airframe. No prompts or API keys leave the browser.
 const task = id => tasks.find(t => t.id === id);
@@ -108,7 +108,7 @@ export function answer(question, stage, last=null) {
   if(/^(tools|parts|what (parts|tools|do i need|supplies).*)$/.test(q) && !/print|motor|gear|gimbal|wing|camera/.test(q))
     return {text:materialAnswer(context),links:idsFor(context)};
   if ((['gear','tailwheel'].includes(context?.id) || /landing gear|wheel/.test(q)) && /infill|filament|petg|material|settings|wall loops/.test(q))
-    return one('d2','E4 uses PETG HF at 100%, 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers, 25% gyroid.');
+    return one('d2','E4 uses PETG HF at 100%, 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers, 25% gyroid. Use Grip 15 with a 245 °C nozzle, 75 °C textured PEI bed, 15 mm/s first-layer walls and an outer brim.');
   for(const [re,id,text] of rules) if(re.test(q)) return one(id,text);
   if(/mount (the )?gimbal|attach (the )?gimbal|gimbal (mount|dock|attach)|remove (the )?gimbal/.test(q)) return one('g1',task('g1').notes.join('\n\n'));
   if(/\b(gimbal|gimble)\b/.test(q) && !/screw|bolt|glue|power|rub|bind|volt|camera|wire|cable|dock|motor|pin|stop|clearance|imu|idler|yaw|pitch|heat|vibrat|usb|current|receiver|mount/.test(q))

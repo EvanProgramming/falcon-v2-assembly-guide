@@ -1,10 +1,10 @@
-import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4c';
-import {estimates} from './times.js?rev=e4c';
-import {PLATES} from './data.js?rev=e4c';
+import {pick as t, query, machine, setPrinter, refUrl, printers} from './locale.js?rev=e4d';
+import {estimates} from './times.js?rev=e4d';
+import {PLATES} from './data.js?rev=e4d';
 
 const scopes = {all:['gear','mounts','base'], gear:['gear'], mounts:['mounts'], base:['base']};
 const labels = {
-  gear: t('E4 gear · 4 plates','E4 起落架 · 4 盘'),
+  gear: t('E4 · Grip 15 · 4 plates','E4 起落架 · Grip 15 · 4 盘'),
   mounts: t('Motor mounts · 2 plates','电机座 · 2 盘'),
   base: t('D airframe and gimbal · 20 plates','D 版机体与云台 · 20 盘')
 };
@@ -22,7 +22,7 @@ function card(kind) {
   const small = machine==='V3SE' && kind==='gear';
   const open = machine==='V3SE' || machine==='A1';
   const name = prefixes[kind]+machine+'.3mf';
-  const title = small ? t('E4 small parts · 2 plates','E4 小件 · 2 盘') : labels[kind];
+  const title = small ? t('E4 · Grip 15 · 2 plates','E4 小件 · Grip 15 · 2 盘') : labels[kind];
   let note = small?t('Clamps and steering. Print frames on the U1 using plates 3 and 4.','抱箍和尾轮组件。用 U1 打印第 3、4 盘的两个主架。'):steps[kind];
   if (open && kind==='base') note = t('Plates 1–14 are ABS references only. For PETG parts use plates 15–20. Keep existing shells.','第 1–14 盘 ABS 仅供参考。PETG 零件用第 15–20 盘。保留现有机身。');
   const file = kind==='base' && PLATES[machine] ? 'Falcon_V2_'+machine+'_base.3mf' : name;
@@ -33,7 +33,7 @@ function card(kind) {
   const stats = rows ? ' · ≈ '+time(total('seconds'))+' · '+total('grams').toFixed(2)+' g' : '';
   const plates = (kind==='gear' || kind==='mounts') ? '<span class="pr-time">'+t('Plate 1','第 1 盘')+' ≈ '+
     (rows ? time(rows[0].seconds) : (machine==='P1S'?9:10)+t(' min',' 分钟'))+'</span>' : '';
-  return '<a class="pr-card" data-kit="'+kind+'" href="assets/files/'+file+(kind==='gear'?'?rev=e4c':'')+'" download="'+name+'">'+
+  return '<a class="pr-card" data-kit="'+kind+'" href="assets/files/'+file+(kind==='gear'?'?rev=e4d':'')+'" download="'+name+'">'+
     '<strong>'+title+'</strong><span>'+note+'</span><small>'+material+stats+'</small>'+
     '<span class="pr-action"><b>↓ '+machine+' · 3MF</b>'+plates+'</span></a>';
 }
@@ -44,7 +44,7 @@ function content(scope) {
     machine==='P1S' ? '' : t('The slicer flagged bed exclusion zones. Verify printable boundaries.', '切片软件提示禁打区域异常，请核对打印范围。')+
       (scopes[scope].includes('base') ? t(' The D project also flagged support calculations. Inspect supports on each plate.','D 版工程还提示支撑计算异常，请逐盘检查支撑。') : '');
   const gearNote=machine==='S1'?t(' Assign PETG HF to filament 2 on all E4 plates.',' E4 所有盘使用第 2 种耗材 PETG HF。'):'';
-  const fit = scopes[scope].includes('gear') ? t('E4 · PETG HF · 100% scale','E4 · PETG HF · 100% 比例')+gearNote : '';
+  const fit = scopes[scope].includes('gear') ? t('E4 · Keep the Grip 15 profile. Textured PEI first layer at 245 °C nozzle, 75 °C bed and 15 mm/s walls. Remove the brim after cooling.','E4 · 保留 Grip 15 工艺。纹理 PEI 板首层喷嘴 245 °C、热床 75 °C、墙速 15 mm/s。冷却后去除防翘边。')+gearNote : '';
   const limits = open && scopes[scope].includes('base') ? '<p class="pr-caution">'+
     t('Use these ABS layouts for reference only. Keep the specified materials and 100% scale. Use the team’s ABS-capable printer for ABS parts.','此机型的 ABS 排版仅供参考。请保留原材料和 100% 比例，ABS 件请用团队中适合 ABS 的打印机制作。')+'</p>' : '';
   const frames = machine==='V3SE' && fit ? '<p class="pr-note">'+
